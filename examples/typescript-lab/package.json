@@ -1,0 +1,16 @@
+{
+  "name": "typescript-learning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "npm run build && node --test --test-concurrency=1 test/runtime.test.mjs lessons/boundaries.test.mjs",
+    "test:types": "node lessons/type-counterexamples.mjs",
+    "test:modules": "node lessons/multifile.mjs",
+    "test:docs": "node lessons/verify-docs.mjs",
+    "start": "npm run build && node dist/demo.js"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

@@ -1,29 +1,44 @@
-import formatDataSidebar from "./formatDataSidebar.js";
-let arr = [
-  {
-    text: "学习",
-    link: "view/blogs",
-  },
-  {
-    text: "博客",
-    link: "view/learningNotes",
-    sort: true
-  },
-  {
-    text: "黄金屋",
-    link: "view/goldenHouse",
-    sort: true
-  },
-  {
-    text: "问题",
-    link: "view/problem",
-  },
-  {
-    text: "TS问题",
-    link: "view/typescript-problem",
-  },
-];
+import { readArticlePages } from '../../common/content-files.mjs';
+import {
+  articleSources,
+  buildArticleCatalog,
+  exampleArticleIds,
+} from '../../common/article-metadata.mjs';
+
+const { articles, categories, courses, domains } = buildArticleCatalog(readArticlePages(articleSources));
+const categoryGroups = categories.map(category => ({
+  text: category.title,
+  collapsed: true,
+  items: (() => {
+    const course = courses.find(course => course.id === category.id);
+    const notes = articles.filter(article => article.categoryId === category.id && !article.track).map(article => ({ text: article.title, link: article.url }));
+    if (!course) return notes;
+    return [
+      { text: '从零开始 · 学习路线', link: course.url },
+      ...course.stages.map(stage => ({ text: stage.title, collapsed: true, items: [
+        { text: '本阶段学习顺序', link: stage.url },
+        ...stage.articles.map(article => ({ text: article.title, link: article.url })),
+      ] })),
+      ...(notes.length ? [{ text: '补充笔记', collapsed: true, items: notes }] : []),
+    ];
+  })()
+}));
+
+const examples = [...exampleArticleIds].map(articleId => ({
+  text: articleId.includes('markdown') ? 'Markdown 写作示例' : 'VitePress API 示例',
+  link: `/${articleId}`
+}));
 
 export default {
-  ...formatDataSidebar(arr),
+  '/view/': [
+    { text: '知识库', link: '/view/问题记录' },
+    { text: '学习路线', link: '/view/学习路线' },
+    { text: '原理图谱', link: '/view/原理图谱' },
+    ...domains.map(domain => ({
+      text: domain.title,
+      collapsed: false,
+      items: categoryGroups.filter(group => domain.categories.some(category => category.title === group.text)),
+    })),
+    { text: '站点维护示例', collapsed: true, items: examples }
+  ]
 };

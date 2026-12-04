@@ -1,0 +1,4 @@
+openai>=2,<3
+langchain>=1,<2
+langchain-openai>=1,<2
+langgraph>=1,<2

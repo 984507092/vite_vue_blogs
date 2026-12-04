@@ -1,0 +1,41 @@
+{
+  "checkDate": "2026-12-04",
+  "course": "NestJS HTTP框架与模块基础",
+  "directory": "docs/view/learning/nest/09-HTTP框架与模块基础",
+  "lessonCount": 18,
+  "versions": {
+    "node": "24.18.0",
+    "typescript": "5.9.3",
+    "nest": "12.6.3",
+    "express": "5.3.0",
+    "fastify": "5.12.8",
+    "python": "3.12.13",
+    "fastapi": "0.165.1",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0",
+    "uvicorn": "0.55.0"
+  },
+  "locks": ["package-lock.json", "python/uv.lock"],
+  "validation": {
+    "nodeStrictCompilation": true,
+    "nodeTests": 10,
+    "nodeTestsExecuted": true,
+    "nodeLessonScripts": 15,
+    "nodeLessonScriptsExecuted": true,
+    "pythonTests": 4,
+    "pythonTestsExecuted": true,
+    "pythonLessonScripts": 3,
+    "pythonLessonScriptsExecuted": true,
+    "nodeTransport": "real loopback TCP + HTTP for Express, Fastify, Nest ExpressAdapter and Nest FastifyAdapter",
+    "pythonTransport": "TestClient + ASGITransport, without TCP or Uvicorn",
+    "pythonWarning": "one Starlette/httpx deprecation warning retained in test output",
+    "browserAcceptanceExecuted": false,
+    "fullSiteBuildExecuted": false
+  },
+  "scope": {
+    "storage": "per-application memory, no restart persistence",
+    "authentication": "not implemented; metadata label guard is an execution-order demonstration",
+    "externalServices": "none",
+    "liveModels": "none"
+  }
+}

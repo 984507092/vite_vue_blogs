@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04",
+  "environment": {
+    "node": "v24.18.0",
+    "npm": "12.2.0"
+  },
+  "implementation": "src/promise.cjs",
+  "adapter": "adapter.cjs",
+  "sha256": {
+    "src/promise.cjs": "30F0E6E35F2D58EC565536562539F544348BCF66865481807E7EA4EF6695037F",
+    "src/control.mjs": "C049BEA027CF6C0236B333D0542E5C6F2062324E8E253F491FF426110AEDE35C",
+    "adapter.cjs": "2778141A0481FF75FF6158767FDF5B2EF90BC5D8C1651C037EF18F8741921801",
+    "package-lock.json": "7E6F2F628661B16FD7FAEF39009EDA20EB00650A53134E836FEFA7DEC39A9FCF"
+  },
+  "checks": [
+    {
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "exitCode": 0,
+      "scope": "Fixed development test dependency installation; no runtime dependency required"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "passed": 19,
+      "failed": 0,
+      "scope": "12 project implementation/control checks plus 7 native async/await semantic checks"
+    },
+    {
+      "command": "npm run test:aplus",
+      "exitCode": 0,
+      "runner": "promises-aplus-tests",
+      "version": "2.1.2",
+      "passed": 872,
+      "failed": 0,
+      "reportedDuration": "20s",
+      "scope": "Official Promises/A+ then interoperability suite"
+    },
+    {
+      "command": "npm run demo",
+      "exitCode": 0,
+      "scope": "Offline adoption, combinators, concurrency and deadline demonstration"
+    }
+  ],
+  "regressions": [
+    {
+      "case": "External abort after withDeadline call but before factory microtask",
+      "before": "Factory started despite cancellation",
+      "after": "Factory remains unstarted and original cancellation reason is preserved",
+      "redThenGreenVerified": true
+    },
+    {
+      "case": "External abort while mapLimit synchronously expands a custom iterable",
+      "before": "Mapper started and result incorrectly fulfilled",
+      "after": "Mapper remains unstarted and original cancellation reason is preserved",
+      "redThenGreenVerified": true
+    }
+  ],
+  "documentation": {
+    "lessons": 27,
+    "stageIndexes": 5,
+    "routeIndexes": 1,
+    "pages": 33,
+    "executedCodeBlocks": 36,
+    "localLinksChecked": 197,
+    "sourceUrlsHttp200": 20,
+    "markdownAndVueTemplateCompilation": "passed",
+    "review": "Async and await split into independent lessons; API lookup added; core implementation, control module, adapter and lock SHA-256 fingerprints unchanged; official suite not rerun"
+  },
+  "limits": [
+    "Official A+ results do not certify full ECMAScript Promise constructors, static methods, species, host rejection tracking or cancellation",
+    "CoursePromise does not detect every external thenable cycle or isolate untrusted code",
+    "Control APIs require cooperative cancellation and cannot roll back external writes",
+    "These results describe source validation; a packaged ZIP must independently match these files"
+  ]
+}

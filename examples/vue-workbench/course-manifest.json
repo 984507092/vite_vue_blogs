@@ -1,0 +1,546 @@
+{
+  "date": "2026-12-04",
+  "lessonCount": 65,
+  "stageCount": 6,
+  "markdownPages": 72,
+  "depth": {
+    "method": "Han characters excluding frontmatter and fenced code",
+    "minimum": 1020,
+    "median": 1136,
+    "mean": 1241,
+    "maximum": 1598
+  },
+  "checks": {
+    "projectTests": 7,
+    "typecheck": true,
+    "build": true,
+    "sfcExamples": 30,
+    "nodeExamplesExecuted": 35,
+    "browserStarted": false,
+    "serverStarted": false,
+    "markdownCompileErrors": [],
+    "brokenLocalLinks": []
+  },
+  "lessons": [
+    {
+      "order": 1,
+      "title": "Vue 的定位与渐进式应用",
+      "file": "docs/view/learning/vue/01-基础与模板/01-Vue定位.md",
+      "example": "lesson_01.vue",
+      "kind": "vue",
+      "hanCharacters": 1294
+    },
+    {
+      "order": 2,
+      "title": "使用 Vite 创建 Vue 与 TypeScript 项目",
+      "file": "docs/view/learning/vue/01-基础与模板/02-Vite创建项目.md",
+      "example": "lesson_02.vue",
+      "kind": "vue",
+      "hanCharacters": 1230
+    },
+    {
+      "order": 3,
+      "title": "单文件组件 SFC 与 script setup",
+      "file": "docs/view/learning/vue/01-基础与模板/03-单文件组件SFC.md",
+      "example": "lesson_03.vue",
+      "kind": "vue",
+      "hanCharacters": 1266
+    },
+    {
+      "order": 4,
+      "title": "模板插值：表达式与文本边界",
+      "file": "docs/view/learning/vue/01-基础与模板/04-模板与插值.md",
+      "example": "lesson_04.vue",
+      "kind": "vue",
+      "hanCharacters": 1159
+    },
+    {
+      "order": 5,
+      "title": "v-bind：属性、布尔值与动态参数",
+      "file": "docs/view/learning/vue/01-基础与模板/05-属性绑定v-bind.md",
+      "example": "lesson_05.vue",
+      "kind": "vue",
+      "hanCharacters": 1107
+    },
+    {
+      "order": 6,
+      "title": "事件处理与修饰符",
+      "file": "docs/view/learning/vue/01-基础与模板/06-事件与修饰符.md",
+      "example": "lesson_06.vue",
+      "kind": "vue",
+      "hanCharacters": 1123
+    },
+    {
+      "order": 7,
+      "title": "v-if：条件分支与组件销毁",
+      "file": "docs/view/learning/vue/01-基础与模板/07-条件渲染v-if.md",
+      "example": "lesson_07.vue",
+      "kind": "vue",
+      "hanCharacters": 1128
+    },
+    {
+      "order": 8,
+      "title": "v-show：保留节点与显示成本",
+      "file": "docs/view/learning/vue/01-基础与模板/08-显示控制v-show.md",
+      "example": "lesson_08.vue",
+      "kind": "vue",
+      "hanCharacters": 1139
+    },
+    {
+      "order": 9,
+      "title": "v-for：集合渲染与数据变换",
+      "file": "docs/view/learning/vue/01-基础与模板/09-列表渲染v-for.md",
+      "example": "lesson_09.vue",
+      "kind": "vue",
+      "hanCharacters": 1094
+    },
+    {
+      "order": 10,
+      "title": "key：节点身份与状态复用",
+      "file": "docs/view/learning/vue/01-基础与模板/10-列表身份key.md",
+      "example": "lesson_10.vue",
+      "kind": "vue",
+      "hanCharacters": 1198
+    },
+    {
+      "order": 11,
+      "title": "v-model：输入状态与双向绑定契约",
+      "file": "docs/view/learning/vue/01-基础与模板/11-表单绑定v-model.md",
+      "example": "lesson_11.vue",
+      "kind": "vue",
+      "hanCharacters": 1144
+    },
+    {
+      "order": 12,
+      "title": "ref：值容器、解包与替换",
+      "file": "docs/view/learning/vue/02-响应式与组件/12-ref.md",
+      "example": "lesson_12.mjs",
+      "kind": "js",
+      "hanCharacters": 1598
+    },
+    {
+      "order": 13,
+      "title": "reactive：代理对象与状态所有权",
+      "file": "docs/view/learning/vue/02-响应式与组件/13-reactive.md",
+      "example": "lesson_13.mjs",
+      "kind": "js",
+      "hanCharacters": 1575
+    },
+    {
+      "order": 14,
+      "title": "toRef：一个属性的持续连接",
+      "file": "docs/view/learning/vue/02-响应式与组件/14-toRef.md",
+      "example": "lesson_14.mjs",
+      "kind": "js",
+      "hanCharacters": 1020
+    },
+    {
+      "order": 15,
+      "title": "toRefs：解构响应式对象的接口",
+      "file": "docs/view/learning/vue/02-响应式与组件/15-toRefs.md",
+      "example": "lesson_15.mjs",
+      "kind": "js",
+      "hanCharacters": 1065
+    },
+    {
+      "order": 16,
+      "title": "readonly：只读视图与修改入口",
+      "file": "docs/view/learning/vue/02-响应式与组件/16-readonly.md",
+      "example": "lesson_16.mjs",
+      "kind": "js",
+      "hanCharacters": 1126
+    },
+    {
+      "order": 17,
+      "title": "computed：派生状态、缓存与纯计算",
+      "file": "docs/view/learning/vue/02-响应式与组件/17-computed.md",
+      "example": "lesson_17.mjs",
+      "kind": "js",
+      "hanCharacters": 1543
+    },
+    {
+      "order": 18,
+      "title": "watch：显式来源、回调与清理",
+      "file": "docs/view/learning/vue/02-响应式与组件/18-watch.md",
+      "example": "lesson_18.mjs",
+      "kind": "js",
+      "hanCharacters": 1502
+    },
+    {
+      "order": 19,
+      "title": "watchEffect：自动依赖与副作用作用域",
+      "file": "docs/view/learning/vue/02-响应式与组件/19-watchEffect.md",
+      "example": "lesson_19.mjs",
+      "kind": "js",
+      "hanCharacters": 1122
+    },
+    {
+      "order": 20,
+      "title": "生命周期：挂载、更新与卸载清理",
+      "file": "docs/view/learning/vue/02-响应式与组件/20-生命周期.md",
+      "example": "lesson_20.vue",
+      "kind": "vue",
+      "hanCharacters": 1077
+    },
+    {
+      "order": 21,
+      "title": "Props：单向数据流与本地草稿",
+      "file": "docs/view/learning/vue/02-响应式与组件/21-Props.md",
+      "example": "lesson_21.vue",
+      "kind": "vue",
+      "hanCharacters": 1120
+    },
+    {
+      "order": 22,
+      "title": "Emits：组件事件与载荷契约",
+      "file": "docs/view/learning/vue/02-响应式与组件/22-Emits.md",
+      "example": "lesson_22.vue",
+      "kind": "vue",
+      "hanCharacters": 1084
+    },
+    {
+      "order": 23,
+      "title": "Slots：内容分发、作用域与渲染职责",
+      "file": "docs/view/learning/vue/02-响应式与组件/23-Slots插槽.md",
+      "example": "lesson_23.vue",
+      "kind": "vue",
+      "hanCharacters": 1140
+    },
+    {
+      "order": 24,
+      "title": "样式：scoped、动态 class 与 CSS 变量",
+      "file": "docs/view/learning/vue/02-响应式与组件/24-样式与scoped.md",
+      "example": "lesson_24.vue",
+      "kind": "vue",
+      "hanCharacters": 1123
+    },
+    {
+      "order": 25,
+      "title": "Composables：可复用状态逻辑与清理",
+      "file": "docs/view/learning/vue/02-响应式与组件/25-Composables.md",
+      "example": "lesson_25.mjs",
+      "kind": "js",
+      "hanCharacters": 1093
+    },
+    {
+      "order": 26,
+      "title": "provide 与 inject：依赖注入和所有权",
+      "file": "docs/view/learning/vue/02-响应式与组件/26-ProvideInject.md",
+      "example": "lesson_26.vue",
+      "kind": "vue",
+      "hanCharacters": 1093
+    },
+    {
+      "order": 27,
+      "title": "Vue Router：路由记录、参数与导航",
+      "file": "docs/view/learning/vue/03-生态与工程/27-VueRouter.md",
+      "example": "lesson_27.mjs",
+      "kind": "js",
+      "hanCharacters": 1086
+    },
+    {
+      "order": 28,
+      "title": "路由守卫：导航条件与权限时效",
+      "file": "docs/view/learning/vue/03-生态与工程/28-路由守卫.md",
+      "example": "lesson_28.mjs",
+      "kind": "js",
+      "hanCharacters": 1068
+    },
+    {
+      "order": 29,
+      "title": "Pinia：共享状态、Getter 与 Action",
+      "file": "docs/view/learning/vue/03-生态与工程/29-Pinia状态管理.md",
+      "example": "lesson_29.mjs",
+      "kind": "js",
+      "hanCharacters": 1546
+    },
+    {
+      "order": 30,
+      "title": "异步组件：加载、失败与重试",
+      "file": "docs/view/learning/vue/03-生态与工程/30-异步组件.md",
+      "example": "lesson_30.vue",
+      "kind": "vue",
+      "hanCharacters": 1120
+    },
+    {
+      "order": 31,
+      "title": "Teleport：DOM 位置与组件关系",
+      "file": "docs/view/learning/vue/03-生态与工程/31-Teleport.md",
+      "example": "lesson_31.vue",
+      "kind": "vue",
+      "hanCharacters": 1094
+    },
+    {
+      "order": 32,
+      "title": "KeepAlive：组件缓存与激活资源",
+      "file": "docs/view/learning/vue/03-生态与工程/32-KeepAlive.md",
+      "example": "lesson_32.vue",
+      "kind": "vue",
+      "hanCharacters": 1117
+    },
+    {
+      "order": 33,
+      "title": "Suspense：异步依赖的等待边界",
+      "file": "docs/view/learning/vue/03-生态与工程/33-Suspense.md",
+      "example": "lesson_33.vue",
+      "kind": "vue",
+      "hanCharacters": 1066
+    },
+    {
+      "order": 34,
+      "title": "TypeScript Props：必填、默认值与联合类型",
+      "file": "docs/view/learning/vue/03-生态与工程/34-TSProps.md",
+      "example": "lesson_34.vue",
+      "kind": "vue",
+      "hanCharacters": 1143
+    },
+    {
+      "order": 35,
+      "title": "TypeScript Emits：事件名与参数元组",
+      "file": "docs/view/learning/vue/03-生态与工程/35-TSEmits.md",
+      "example": "lesson_35.vue",
+      "kind": "vue",
+      "hanCharacters": 1087
+    },
+    {
+      "order": 36,
+      "title": "自定义指令：DOM 行为与清理",
+      "file": "docs/view/learning/vue/03-生态与工程/36-自定义指令.md",
+      "example": "lesson_36.vue",
+      "kind": "vue",
+      "hanCharacters": 1054
+    },
+    {
+      "order": 37,
+      "title": "表单验证：字段模型、错误与提交状态",
+      "file": "docs/view/learning/vue/03-生态与工程/37-表单验证.md",
+      "example": "lesson_37.vue",
+      "kind": "vue",
+      "hanCharacters": 1133
+    },
+    {
+      "order": 38,
+      "title": "请求：Fetch、状态与异步竞态",
+      "file": "docs/view/learning/vue/03-生态与工程/38-请求与竞态.md",
+      "example": "lesson_38.vue",
+      "kind": "vue",
+      "hanCharacters": 1131
+    },
+    {
+      "order": 39,
+      "title": "RBAC 权限：菜单、按钮与服务端边界",
+      "file": "docs/view/learning/vue/03-生态与工程/39-RBAC权限.md",
+      "example": "lesson_39.mjs",
+      "kind": "js",
+      "hanCharacters": 1163
+    },
+    {
+      "order": 40,
+      "title": "错误处理与测试：行为、边界与证据",
+      "file": "docs/view/learning/vue/03-生态与工程/40-错误处理与测试.md",
+      "example": "lesson_40.mjs",
+      "kind": "js",
+      "hanCharacters": 1150
+    },
+    {
+      "order": 41,
+      "title": "环境变量与构建：模式、公开配置与部署",
+      "file": "docs/view/learning/vue/03-生态与工程/41-环境变量与构建.md",
+      "example": "lesson_41.vue",
+      "kind": "vue",
+      "hanCharacters": 1160
+    },
+    {
+      "order": 42,
+      "title": "Proxy：响应式拦截的基础",
+      "file": "docs/view/learning/vue/04-原理与源码/42-Proxy.md",
+      "example": "lesson_42.mjs",
+      "kind": "js",
+      "hanCharacters": 1562
+    },
+    {
+      "order": 43,
+      "title": "Reflect：转发操作与 Receiver",
+      "file": "docs/view/learning/vue/04-原理与源码/43-Reflect.md",
+      "example": "lesson_43.mjs",
+      "kind": "js",
+      "hanCharacters": 1543
+    },
+    {
+      "order": 44,
+      "title": "track：依赖收集与 Effect 清理",
+      "file": "docs/view/learning/vue/04-原理与源码/44-依赖收集track.md",
+      "example": "lesson_44.mjs",
+      "kind": "js",
+      "hanCharacters": 1535
+    },
+    {
+      "order": 45,
+      "title": "trigger：变化分类与副作用调度",
+      "file": "docs/view/learning/vue/04-原理与源码/45-触发更新trigger.md",
+      "example": "lesson_45.mjs",
+      "kind": "js",
+      "hanCharacters": 1532
+    },
+    {
+      "order": 46,
+      "title": "VNode：界面描述与节点唯一性",
+      "file": "docs/view/learning/vue/04-原理与源码/46-VNode.md",
+      "example": "lesson_46.mjs",
+      "kind": "js",
+      "hanCharacters": 1551
+    },
+    {
+      "order": 47,
+      "title": "Diff：身份匹配与最小移动的边界",
+      "file": "docs/view/learning/vue/04-原理与源码/47-Diff.md",
+      "example": "lesson_47.mjs",
+      "kind": "js",
+      "hanCharacters": 1550
+    },
+    {
+      "order": 48,
+      "title": "Scheduler：批处理、微任务与 nextTick",
+      "file": "docs/view/learning/vue/04-原理与源码/48-Scheduler.md",
+      "example": "lesson_48.mjs",
+      "kind": "js",
+      "hanCharacters": 1526
+    },
+    {
+      "order": 49,
+      "title": "Compiler：模板解析、转换与代码生成",
+      "file": "docs/view/learning/vue/04-原理与源码/49-Compiler与组件源码.md",
+      "example": "lesson_49.mjs",
+      "kind": "js",
+      "hanCharacters": 1526
+    },
+    {
+      "order": 50,
+      "title": "组件实例：Setup 状态、渲染与卸载",
+      "file": "docs/view/learning/vue/04-原理与源码/50-组件实例.md",
+      "example": "lesson_50.mjs",
+      "kind": "js",
+      "hanCharacters": 1143
+    },
+    {
+      "order": 51,
+      "title": "Vue 源码阅读：版本、入口与验证",
+      "file": "docs/view/learning/vue/04-原理与源码/51-源码阅读.md",
+      "example": "lesson_51.mjs",
+      "kind": "js",
+      "hanCharacters": 1200
+    },
+    {
+      "order": 52,
+      "title": "虚拟列表：可见窗口、占位与测量",
+      "file": "docs/view/learning/vue/05-高级与架构/52-虚拟列表.md",
+      "example": "lesson_52.vue",
+      "kind": "vue",
+      "hanCharacters": 1136
+    },
+    {
+      "order": 53,
+      "title": "懒加载：路由、组件与资源边界",
+      "file": "docs/view/learning/vue/05-高级与架构/53-懒加载策略.md",
+      "example": "lesson_53.mjs",
+      "kind": "js",
+      "hanCharacters": 1093
+    },
+    {
+      "order": 54,
+      "title": "SSR：服务端渲染、水合与请求隔离",
+      "file": "docs/view/learning/vue/05-高级与架构/54-SSR.md",
+      "example": "lesson_54.mjs",
+      "kind": "js",
+      "hanCharacters": 1101
+    },
+    {
+      "order": 55,
+      "title": "SSG：静态生成、内容更新与交付",
+      "file": "docs/view/learning/vue/05-高级与架构/55-SSG.md",
+      "example": "lesson_55.mjs",
+      "kind": "js",
+      "hanCharacters": 1089
+    },
+    {
+      "order": 56,
+      "title": "微前端：应用边界、挂载与隔离",
+      "file": "docs/view/learning/vue/05-高级与架构/56-微前端.md",
+      "example": "lesson_56.mjs",
+      "kind": "js",
+      "hanCharacters": 1117
+    },
+    {
+      "order": 57,
+      "title": "Module Federation：远程模块与版本契约",
+      "file": "docs/view/learning/vue/05-高级与架构/57-ModuleFederation.md",
+      "example": "lesson_57.mjs",
+      "kind": "js",
+      "hanCharacters": 1108
+    },
+    {
+      "order": 58,
+      "title": "组件库：基础、业务与页面分层",
+      "file": "docs/view/learning/vue/05-高级与架构/58-组件库封装.md",
+      "example": "lesson_58.vue",
+      "kind": "vue",
+      "hanCharacters": 1120
+    },
+    {
+      "order": 59,
+      "title": "主题系统：设计 Token 与样式契约",
+      "file": "docs/view/learning/vue/05-高级与架构/59-主题系统.md",
+      "example": "lesson_59.vue",
+      "kind": "vue",
+      "hanCharacters": 1102
+    },
+    {
+      "order": 60,
+      "title": "Monorepo：包边界、依赖与组件交付",
+      "file": "docs/view/learning/vue/05-高级与架构/60-Monorepo.md",
+      "example": "lesson_60.mjs",
+      "kind": "js",
+      "hanCharacters": 1114
+    },
+    {
+      "order": 61,
+      "title": "项目一：Vue 工作台工程与模块契约",
+      "file": "docs/view/learning/vue/06-项目实战/61-工作台工程.md",
+      "example": "lesson_61.mjs",
+      "kind": "js",
+      "hanCharacters": 1528
+    },
+    {
+      "order": 62,
+      "title": "项目二：后台权限、动态路由与菜单",
+      "file": "docs/view/learning/vue/06-项目实战/62-后台权限项目.md",
+      "example": "lesson_62.mjs",
+      "kind": "js",
+      "hanCharacters": 1560
+    },
+    {
+      "order": 63,
+      "title": "项目三：Schema 动态表单与设计预览",
+      "file": "docs/view/learning/vue/06-项目实战/63-动态表单项目.md",
+      "example": "lesson_63.mjs",
+      "kind": "js",
+      "hanCharacters": 1578
+    },
+    {
+      "order": 64,
+      "title": "项目四：工作流节点、连线与分支执行",
+      "file": "docs/view/learning/vue/06-项目实战/64-工作流编辑项目.md",
+      "example": "lesson_64.mjs",
+      "kind": "js",
+      "hanCharacters": 1534
+    },
+    {
+      "order": 65,
+      "title": "项目五：测试、构建与交付验收",
+      "file": "docs/view/learning/vue/06-项目实战/65-测试构建与交付.md",
+      "example": "lesson_65.mjs",
+      "kind": "js",
+      "hanCharacters": 1527
+    }
+  ]
+}

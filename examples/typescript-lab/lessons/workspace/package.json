@@ -1,0 +1,6 @@
+{
+  "name": "typescript-workspace-lesson",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"]
+}

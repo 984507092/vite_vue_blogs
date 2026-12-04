@@ -6,7 +6,7 @@
 
 ## 用法
 
-'img/useReducer.png'
+![useReducer 状态更新流程](/react/useReducer.png)
 
 ```ts
 const [state, dispatch] = useReducer(reducer, initialArg, init?)
@@ -71,7 +71,7 @@ function reducer(state, action) {
 - 它接收当前状态 (state) 和一个动作对象 (action)，根据 action.type 来决定如何更新 state。
 - 如果 action.type 是 'increment'，则 count 增加 1；如果是 'decrement'，则 count 减少 1。
 - 如果 action.type 不匹配任何已定义的情况，则抛出一个错误。
-  App 组件:
+App 组件:
 
 ```tsx
 const App = () =>  {

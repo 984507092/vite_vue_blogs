@@ -1,0 +1,25 @@
+{
+  "name": "prisma-transaction-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "node init-db.mjs && prisma migrate deploy",
+    "migrate:dev": "node init-db.mjs && prisma migrate dev",
+    "test": "prisma generate && tsc -p tsconfig.json && node dist/main.js"
+  },
+  "dependencies": {
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-better-sqlite3": "7.10.1"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1",
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "better-sqlite3@12.11.1": true
+  }
+}

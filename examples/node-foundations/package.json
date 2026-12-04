@@ -1,0 +1,16 @@
+{
+  "name": "node-foundations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "threads": "node src/threads.js",
+    "main-loop": "node src/main-loop.js",
+    "worker:messages": "node src/worker-message-demo.js",
+    "worker:lifecycle": "node src/worker-lifecycle-demo.js"
+  }
+}

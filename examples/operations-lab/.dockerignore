@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+.env.*
+data
+backups
+backups-container
+restore-check
+test

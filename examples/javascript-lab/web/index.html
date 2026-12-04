@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JavaScript 学习清单</title><link rel="stylesheet" href="/web/style.css"></head>
+<body>
+<main>
+  <h1>JavaScript 学习清单</h1>
+  <p>原生模块、状态管理、事件委派与本地保存。</p>
+  <nav aria-label="筛选"><a href="#/">全部</a><a href="#/done">已完成</a></nav>
+  <form id="add-form"><label for="title">新增知识点</label><div class="form-row"><input id="title" name="title" required maxlength="120" autocomplete="off"><button>添加</button></div></form>
+  <p id="status" role="status"></p>
+  <ul id="notes"></ul>
+  <p id="empty"></p>
+</main>
+<script type="module" src="/web/app.mjs"></script>
+</body></html>

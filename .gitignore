@@ -10,7 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.design/
+docs/.vitepress/cache/
+.vitepress/cache/
 *.local
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
 
 # Editor directories and files
 .vscode/*

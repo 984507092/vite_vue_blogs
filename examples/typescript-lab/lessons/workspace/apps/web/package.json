@@ -1,0 +1,6 @@
+{
+  "name": "@lesson/web",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@lesson/contracts": "1.0.0" }
+}

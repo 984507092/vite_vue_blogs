@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3523
+      APP_VERSION: compose-lab
+      DATA_DIRECTORY: /app/data
+    volumes:
+      - app-data:/app/data
+      - app-backups:/app/backups
+    stop_grace_period: 10s
+  proxy:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  app-data:
+  app-backups:

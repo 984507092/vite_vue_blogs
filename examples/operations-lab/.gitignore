@@ -1,0 +1,5 @@
+data/
+backups/
+backups-container/
+restore-check/
+.env

@@ -1,6 +1,8 @@
 <template>
   <div>
-    <DefaultTheme.Layout />
+    <DefaultTheme.Layout>
+      <template #doc-before><LessonGuide /></template>
+    </DefaultTheme.Layout>
   </div>
 </template>
 
@@ -8,7 +10,7 @@
 import { useData } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import { nextTick, provide } from "vue";
-import www from "./weather.vue";
+import LessonGuide from './LessonGuide.vue';
 const { isDark } = useData();
 
 const enableTransitions = () =>

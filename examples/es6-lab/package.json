@@ -1,0 +1,7 @@
+{
+  "name": "es2015-learning-lab",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test --test-concurrency=1", "start": "node src/demo.mjs", "check:lessons": "node scripts/check-lessons.mjs" }
+}

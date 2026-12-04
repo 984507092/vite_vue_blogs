@@ -1,0 +1,16 @@
+{
+  "name": "promise-aplus-learning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "test:aplus": "promises-aplus-tests adapter.cjs --reporter dot",
+    "demo": "node demo.mjs",
+    "check:lessons": "node scripts/check-lessons.mjs"
+  },
+  "devDependencies": {
+    "promises-aplus-tests": "2.1.2"
+  }
+}

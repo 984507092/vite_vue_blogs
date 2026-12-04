@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-04",
+  "lessonCount": 51,
+  "stageCount": 6,
+  "markdownPages": 58,
+  "depth": {
+    "method": "Han characters after stripping frontmatter and fenced code",
+    "minimum": 1501,
+    "median": 1577,
+    "mean": 1599,
+    "maximum": 1821
+  },
+  "tests": {
+    "core": 8,
+    "scriptCollectorMethods": 1,
+    "independentScriptsExecuted": 51,
+    "langgraphVersion": "1.2.25",
+    "langgraph": 6,
+    "realModelRequests": false,
+    "browserStarted": false
+  },
+  "validation": {
+    "vueCompileErrors": [],
+    "brokenLocalLinks": []
+  },
+  "obsoletePagesRemoved": 22,
+  "lessons": [
+    {
+      "order": 1,
+      "title": "Agent 是什么：目标、行动与反馈",
+      "file": "docs/view/learning/agent/01-Agent基础/01-Agent是什么.md",
+      "script": "lesson_01.py",
+      "hanCharacters": 1821,
+      "characters": 2606,
+      "codeLines": 15
+    },
+    {
+      "order": 2,
+      "title": "Workflow 与 Agent：谁决定下一步",
+      "file": "docs/view/learning/agent/01-Agent基础/02-Workflow与Agent.md",
+      "script": "lesson_02.py",
+      "hanCharacters": 1770,
+      "characters": 2583,
+      "codeLines": 18
+    },
+    {
+      "order": 3,
+      "title": "环境感知、行动与反馈：可靠闭环",
+      "file": "docs/view/learning/agent/01-Agent基础/03-环境感知行动反馈.md",
+      "script": "lesson_03.py",
+      "hanCharacters": 1671,
+      "characters": 2496,
+      "codeLines": 16
+    },
+    {
+      "order": 4,
+      "title": "Tools 工具调用：契约与运行时校验",
+      "file": "docs/view/learning/agent/01-Agent基础/04-Tools工具调用.md",
+      "script": "lesson_04.py",
+      "hanCharacters": 1585,
+      "characters": 2468,
+      "codeLines": 14
+    },
+    {
+      "order": 5,
+      "title": "Skills 技能包：Markdown 指南与资源",
+      "file": "docs/view/learning/agent/01-Agent基础/05-Skills技能包.md",
+      "script": "lesson_05.py",
+      "hanCharacters": 1628,
+      "characters": 2431,
+      "codeLines": 16
+    },
+    {
+      "order": 6,
+      "title": "MCP：协议、客户端与服务端",
+      "file": "docs/view/learning/agent/01-Agent基础/06-MCP模型上下文协议.md",
+      "script": "lesson_06.py",
+      "hanCharacters": 1588,
+      "characters": 2589,
+      "codeLines": 15
+    },
+    {
+      "order": 7,
+      "title": "Prompt：任务指令、证据与输出契约",
+      "file": "docs/view/learning/agent/01-Agent基础/07-Prompt任务指令.md",
+      "script": "lesson_07.py",
+      "hanCharacters": 1679,
+      "characters": 2534,
+      "codeLines": 15
+    },
+    {
+      "order": 8,
+      "title": "Context 与对话历史：模型这次看到了什么",
+      "file": "docs/view/learning/agent/01-Agent基础/08-Context与对话历史.md",
+      "script": "lesson_08.py",
+      "hanCharacters": 1703,
+      "characters": 2447,
+      "codeLines": 12
+    },
+    {
+      "order": 9,
+      "title": "上下文管理：预算、裁剪与摘要",
+      "file": "docs/view/learning/agent/01-Agent基础/09-上下文管理.md",
+      "script": "lesson_09.py",
+      "hanCharacters": 1674,
+      "characters": 2473,
+      "codeLines": 17
+    },
+    {
+      "order": 10,
+      "title": "LLM 工具循环：决策、执行与停止",
+      "file": "docs/view/learning/agent/01-Agent基础/10-LLM工具循环.md",
+      "script": "lesson_10.py",
+      "hanCharacters": 1654,
+      "characters": 2423,
+      "codeLines": 23
+    },
+    {
+      "order": 11,
+      "title": "Python asyncio 事件循环：并发与取消",
+      "file": "docs/view/learning/agent/01-Agent基础/11-Python事件循环.md",
+      "script": "lesson_11.py",
+      "hanCharacters": 1602,
+      "characters": 2581,
+      "codeLines": 15
+    },
+    {
+      "order": 12,
+      "title": "Harness：宿主执行外壳负责什么",
+      "file": "docs/view/learning/agent/02-执行系统/12-Harness宿主执行外壳.md",
+      "script": "lesson_12.py",
+      "hanCharacters": 1611,
+      "characters": 2490,
+      "codeLines": 22
+    },
+    {
+      "order": 13,
+      "title": "执行环境：目录、依赖、凭据与进程",
+      "file": "docs/view/learning/agent/02-执行系统/13-执行环境.md",
+      "script": "lesson_13.py",
+      "hanCharacters": 1624,
+      "characters": 2403,
+      "codeLines": 15
+    },
+    {
+      "order": 14,
+      "title": "状态机：合法转移与不变量",
+      "file": "docs/view/learning/agent/02-执行系统/14-状态机.md",
+      "script": "lesson_14.py",
+      "hanCharacters": 1553,
+      "characters": 2495,
+      "codeLines": 19
+    },
+    {
+      "order": 15,
+      "title": "任务分解：子目标、依赖与验收",
+      "file": "docs/view/learning/agent/02-执行系统/15-任务分解.md",
+      "script": "lesson_15.py",
+      "hanCharacters": 1606,
+      "characters": 2334,
+      "codeLines": 10
+    },
+    {
+      "order": 16,
+      "title": "计划与执行：把建议变成可核验进度",
+      "file": "docs/view/learning/agent/02-执行系统/16-计划执行.md",
+      "script": "lesson_16.py",
+      "hanCharacters": 1581,
+      "characters": 2397,
+      "codeLines": 20
+    },
+    {
+      "order": 17,
+      "title": "动态规划与重规划：算法不能混用术语",
+      "file": "docs/view/learning/agent/02-执行系统/17-动态规划与重规划.md",
+      "script": "lesson_17.py",
+      "hanCharacters": 1676,
+      "characters": 2493,
+      "codeLines": 12
+    },
+    {
+      "order": 18,
+      "title": "预算：步数、费用、时间与停止条件",
+      "file": "docs/view/learning/agent/02-执行系统/18-预算与停止条件.md",
+      "script": "lesson_18.py",
+      "hanCharacters": 1628,
+      "characters": 2382,
+      "codeLines": 20
+    },
+    {
+      "order": 19,
+      "title": "异常检测：业务规则、统计与模型判断",
+      "file": "docs/view/learning/agent/02-执行系统/19-异常检测.md",
+      "script": "lesson_19.py",
+      "hanCharacters": 1632,
+      "characters": 2364,
+      "codeLines": 13
+    },
+    {
+      "order": 20,
+      "title": "异常恢复：重试、降级与结果未知",
+      "file": "docs/view/learning/agent/02-执行系统/20-异常恢复与重试.md",
+      "script": "lesson_20.py",
+      "hanCharacters": 1592,
+      "characters": 2330,
+      "codeLines": 24
+    },
+    {
+      "order": 21,
+      "title": "多模型路由：能力、成本与回退",
+      "file": "docs/view/learning/agent/02-执行系统/21-多模型路由.md",
+      "script": "lesson_21.py",
+      "hanCharacters": 1584,
+      "characters": 2334,
+      "codeLines": 15
+    },
+    {
+      "order": 22,
+      "title": "推理优化：质量、延迟与调用设计",
+      "file": "docs/view/learning/agent/02-执行系统/22-推理优化.md",
+      "script": "lesson_22.py",
+      "hanCharacters": 1576,
+      "characters": 2301,
+      "codeLines": 10
+    },
+    {
+      "order": 23,
+      "title": "缓存：推理复用、权限与失效",
+      "file": "docs/view/learning/agent/02-执行系统/23-缓存与失效.md",
+      "script": "lesson_23.py",
+      "hanCharacters": 1568,
+      "characters": 2287,
+      "codeLines": 11
+    },
+    {
+      "order": 24,
+      "title": "批处理：异步吞吐、关联与部分失败",
+      "file": "docs/view/learning/agent/02-执行系统/24-批处理与吞吐.md",
+      "script": "lesson_24.py",
+      "hanCharacters": 1520,
+      "characters": 2308,
+      "codeLines": 8
+    },
+    {
+      "order": 25,
+      "title": "LangGraph 状态图：节点、边与 Reducer",
+      "file": "docs/view/learning/agent/02-执行系统/25-LangGraph状态图.md",
+      "script": "lesson_25.py",
+      "hanCharacters": 1739,
+      "characters": 2995,
+      "codeLines": 14
+    },
+    {
+      "order": 26,
+      "title": "LangGraph Checkpoint：持久化与恢复",
+      "file": "docs/view/learning/agent/02-执行系统/26-LangGraph检查点.md",
+      "script": "lesson_26.py",
+      "hanCharacters": 1711,
+      "characters": 2960,
+      "codeLines": 13
+    },
+    {
+      "order": 27,
+      "title": "LangGraph Interrupt：人工中断与恢复",
+      "file": "docs/view/learning/agent/02-执行系统/27-LangGraph人工中断.md",
+      "script": "lesson_27.py",
+      "hanCharacters": 1688,
+      "characters": 2961,
+      "codeLines": 17
+    },
+    {
+      "order": 28,
+      "title": "短期记忆：任务状态与工作记忆",
+      "file": "docs/view/learning/agent/03-记忆与知识/28-短期记忆.md",
+      "script": "lesson_28.py",
+      "hanCharacters": 1560,
+      "characters": 2386,
+      "codeLines": 13
+    },
+    {
+      "order": 29,
+      "title": "长期记忆：来源、同意、修订与遗忘",
+      "file": "docs/view/learning/agent/03-记忆与知识/29-长期记忆.md",
+      "script": "lesson_29.py",
+      "hanCharacters": 1529,
+      "characters": 2279,
+      "codeLines": 10
+    },
+    {
+      "order": 30,
+      "title": "记忆检索：相关、可信与当前有效",
+      "file": "docs/view/learning/agent/03-记忆与知识/30-记忆检索.md",
+      "script": "lesson_30.py",
+      "hanCharacters": 1548,
+      "characters": 2286,
+      "codeLines": 12
+    },
+    {
+      "order": 31,
+      "title": "知识库：采集、索引、检索与证据",
+      "file": "docs/view/learning/agent/03-记忆与知识/31-知识库.md",
+      "script": "lesson_31.py",
+      "hanCharacters": 1577,
+      "characters": 2355,
+      "codeLines": 15
+    },
+    {
+      "order": 32,
+      "title": "向量检索：相似度、过滤与混合召回",
+      "file": "docs/view/learning/agent/03-记忆与知识/32-向量检索.md",
+      "script": "lesson_32.py",
+      "hanCharacters": 1543,
+      "characters": 2356,
+      "codeLines": 11
+    },
+    {
+      "order": 33,
+      "title": "Wiki：页面、链接与知识维护",
+      "file": "docs/view/learning/agent/03-记忆与知识/33-Wiki知识组织.md",
+      "script": "lesson_33.py",
+      "hanCharacters": 1542,
+      "characters": 2317,
+      "codeLines": 12
+    },
+    {
+      "order": 34,
+      "title": "知识图谱：实体、关系与证据路径",
+      "file": "docs/view/learning/agent/03-记忆与知识/34-知识图谱.md",
+      "script": "lesson_34.py",
+      "hanCharacters": 1576,
+      "characters": 2377,
+      "codeLines": 21
+    },
+    {
+      "order": 35,
+      "title": "沙箱：隔离资源与能力边界",
+      "file": "docs/view/learning/agent/04-工具与安全/35-沙箱.md",
+      "script": "lesson_35.py",
+      "hanCharacters": 1567,
+      "characters": 2429,
+      "codeLines": 12
+    },
+    {
+      "order": 36,
+      "title": "代码执行：固定程序、参数与结果验证",
+      "file": "docs/view/learning/agent/04-工具与安全/36-代码执行.md",
+      "script": "lesson_36.py",
+      "hanCharacters": 1501,
+      "characters": 2390,
+      "codeLines": 13
+    },
+    {
+      "order": 37,
+      "title": "GUI 交互：观察、动作与验证",
+      "file": "docs/view/learning/agent/04-工具与安全/37-GUI交互.md",
+      "script": "lesson_37.py",
+      "hanCharacters": 1544,
+      "characters": 2337,
+      "codeLines": 14
+    },
+    {
+      "order": 38,
+      "title": "提示注入：不可信内容与指令边界",
+      "file": "docs/view/learning/agent/04-工具与安全/38-提示注入.md",
+      "script": "lesson_38.py",
+      "hanCharacters": 1561,
+      "characters": 2343,
+      "codeLines": 13
+    },
+    {
+      "order": 39,
+      "title": "权限与人工批准：具体操作的授权",
+      "file": "docs/view/learning/agent/04-工具与安全/39-权限与人工批准.md",
+      "script": "lesson_39.py",
+      "hanCharacters": 1589,
+      "characters": 2353,
+      "codeLines": 12
+    },
+    {
+      "order": 40,
+      "title": "幂等：重试不重复产生副作用",
+      "file": "docs/view/learning/agent/04-工具与安全/40-幂等与副作用.md",
+      "script": "lesson_40.py",
+      "hanCharacters": 1512,
+      "characters": 2259,
+      "codeLines": 20
+    },
+    {
+      "order": 41,
+      "title": "Multi-Agent：多个执行者为何协作",
+      "file": "docs/view/learning/agent/05-Multi-Agent/41-Multi-Agent是什么.md",
+      "script": "lesson_41.py",
+      "hanCharacters": 1557,
+      "characters": 2302,
+      "codeLines": 11
+    },
+    {
+      "order": 42,
+      "title": "角色协作：职责、产物与交叉核验",
+      "file": "docs/view/learning/agent/05-Multi-Agent/42-角色与协作.md",
+      "script": "lesson_42.py",
+      "hanCharacters": 1564,
+      "characters": 2311,
+      "codeLines": 14
+    },
+    {
+      "order": 43,
+      "title": "委派协议：任务、状态与可验证回报",
+      "file": "docs/view/learning/agent/05-Multi-Agent/43-委派消息协议.md",
+      "script": "lesson_43.py",
+      "hanCharacters": 1533,
+      "characters": 2528,
+      "codeLines": 15
+    },
+    {
+      "order": 44,
+      "title": "共享状态冲突：所有权、版本与合并",
+      "file": "docs/view/learning/agent/05-Multi-Agent/44-共享状态冲突.md",
+      "script": "lesson_44.py",
+      "hanCharacters": 1557,
+      "characters": 2441,
+      "codeLines": 14
+    },
+    {
+      "order": 45,
+      "title": "调度与并发：就绪队列、限额与取消",
+      "file": "docs/view/learning/agent/05-Multi-Agent/45-调度与并发.md",
+      "script": "lesson_45.py",
+      "hanCharacters": 1553,
+      "characters": 2470,
+      "codeLines": 12
+    },
+    {
+      "order": 46,
+      "title": "Multi-Agent 评估：整体任务与协作增益",
+      "file": "docs/view/learning/agent/05-Multi-Agent/46-Multi-Agent评估.md",
+      "script": "lesson_46.py",
+      "hanCharacters": 1589,
+      "characters": 2396,
+      "codeLines": 9
+    },
+    {
+      "order": 47,
+      "title": "项目一：从零写 Agent Loop",
+      "file": "docs/view/learning/agent/06-完整项目/47-从零写AgentLoop.md",
+      "script": "lesson_47.py",
+      "hanCharacters": 1568,
+      "characters": 2664,
+      "codeLines": 11
+    },
+    {
+      "order": 48,
+      "title": "项目二：研究助手 Harness 与任务契约",
+      "file": "docs/view/learning/agent/06-完整项目/48-研究助手Harness.md",
+      "script": "lesson_48.py",
+      "hanCharacters": 1536,
+      "characters": 2522,
+      "codeLines": 15
+    },
+    {
+      "order": 49,
+      "title": "项目三：测试、Trace 与可观测性",
+      "file": "docs/view/learning/agent/06-完整项目/49-测试与可观测性.md",
+      "script": "lesson_49.py",
+      "hanCharacters": 1568,
+      "characters": 2419,
+      "codeLines": 12
+    },
+    {
+      "order": 50,
+      "title": "项目四：部署、检查点与故障恢复",
+      "file": "docs/view/learning/agent/06-完整项目/50-部署与恢复.md",
+      "script": "lesson_50.py",
+      "hanCharacters": 1573,
+      "characters": 2542,
+      "codeLines": 15
+    },
+    {
+      "order": 51,
+      "title": "项目五：示例验收与扩展路线",
+      "file": "docs/view/learning/agent/06-完整项目/51-示例验收与扩展.md",
+      "script": "lesson_51.py",
+      "hanCharacters": 1556,
+      "characters": 2451,
+      "codeLines": 13
+    }
+  ]
+}

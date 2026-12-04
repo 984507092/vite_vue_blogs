@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client"
+  output = "./generated"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Article {
+  id String @id
+  ownerId String
+  title String
+  audits Audit[]
+  @@index([ownerId, id])
+}
+
+model Audit {
+  id String @id
+  articleId String
+  action String
+  article Article @relation(fields: [articleId], references: [id])
+}
