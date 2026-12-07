@@ -1,0 +1,20 @@
+[project]
+name = "saas-orders-python-lab"
+version = "0.1.0"
+description = "Isolated teaching SaaS orders API with signed fixture tokens and SQLite transactions."
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi==0.128.0",
+  "pydantic==2.14.4",
+  "uvicorn==0.55.0",
+  "anyio==4.12.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "httpx==0.28.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -p no:cacheprovider"
+

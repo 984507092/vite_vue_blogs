@@ -43,5 +43,5 @@ def package_example(example_name):
 
 
 if __name__ == "__main__":
-    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab", "build-tool-lab", "engineering-workspace", "nextjs-lab", "fullstack-lab", "fullstack-nest-lab", "fullstack-python-lab"):
+    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab", "build-tool-lab", "engineering-workspace", "nextjs-lab", "fullstack-lab", "fullstack-nest-lab", "fullstack-python-lab", "saas-orders-lab"):
         package_example(example_name)

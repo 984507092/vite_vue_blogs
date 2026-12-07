@@ -1,7 +1,7 @@
 ---
 layout: home
 title: 首页
-description: 鹤鸣的个人知识库。前端、后端、Python 与 AI，从基础到项目的学习文档。
+description: 鹤鸣的个人知识库。计算机基础、前端、后端、运维与全栈，从原理到项目的学习文档。
 ---
 
 <script setup>

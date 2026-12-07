@@ -155,7 +155,7 @@ if (!requestedCourses.length) {
   checkSupplementalDirectory(docsDirectory)
 }
 
-assert.deepEqual(catalog.domains.map(domain => domain.id), ['frontend', 'backend', 'operations', 'fullstack'])
+assert.deepEqual(catalog.domains.map(domain => domain.id), ['computer', 'frontend', 'backend', 'operations', 'fullstack'])
 assert.equal(catalog.domains.reduce((total, domain) => total + domain.count, 0), catalog.articles.length)
 for (const article of catalog.articles) assert.ok(catalog.domains.some(domain => domain.id === article.domain), `${article.id}: domain missing`)
 for (const course of catalog.courses) assert.ok(catalog.domains.some(domain => domain.id === course.domain), `${course.id}: domain missing`)

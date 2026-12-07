@@ -12,6 +12,8 @@ sources:
 
 # Node.js 从0到1：运行时、API、AI Chat与Agent
 
+> 业务实战补充：[企业后端与 SaaS 订单](../backend-business/index.md)把接口与路由、全局 Token、SSO、角色/菜单/功能权限、租户数据库、订单状态机、事务锁、Redis 和消息队列串成一套课程，提供 Node / NestJS / Python 可运行参考与流程图。
+
 > 官方文档：[Node.js 最新版 API](https://nodejs.org/docs/latest/api/)。该入口随最新版更新；运行课程示例时，以各项目锁定的 Node 版本及对应版本文档为准。
 
 **基础补课入口：[数据与I/O基础23课](./09-数据与IO基础/index.md)**。如果I/O、同步异步、线程、数组处理、浮点与金额精度、文件读写尚不清楚，先从这里开始；目录09是新增位置，学习不必等到最后。

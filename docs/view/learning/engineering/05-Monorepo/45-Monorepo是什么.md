@@ -67,4 +67,4 @@ console.log(JSON.stringify(units, null, 2))
 
 练习列出本项目一次协议字段变化需要改哪些包，再说明子应用独立部署时怎样兼容旧宿主。验收提交真实成员列表、声明图和一项适合或不适合Monorepo的理由。理解组织方式是为协作服务，不以工具名字判断架构先进程度。
 
-[上一阶段](../04-测试与质量/index.md) · [下一课](./46-pnpmWorkspace.md) · [阶段目录](./index.md)
+[上一课](./44b-pnpm依赖管理.md) · [下一课](./46-pnpmWorkspace.md) · [阶段目录](./index.md)

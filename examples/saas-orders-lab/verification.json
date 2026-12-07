@@ -1,0 +1,71 @@
+{
+  "verifiedAt": "2026-12-07",
+  "scope": "JavaScript/TypeScript Node and Nest implementations only; Python has its own evidence",
+  "runtime": {
+    "node": "24.18.0",
+    "sqlite": "3.53.1",
+    "typescript": "5.9.3",
+    "nestjs": "11.2.12"
+  },
+  "checks": {
+    "install": "npm ci --ignore-scripts --no-audit --no-fund: 114 packages",
+    "defaultTest": {
+      "command": "npm test",
+      "strictCompilation": "passed",
+      "passed": 25,
+      "failed": 0,
+      "auth": 3,
+      "domain": 10,
+      "nodeHttp": 6,
+      "nestHttp": 6,
+      "concurrency": "serial test runner; one targeted test opens three independent SQLite Worker connections"
+    },
+    "lessons": {
+      "command": "npm run check:lessons",
+      "executedJavaScriptBlocks": 10,
+      "exactCompiledOrTestedSourceExcerpts": 10,
+      "passed": true
+    },
+    "cli": {
+      "command": "npm run smoke:cli",
+      "passed": true,
+      "implementations": ["node", "nest"],
+      "coverage": ["actual child-process startup", "setup does not overwrite existing env", "token issuer CLI", "create and replay through HTTP", "trusted payment adapter", "warehouse ship", "buyer receive", "payment CLI duplicate callback", "HTTP 200 original snapshot after payment"]
+    },
+    "documentation": {
+      "markdownVuePages": 12,
+      "localLinks": 61,
+      "diagramDefinitions": 4,
+      "diagramStructureAndTargetFiles": "passed",
+      "proseHanCharactersExcludingCodeAndFrontmatter": {
+        "minimum": 1342,
+        "maximum": 1672
+      }
+    }
+  },
+  "regressions": [
+    "missing/expired/tampered Bearer; wrong algorithm/issuer/audience/subject type; correctly signed malformed UTF-8 claims",
+    "SQLite membership revocation overrides old token and old principal; forged role cannot gain warehouse permission",
+    "tenant/owner scope on lists, reads and commands; route permissions differ from business state conflicts",
+    "strict JSON/schema including size, unknown authority fields, duplicate SKU and no implicit numeric coercion",
+    "canonical idempotency hash and unique tenant/user/operation/key; concurrent same-key requests create once",
+    "first create 201; replay 200 with persisted original snapshot even after cancel/payment and restart",
+    "empty legacy idempotency schema upgrades; nonempty legacy data without snapshots is explicitly rejected without inventing history",
+    "version and legal status checks; cancellation restores inventory exactly once",
+    "payment event and payment reference deduplication; changed events and second payment reference conflict",
+    "late payment on cancelled order preserves cancellation and writes refund_pending compensation intent",
+    "create/cancel/payment fault injection rolls data, stock, idempotency, audit and outbox back",
+    "three separate SQLite connections reserve only two units"
+  ],
+  "officialHttpSources": [
+    {"url": "https://nodejs.org/docs/latest-v24.x/api/http.html", "status": 200},
+    {"url": "https://nodejs.org/docs/latest-v24.x/api/crypto.html", "status": 200},
+    {"url": "https://nodejs.org/docs/latest-v24.x/api/sqlite.html", "status": 200},
+    {"url": "https://docs.nestjs.com/guards", "status": 200},
+    {"url": "https://docs.nestjs.com/techniques/validation", "status": 200},
+    {"url": "https://docs.nestjs.com/fundamentals/custom-providers", "status": 200},
+    {"url": "https://docs.nestjs.com/exception-filters", "status": 200},
+    {"url": "https://docs.nestjs.com/faq/request-lifecycle", "status": 200}
+  ],
+  "notClaimed": ["production SSO/OIDC/JWKS integration", "real payment or refund", "Redis integration", "MQ delivery or consumption", "PostgreSQL row-lock validation", "production throughput or failover", "browser UI acceptance", "whole-site build"]
+}

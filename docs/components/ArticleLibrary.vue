@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
         <button v-if="query" class="clear-search" type="button" aria-label="清除搜索" @click="query = ''">清除</button>
       </form>
 
-      <div class="domain-filters" role="group" aria-label="按前端后端运维筛选">
+      <div class="domain-filters" role="group" aria-label="按学习方向筛选">
         <button type="button" :class="{ active: selectedDomain === 'all' }" :aria-pressed="selectedDomain === 'all'" @click="selectedDomain = 'all'">全部方向</button>
         <button v-for="domain in data.domains" :key="domain.id" type="button" :class="{ active: selectedDomain === domain.id }" :aria-pressed="selectedDomain === domain.id" @click="selectedDomain = domain.id">{{ domain.title }}<span>{{ domain.count }}</span></button>
       </div>

@@ -12,6 +12,8 @@ sources:
 
 # NestJS 从0到1：知识库、AI与企业架构
 
+> 业务实战补充：[企业后端与 SaaS 订单](../backend-business/index.md)把接口与路由、全局 Token、SSO、角色/菜单/功能权限、租户数据库、订单状态机、事务锁、Redis 和消息队列串成一套课程，提供 Node / NestJS / Python 可运行参考与流程图。
+
 > 中文社区文档：[NestJS 中文入门](https://docs.nestjs.cn/introduction/)。查具体 API 时，可对照各课引用的英文官方文档和示例锁定版本。
 
 本后端路线共有 **77个独立知识点、九个阶段**，每个知识点一个编号文件，索引不计课程。先讲机制和执行过程，再运行代码，观察正常与失败，最后练习验收。前置JavaScript、Promise和HTTP；基础不足先完成[Node路线](../node/index.md)。

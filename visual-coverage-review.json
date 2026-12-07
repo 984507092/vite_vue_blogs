@@ -2,15 +2,15 @@
   "date": "2026-12-07",
   "scope": "docs/**/*.md excluding .vitepress, public and node_modules",
   "method": "Full-text inventory and per-file teaching decisions, followed by targeted mechanism authoring and review; a structural record is not a claim of exhaustive technical proof.",
-  "totalPages": 1258,
+  "totalPages": 1376,
   "counts": {
-    "diagram": 676,
-    "index": 155,
+    "diagram": 721,
+    "index": 174,
     "existing-visual": 179,
-    "code-or-table": 248
+    "code-or-table": 302
   },
-  "diagrams": 256,
-  "embeddedPages": 844,
+  "diagrams": 279,
+  "embeddedPages": 889,
   "files": [
     {
       "path": "guide/compiler-and-runtime.md",
@@ -109,7 +109,7 @@
       "reason": "首页承担站点介绍、最新文章和分类导航，通过课程卡片进入具体知识点，不以大图替代检索入口。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "d571bd8f95c94ad7f83aab4c17e68d2eb95eea9f482f3d240e87c87b654ff52b",
+      "sha256": "712c021e4b2a5016cae336fcd4b12defb8d5d0365c309366ab727759c10bcf41",
       "title": "首页"
     },
     {
@@ -2244,6 +2244,1068 @@
       "title": "AI 从零到知识库应用：40个独立知识点"
     },
     {
+      "path": "view/learning/backend-business/01-业务与接口设计/01-订单业务边界与领域模型.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "b4a270f0e447597906a2656e9e8c9045e5de08ae8e1745ee0b48d52f17bf0f02",
+      "title": "订单业务边界与领域模型"
+    },
+    {
+      "path": "view/learning/backend-business/01-业务与接口设计/02-HTTP接口与路由契约.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "80620880ac51f6a1c8e7e26ae3ca3f4069d526b9bc8912b5d80336c6c0836434",
+      "title": "HTTP接口与路由契约"
+    },
+    {
+      "path": "view/learning/backend-business/01-业务与接口设计/03-请求分层与错误恢复.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "79226af2824cc8d4dacf677f51a9a84b981db531cb0c52818de1bcacdb74691e",
+      "title": "请求分层与错误恢复"
+    },
+    {
+      "path": "view/learning/backend-business/01-业务与接口设计/index.md",
+      "decision": "index",
+      "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "36bd58ce9868315460a7609d6386ae97c70e732ab751976c4cee776ebc967571",
+      "title": "业务与接口设计：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/01-原生HTTP路由与协议.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "d3148b0a3f55e645656a0899936a3477a3a77f9e97a63f7ecde42b8f381287db",
+      "title": "原生 HTTP 路由：把订单协议变成可执行入口"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/02-输入校验与幂等键.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-create-snapshot-transaction"
+      ],
+      "imageTargets": [],
+      "sha256": "ad2b5137ab4db488553860ee01354c70b55f25f79400d46b33930683c8886c0c",
+      "title": "输入校验与幂等键：让重试只创建一张订单"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/03-全局Bearer与租户上下文.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "241acad6268c1c45978e19ceab7a5235202b48c12b72f1266a3a072ff705ac69",
+      "title": "全局 Bearer 与租户上下文：先验证身份再选择工作空间"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/04-路由权限与资源归属.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "a29a5206850807d6192d931c81a758cce21fe683cb987d136ed9ebafaacb1161",
+      "title": "路由权限与资源归属：角色通过后仍要限定订单范围"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/05-SQLite事务与HTTP验收.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-create-snapshot-transaction"
+      ],
+      "imageTargets": [],
+      "sha256": "bb86ffc41f233410a79dc4e1a5226aa677a07d56f2e7f4029707978611391155",
+      "title": "SQLite 事务与 HTTP 验收：订单、库存和事件一起提交"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/index.md",
+      "decision": "index",
+      "reason": "阶段索引按学习顺序指向五个独立主题，机制图放在正文避免入口重复。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "d0ce8a08dd66739cf5b48469c8894b71c482e9b88955daf47c733b1f745321d4",
+      "title": "Node接口实战：从HTTP到订单事务"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/01-Module与DI共享领域.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-nest-dependency-ownership"
+      ],
+      "imageTargets": [],
+      "sha256": "870ada8be7da31cd60a604487cc5ba80749e1e991594e50f7e6cca0475253c0d",
+      "title": "Module 与 DI：把同一个订单领域接到 NestJS"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/02-DTO与全局验证.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "c9e6c81cddd291e91522d396fd53a7912746bfabb447706ba0e88c099a47cc1d",
+      "title": "DTO 与全局验证：运行时拒绝多余字段和隐式转换"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/03-全局Guard与路由权限.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-request-boundaries"
+      ],
+      "imageTargets": [],
+      "sha256": "b314505404b354100429b32c50ecf084750cd7ad0d48acbf129848f89133a948",
+      "title": "全局 Guard 与路由权限：把认证、能力和数据范围串起来"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/04-Controller与Service事务边界.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-nest-dependency-ownership"
+      ],
+      "imageTargets": [],
+      "sha256": "c8997f1a9839a1d0875db9c589664a0b1a15ce4f67cd3391a4f1a74998260a57",
+      "title": "Controller 与 Service：让事务停在业务边界内"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/05-异常映射与真实HTTP测试.md",
+      "decision": "diagram",
+      "reason": "已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。",
+      "diagramIds": [
+        "saas-http-transaction-error-boundary"
+      ],
+      "imageTargets": [],
+      "sha256": "1df38223c5ca982278513d0d58a30a5890b42c8d33351b911ef6a2f0637488b8",
+      "title": "异常映射与真实 HTTP 测试：验证两套入口遵守同一契约"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/index.md",
+      "decision": "index",
+      "reason": "阶段索引按学习顺序指向五个独立主题，机制图放在正文避免入口重复。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "0bdda45330b1f361d0aec5f456614a49365ad4f0446fe09caabf4db8a15168a2",
+      "title": "NestJS接口实战：把框架能力接到同一订单领域"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/01-APIRouter路由与请求校验.md",
+      "decision": "diagram",
+      "reason": "图解路由进入全局依赖与业务受限查询；正文另用完整严格模型实验解释字节、结构、业务三关口，图不替代Pydantic负例。",
+      "diagramIds": [
+        "saas-python-dependency-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "851a377f1516c23458c900bddf29ff1304ac75cd4e494bc76683b39720189d80",
+      "title": "APIRouter路由与订单请求校验"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/02-全局Bearer与Depends公共例外.md",
+      "decision": "diagram",
+      "reason": "区分精确health公共例外、Bearer解析/验签和后续成员授权；箭头不将fixture签发当真实IdP。",
+      "diagramIds": [
+        "saas-python-dependency-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "2e7d6bc917a85a6f2b8ff11e3a191a98d7b7cbf5ed5e6fe0a3466cee2be4fc7e",
+      "title": "全局Bearer与Depends公共例外"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/03-租户成员与RBAC资源权限.md",
+      "decision": "diagram",
+      "reason": "可信sub、租户选择器、数据库membership、动作集合与资源WHERE是独立证据，图展示它们逐层成立。",
+      "diagramIds": [
+        "saas-python-dependency-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "114c017dfb8e6683c6d775ad3648235245add8f52804c39b9979c403347bd1ab",
+      "title": "租户成员与RBAC资源权限"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/04-Service事务库存与幂等.md",
+      "decision": "diagram",
+      "reason": "把重复分支、新请求条件扣减与提交/回滚画在SQLite实际原子范围内，明确不扩大为PG行锁或远程MQ事务。",
+      "diagramIds": [
+        "saas-python-sqlite-create"
+      ],
+      "imageTargets": [],
+      "sha256": "3da8f9ce3955ee6907631c94a7e21363e830bec492479344ce79bd0af9a1271e",
+      "title": "Service事务库存与幂等"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/05-订单命令与支付状态机.md",
+      "decision": "diagram",
+      "reason": "履约状态与paymentStatus分维度；取消后的迟到支付不回到paid，退款请求和真实执行明确分离。",
+      "diagramIds": [
+        "saas-python-command-payment"
+      ],
+      "imageTargets": [],
+      "sha256": "079332c3816725117c01e87aed6c6482e96d711e3fe69260de94195d580de326",
+      "title": "订单命令与支付状态机"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/06-真实HTTP自动测试与运行.md",
+      "decision": "diagram",
+      "reason": "借用同事务图解释库存后/outbox时故障注入的观察范围；正文测试矩阵与真实TCP fixture保持证据边界。",
+      "diagramIds": [
+        "saas-python-sqlite-create"
+      ],
+      "imageTargets": [],
+      "sha256": "8736ee8bdd0dbbbcae997ec7c3ca1bc2222fcd9413a1417b3a280517fe7d4455",
+      "title": "真实HTTP自动测试与运行"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/index.md",
+      "decision": "index",
+      "reason": "六个独立点按输入、身份、范围、事务、状态与证据建立先修导航；不在目录用系统图冒充已接通外部服务。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "465b3e7cc049dcd652d5f5efd9d46e6b63c3757fec81d48b75ae44b7926707f8",
+      "title": "Python SaaS订单接口实战"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/01-认证与会话Token生命周期.md",
+      "decision": "diagram",
+      "reason": "正文明确拆分凭证签名、issuer/audience、会话撤销与后续授权，需图示证据交接和JWKS刷新边界。",
+      "diagramIds": [
+        "saas-auth-token-trust-chain"
+      ],
+      "imageTargets": [],
+      "sha256": "a1d0de466b9467804a0109b27f6b289d527327fc6b3bfe71e6ccfce857978fde",
+      "title": "认证与会话 Token 生命周期：登录、续期、过期与撤销"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/02-全局JWT验证与撤销.md",
+      "decision": "diagram",
+      "reason": "正文明确拆分凭证签名、issuer/audience、会话撤销与后续授权，需图示证据交接和JWKS刷新边界。",
+      "diagramIds": [
+        "saas-auth-token-trust-chain"
+      ],
+      "imageTargets": [],
+      "sha256": "510eb38addaa38eab37ee7723dbdcc6ba7f2c716e82381170d3e2ffbddea741a",
+      "title": "全局 JWT 验证与撤销：算法、受众、JWKS 与密钥轮换"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/03-OIDC单点登录与PKCE.md",
+      "decision": "diagram",
+      "reason": "正文包含浏览器重定向、后端换码及state/nonce/verifier三份关联，跨主体与通道关系需要专图。",
+      "diagramIds": [
+        "saas-auth-oidc-code-pkce"
+      ],
+      "imageTargets": [],
+      "sha256": "3f9e450c7c2f7f3f859ddb8b74d74b42208d7a777b0fa34c6a9c38d85708bf1a",
+      "title": "OIDC 单点登录：授权码、PKCE、state 与 nonce"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/04-单点退出与多端会话.md",
+      "decision": "diagram",
+      "reason": "正文区分RP本端、全部设备和IdP退出及通知，图示不同会话范围和旧access token有效窗口。",
+      "diagramIds": [
+        "saas-auth-logout-scopes"
+      ],
+      "imageTargets": [],
+      "sha256": "50c3851956d2d5e55f0282665f542ef9c303d38c503e7f1342aba9f1598995f9",
+      "title": "单点退出与多端会话：RP、IdP、Refresh 重放和撤销窗口"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/05-RBAC角色与权限表.md",
+      "decision": "diagram",
+      "reason": "正文实际讨论角色动作、套餐能力或租户/订单范围的交集，图中区分前端展示投影与后端逐请求门禁。",
+      "diagramIds": [
+        "saas-auth-order-permission-intersection"
+      ],
+      "imageTargets": [],
+      "sha256": "1336dd555679cc26326c2886e08c7df83ff2760fa2972155330d5df88342768f",
+      "title": "RBAC：从角色名称到可审计的订单权限表"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/06-菜单按钮与功能授权.md",
+      "decision": "diagram",
+      "reason": "正文实际讨论角色动作、套餐能力或租户/订单范围的交集，图中区分前端展示投影与后端逐请求门禁。",
+      "diagramIds": [
+        "saas-auth-order-permission-intersection"
+      ],
+      "imageTargets": [],
+      "sha256": "16b47e88ccbc7bcdd8fb50fb048148f3310928e582c6c90ddd1f8cb131881ad4",
+      "title": "菜单与按钮功能权限：展示、后端授权和 SaaS Entitlement"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/07-资源数据权限与租户上下文.md",
+      "decision": "diagram",
+      "reason": "正文实际讨论角色动作、套餐能力或租户/订单范围的交集，图中区分前端展示投影与后端逐请求门禁。",
+      "diagramIds": [
+        "saas-auth-order-permission-intersection"
+      ],
+      "imageTargets": [],
+      "sha256": "aeb1fa43ab90cee89f937257c3ec87242270e414ccdaa02633e0bdcce01ca3bb",
+      "title": "资源数据权限与租户上下文：Membership、归属与条件写入"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/08-权限变更与缓存版本.md",
+      "decision": "diagram",
+      "reason": "正文讨论权威变更、版本化缓存、失效通知和并发提交，需明确线性化边界，避免把缓存删除当即时撤权。",
+      "diagramIds": [
+        "saas-auth-policy-version-revocation"
+      ],
+      "imageTargets": [],
+      "sha256": "ac4f7d44d1f1c1f5ef55491391b74d9ec3c7bad1d245d1d354f87f96c4b074cd",
+      "title": "权限变更与缓存版本：撤权窗口、事务线性化与失效通知"
+    },
+    {
+      "path": "view/learning/backend-business/05-认证与权限/index.md",
+      "decision": "index",
+      "reason": "阶段目录列出八篇独立课的学习顺序、运行方法和证据范围，机制图放到对应正文，不重复展示在入口。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "08e95d935294a134ccf7100334489a8d72e08e02de3c2a104c542aea0689e73f",
+      "title": "认证与权限：订单 SaaS 的身份、会话与授权边界"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/01-SaaS租户隔离策略.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-tenant-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "4d682ac72599ea3c3c93bbfecb4f23ca87b744cfeed266f1bef081e9e68cdd5c",
+      "title": "SaaS租户隔离策略"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/02-订单表设计与约束.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-schema-relations"
+      ],
+      "imageTargets": [],
+      "sha256": "100d6529aa1a5ea334bbc863bf7c07962e5f6c4e4dba69897e32a75255940e37",
+      "title": "订单表设计与约束"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/03-分页索引与数据访问.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-schema-relations"
+      ],
+      "imageTargets": [],
+      "sha256": "2fc152d1be658df25ad020b3a59233e7303280395222c7d6f9830208e988db20",
+      "title": "分页索引与数据访问"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/04-连接池与RLS边界.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-tenant-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "4b4e64000e92f654170877175660de4d4edd26783bb2491195f6378414aaae26",
+      "title": "连接池与RLS边界"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/05-套餐配额与租户生命周期.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-tenant-scope"
+      ],
+      "imageTargets": [],
+      "sha256": "587a65785cef95865f3fcc3e29707eea85384499abd44ff9b63e0c798c153a82",
+      "title": "套餐配额与租户生命周期"
+    },
+    {
+      "path": "view/learning/backend-business/06-租户与数据库/index.md",
+      "decision": "index",
+      "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "cd4c210f9948c7c3bb2292c0c4ffefdcebfeceb1292b2174d72f3da681950841",
+      "title": "租户与数据库：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/01-事务边界与锁的选择.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-transaction-boundary"
+      ],
+      "imageTargets": [],
+      "sha256": "267bd2fe9afd57959b4172f1a1dfc53ac757e037fc160d9b5f8bf51034dfa8e5",
+      "title": "事务边界与锁的选择"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/02-下单幂等与库存预留.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-transaction-boundary"
+      ],
+      "imageTargets": [],
+      "sha256": "0d83db9ee8a4578e8ee3d41b15d855f33a28908f6256a3fc411cb582c677280b",
+      "title": "下单幂等与库存预留"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/03-订单状态机与合法命令.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-order-state-machine"
+      ],
+      "imageTargets": [],
+      "sha256": "184ccb5c8d0d0360102626f6cbfd78b6af756aea8c8db092fc732b4c333bb9a4",
+      "title": "订单状态机与合法命令"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/04-支付回调与取消竞态.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-payment-cancel-race"
+      ],
+      "imageTargets": [],
+      "sha256": "00181fe1f7f87266003ec6d8327816b36fc87880af4162114bd8f98327ed1b4a",
+      "title": "支付回调与取消竞态"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/05-发货收货与履约审计.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-fulfillment-flow"
+      ],
+      "imageTargets": [],
+      "sha256": "bd0591a7ce5a70933d83de6bc4ce6445576a61d90700372ed689aeaa58c794cd",
+      "title": "发货收货与履约审计"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/06-退款补偿与超时恢复.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-refund-recovery"
+      ],
+      "imageTargets": [],
+      "sha256": "58519d15479ba96aebc2e16a19354d139507c772d7da87039de6fc1dbc4e23fc",
+      "title": "退款补偿与超时恢复"
+    },
+    {
+      "path": "view/learning/backend-business/07-订单与一致性/index.md",
+      "decision": "index",
+      "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "e4f7885ca6586db52afb5bea80af6d638661fc63803edec5e23dea1b9ba0e4cd",
+      "title": "订单与一致性：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/01-Redis缓存旁路与失效.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-cache-race"
+      ],
+      "imageTargets": [],
+      "sha256": "469bd5573568a35cf459232a3c0bca5545786358d12a739d0a4d041095d13712",
+      "title": "Redis缓存旁路与失效"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/02-什么时候需要消息队列.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-outbox-inbox"
+      ],
+      "imageTargets": [],
+      "sha256": "1f9d82ffbab3d38cfe67988a363d2a367333857d16fd11234959ac16ad8d89b4",
+      "title": "什么时候需要消息队列"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/03-Outbox与消费者去重.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-outbox-inbox"
+      ],
+      "imageTargets": [],
+      "sha256": "97e872c1cc4777babcc9dc5d8fb88925d6c6aa9eeee4c6d03e70e86da29c81eb",
+      "title": "Outbox与消费者去重"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/04-重试死信与顺序处理.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-retry-deadletter"
+      ],
+      "imageTargets": [],
+      "sha256": "89c1599e36eada036ebf143aba745623c22ec698cbbfc086d79274f518fab88d",
+      "title": "重试死信与顺序处理"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/05-超时关单与后台调度.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-payment-cancel-race"
+      ],
+      "imageTargets": [],
+      "sha256": "1900c9cd9ec2dab06c087aa7da5125851ab90bd0d399e2797d5a2b397ad9f83d",
+      "title": "超时关单与后台调度"
+    },
+    {
+      "path": "view/learning/backend-business/08-缓存与消息/index.md",
+      "decision": "index",
+      "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "1ad4a2eec5b982de5490b9ec52349cf09cd456bbb1e1a24f644668d7ba091b16",
+      "title": "缓存与消息：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/09-项目验收/01-项目运行与三栈验收.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-order-state-machine"
+      ],
+      "imageTargets": [],
+      "sha256": "00ea01f6c745d6be429a3a94d3e213987240bb03009b8ba8c51611e7b7dba184",
+      "title": "项目运行与三栈验收"
+    },
+    {
+      "path": "view/learning/backend-business/09-项目验收/02-故障注入与上线清单.md",
+      "decision": "diagram",
+      "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
+      "diagramIds": [
+        "saas-transaction-boundary"
+      ],
+      "imageTargets": [],
+      "sha256": "0ab989aa3a249b63f98a5fa3c23de000d2934ca7816539d7066321f80f05b365",
+      "title": "故障注入与上线清单"
+    },
+    {
+      "path": "view/learning/backend-business/09-项目验收/index.md",
+      "decision": "index",
+      "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "55fd40e7dd44990b3d0b3f68f08d0da0e287fdfaff2ff9adfe111d7c536e6a12",
+      "title": "项目验收：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/index.md",
+      "decision": "index",
+      "reason": "总路线以阶段入口和具体课程链接为主，不用重复所有机制图。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "1f9905076f16f8f96203de72de390b9fe2df439e3968111488b9f43dc4694870",
+      "title": "企业后端与 SaaS 订单：从接口到完整业务"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/01-CPU.md",
+      "decision": "code-or-table",
+      "reason": "取指、译码、寄存器与提交的 text 路径已展开计算步骤，Python 的 CPU 时间和墙钟时间对照把计算与等待分开；这两种形式足以支撑本课的职责与耗时模型。",
+      "diagramIds": [],
+      "sha256": "dee4a8274a0522773f418c672269508e275de2f4d88f473026ca1f84bf875837",
+      "imageTargets": [],
+      "title": "CPU：指令、核心与计算性能"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/02-内存.md",
+      "decision": "code-or-table",
+      "reason": "虚拟地址到权限检查、缓存和主存的 text 流程表达访问层次，bytearray 副本与 memoryview 修改结果显示别名关系；无需另图即可对照地址模型与共享存储边界。",
+      "diagramIds": [],
+      "sha256": "e6a8f2fb28bee90864fa740680446d0329c3afe561276d3f34397cdfeb219038",
+      "imageTargets": [],
+      "title": "内存：字节、地址与工作集"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/03-磁盘.md",
+      "decision": "code-or-table",
+      "reason": "read 的页缓存命中与设备 I/O 分支已有 text 路径，write、flush、fsync 和摘要校验代码分别定位写入层次与正常字节往返；现有步骤足以解释持久化承诺的边界。",
+      "diagramIds": [],
+      "sha256": "b89faee9265f984f3b582c552b344397545551f7a29446d5b5c3fb1eec15caa6",
+      "imageTargets": [],
+      "title": "磁盘：块设备、读写路径与持久化"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/04-缓存.md",
+      "decision": "code-or-table",
+      "reason": "两条缓存行的 OrderedDict 模型逐次更新 LRU 状态，并以顺序四次和跨步十六次未命中对照访问局部性；具体地址序列与计数比笼统硬件示意更适合当前教学范围。",
+      "diagramIds": [],
+      "sha256": "ff3b36fff2f47b544a198a37ec888d53bb41459007ab8efe0e2c8f5ae1199f45",
+      "imageTargets": [],
+      "title": "缓存：局部性、命中与一致性"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/05-指令执行.md",
+      "decision": "code-or-table",
+      "reason": "取指到控制状态更新的 text 流程配合微型机器逐步打印 pc 与 acc，读改写另有三步文本拆解；已能同时跟踪顺序执行、跳转入口和复合操作边界。",
+      "diagramIds": [],
+      "sha256": "7973a4fa232607ed0b8752b81c8e52011ff58df8bf21c2c69cc04f9b5c95d720",
+      "imageTargets": [],
+      "title": "指令执行：从程序计数器到可观察结果"
+    },
+    {
+      "path": "view/learning/computer/01-计算机组成/index.md",
+      "decision": "index",
+      "reason": "本页按 CPU、内存、磁盘、缓存和指令执行排列五课，并用本地文件处理练习连接职责；有序链接与阶段目标足以承担组成领域的导航和复习入口。",
+      "diagramIds": [],
+      "sha256": "b6c27c296abd8ba5750baf7413070346ade354fe992fec24cb977c9c424adc6d",
+      "imageTargets": [],
+      "title": "计算机组成"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/01-进程.md",
+      "decision": "code-or-table",
+      "reason": "创建、就绪、运行、等待和退出已有 text 状态路径，spawn 实验用父子字典差异及队列返回区分隔离与通信；现有状态线和输出已表达进程生命周期与资源边界。",
+      "diagramIds": [],
+      "sha256": "8b1ee31de759a608184a40c84a3e7bac8b640fb98031722fccbec45c2bfe35be",
+      "imageTargets": [],
+      "title": "进程：资源边界、状态与生命周期"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/02-线程.md",
+      "decision": "code-or-table",
+      "reason": "双线程读取零再写回一的 text 交错序列直接暴露丢更新原因，Lock 与 join 代码明确保护和等待位置；足以表达共享对象、临界区和同步责任。",
+      "diagramIds": [],
+      "sha256": "b4ec67e33da5064b87cf2ed9cc0ee60afd2657a70d2369269db77a58ebba4136",
+      "imageTargets": [],
+      "title": "线程：调度、共享与同步"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/03-协程.md",
+      "decision": "code-or-table",
+      "reason": "A 挂起、B 运行、I/O 完成后恢复 A 的 text 时间线呈现让出过程，asyncio.gather 示例区分完成顺序与结果顺序；已有形式能说明等待重叠和单线程阻塞边界。",
+      "diagramIds": [],
+      "sha256": "79af1ebf722509d7a4edb7e05c1305bec44db0affb287adcef04040bdd471973",
+      "imageTargets": [],
+      "title": "协程：挂起、恢复与事件循环"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/04-内存管理.md",
+      "decision": "code-or-table",
+      "reason": "地址翻译、缺页和权限故障在 text 中分支展开，tracemalloc 代码分别记录当前量与峰值；流程和不同统计口径已足以区分系统页面、分配器及对象回收。",
+      "diagramIds": [],
+      "sha256": "3d4eb0869aceb873edba80051f365c6237e6ab7e6bd1fea6c4ec21dd6a18a249",
+      "imageTargets": [],
+      "title": "内存管理：虚拟页、分配与回收"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/05-文件系统.md",
+      "decision": "code-or-table",
+      "reason": "路径到目录、文件对象和句柄的 text 链条表达命名关系，两次打开同一文件的 read 与 tell 结果显示共享内容和独立位置；不增加图片也能说明句柄与内容隔离的区别。",
+      "diagramIds": [],
+      "sha256": "80144ec9eb70ac34d6a7bd066d4bceab3d8df8d699af8229675fad620ce84e2f",
+      "imageTargets": [],
+      "title": "文件系统：路径、元数据与文件内容"
+    },
+    {
+      "path": "view/learning/computer/02-操作系统/index.md",
+      "decision": "index",
+      "reason": "资源隔离、线程调度、协程暂停、内存页和文件组织按顺序提供五个入口，另有进程查看练习；链接列表与学习目标足以建立本阶段的检索路径。",
+      "diagramIds": [],
+      "sha256": "1001b3286aaf7255c0329738b6951ee1cb44bb1fc8f1099588e9ed01bfa060ec",
+      "imageTargets": [],
+      "title": "操作系统"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/01-TCP.md",
+      "decision": "code-or-table",
+      "reason": "编号发送与按序重组的双向 text 路径配合 net 回显 AB 实验，允许观察读取分块变化；已有协议说明和代码足以区分有序字节流、消息边界与业务确认。",
+      "diagramIds": [],
+      "sha256": "825a32d372ae1c540ed077d3fec2ac0f47808d368722208f9e5a8eb393a44a1c",
+      "imageTargets": [],
+      "title": "TCP：可靠、有序的字节流"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/02-UDP.md",
+      "decision": "code-or-table",
+      "reason": "A 和 B 两条数据报各自传递的 text 路径保留消息身份，dgram 例子对照一字节与两字节接收；结合丢失、重复和换序说明，已能表达边界保留与交付不保证。",
+      "diagramIds": [],
+      "sha256": "3e4aac9922f0d394774df879d3e18f5e62c391b45041f6a9b18073c62383df03",
+      "imageTargets": [],
+      "title": "UDP：保留消息边界的数据报"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/03-HTTP.md",
+      "decision": "code-or-table",
+      "reason": "HTTP/1.1 请求响应文本明确方法、首部与内容位置，Node 服务和 curl 对照 200、404 及 no-store；现有报文与状态结果足以讲清协议语义和应用结果的区别。",
+      "diagramIds": [],
+      "sha256": "2c800cc75999b0a3ff80fc4d35034264e096f81b3258c092554c8d275acdc9da",
+      "imageTargets": [],
+      "title": "HTTP：请求、响应与资源语义"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/04-HTTPS.md",
+      "decision": "code-or-table",
+      "reason": "连接、证书验证、密钥派生和加密请求已有 text 步骤，本地证书与 curl --cacert 对照保留信任及主机名检查；具体命令足以表达加密和认证分工。",
+      "diagramIds": [],
+      "sha256": "0c177320de9cbfdd0151d464ca747a5c340a37cb7a5e263917c074de774b3d28",
+      "imageTargets": [],
+      "title": "HTTPS：经过认证的加密 HTTP"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/05-DNS.md",
+      "decision": "code-or-table",
+      "reason": "本地解析、递归解析器与缓存分支通过 text 树状路径呈现，手动时钟模型在零、十、三十一秒比较旧值与新值；现有模型足以解释 TTL 与分层查询而不暗示全球同时更新。",
+      "diagramIds": [],
+      "sha256": "26523c9c00cd0f109999707f9f54d583dd3ff89ec2757344f04e35842a9eb499",
+      "imageTargets": [],
+      "title": "DNS：名称、记录与缓存"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/06-TLS.md",
+      "decision": "code-or-table",
+      "reason": "双列 text 时序列出 ClientHello、ServerHello、证书和 Finished 的方向，openssl 命令核对版本与名称；已有时序及参数说明足以区分密钥协商、身份认证和记录保护。",
+      "diagramIds": [],
+      "sha256": "bc20bb44a19cc3b7a2d3ad6e49d644131dcc2f8b84deff3cf45a82421dae226b",
+      "imageTargets": [],
+      "title": "TLS：身份认证、密钥协商与加密记录"
+    },
+    {
+      "path": "view/learning/computer/03-网络基础/index.md",
+      "decision": "index",
+      "reason": "TCP/UDP、HTTP/HTTPS 和 DNS/TLS 六课按服务层次成对排列，并引导观察协议与 Timing；这种链接分组已能承担网络领域的选课和阶段衔接。",
+      "diagramIds": [],
+      "sha256": "6385f8aea3639230d8b817b061f90da713d8c076a59dc35d85090a7dee15e097",
+      "imageTargets": [],
+      "title": "网络基础"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/01-数组.md",
+      "decision": "code-or-table",
+      "reason": "插入前、搬移后和写入后的 text 槽位快照显示右移顺序，Int32Array 代码与复杂度表区分长度、容量和操作成本；现有快照足以说明连续数组模型。",
+      "diagramIds": [],
+      "sha256": "97231c9456a9ddb0e469a5606a87960a9a03bc2da4634ab8e18f2ce816997759",
+      "imageTargets": [],
+      "title": "数组：连续存储与按下标访问"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/02-链表.md",
+      "decision": "code-or-table",
+      "reason": "head 到 A、B、C 的 text 引用链配合哨兵删除代码及删中间、删头结果，直接显示连接修改与新头返回；已能追踪节点可达关系，无需再画同一条链。",
+      "diagramIds": [],
+      "sha256": "cc905b5f493566918bff8af7e05bed52e86392c5406485a28341c17f9e56fb8c",
+      "imageTargets": [],
+      "title": "链表：用节点引用连接可变序列"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/03-栈.md",
+      "decision": "code-or-table",
+      "reason": "A、B、C 入栈和逆序出栈已有 text 顺序，括号匹配代码通过交叉括号、未关闭和空串结果解释栈顶；具体操作足以呈现后进先出的约束。",
+      "diagramIds": [],
+      "sha256": "6c3a4dfb0e468cf575d03b669b1927d2ab427c4086681e5d547b3d37aaf6974b",
+      "imageTargets": [],
+      "title": "栈：后进先出与最近未完成的任务"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/04-队列.md",
+      "decision": "code-or-table",
+      "reason": "容量三的 text 槽位快照同时标出 head、size 和逻辑顺序，RingQueue 入队出队代码演示回绕复用；现有状态对照足以解释物理下标与 FIFO 顺序的区别。",
+      "diagramIds": [],
+      "sha256": "39d6cfcf1ed15a5a8c7ea898d5f90956b6d5a8960221ce3d45f929a86ebea94c",
+      "imageTargets": [],
+      "title": "队列：先进先出与环形缓冲区"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/05-树.md",
+      "decision": "code-or-table",
+      "reason": "七节点 text 树已标根、叶子和深度，中序显式栈与查找代码再给有序结果及未命中；静态树形和遍历过程足以支撑层级、搜索约束与高度成本。",
+      "diagramIds": [],
+      "sha256": "05ca7175ee0322ff3b020481fd35e2799c3793c0de103287d5ddde7b2dce77fb",
+      "imageTargets": [],
+      "title": "树：层级关系、遍历与搜索高度"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/06-哈希表.md",
+      "decision": "code-or-table",
+      "reason": "键到哈希、桶和原键比较的 text 链条配合 ab 与 ba 的碰撞输出，显示同桶共存和单键更新；已有代码足以区分桶定位、冲突与键相等。",
+      "diagramIds": [],
+      "sha256": "41ba734a5d00356ce9051a0dea34fbe00f48d96f90619ad8f327a29e84448e39",
+      "imageTargets": [],
+      "title": "哈希表：把键映射到桶并处理冲突"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/07-图.md",
+      "decision": "code-or-table",
+      "reason": "A 至 D 的 text 邻接表保留环和两条可达路径，BFS 代码展示队首下标、发现时标记和前驱恢复；已有邻接关系与路径输出足以说明按层搜索。",
+      "diagramIds": [],
+      "sha256": "9f843785f5a452af4b15383446d38a520cdd7cd298e663dd1f09e416350004d8",
+      "imageTargets": [],
+      "title": "图：关系网络、邻接表与宽度优先搜索"
+    },
+    {
+      "path": "view/learning/computer/04-数据结构/index.md",
+      "decision": "index",
+      "reason": "七种结构按数组、链表、栈队列、树、哈希表和图排列，练习再将撤销、排队和索引映射到结构；目录链接已能承担访问模式导向的学习入口。",
+      "diagramIds": [],
+      "sha256": "24a1db8fae8a48ecc320141cab903eb1d6ca372baf2fee7ce30b23e5ad3ad6e1",
+      "imageTargets": [],
+      "title": "数据结构"
+    },
+    {
+      "path": "view/learning/computer/05-算法/01-排序.md",
+      "decision": "code-or-table",
+      "reason": "有序前缀用竖线分隔的 text 快照逐轮扩大，插入排序代码对照原输入与相等分数顺序，算法表另列快排最坏成本；现有形式足以跟踪搬移、不变式和稳定性。",
+      "diagramIds": [],
+      "sha256": "4c1dd8593cfdefcd074024016b263a49c6c4f1409f353a40bd0d4c213a4d39da",
+      "imageTargets": [],
+      "title": "排序：从插入排序理解有序区间"
+    },
+    {
+      "path": "view/learning/computer/05-算法/02-搜索.md",
+      "decision": "code-or-table",
+      "reason": "text 规则逐项列出中点比较后的左右边界更新，lowerBound 输出包含重复值、插入位置和空数组；代码与半开区间说明已能表达候选收缩与有序前提。",
+      "diagramIds": [],
+      "sha256": "4b3de4f0748f8677b5f0b57a7175f5c506fc58169e5f18ef9351d3bd504ec819",
+      "imageTargets": [],
+      "title": "搜索：线性扫描与有序数组的二分边界"
+    },
+    {
+      "path": "view/learning/computer/05-算法/03-递归.md",
+      "decision": "code-or-table",
+      "reason": "sum(0) 到 sum(3) 的缩进 text 调用链与返回值序列呈现待完成加法，enter/return 日志显示反向展开；现有形式足以追踪栈帧和终止过程。",
+      "diagramIds": [],
+      "sha256": "f258ce6527a7bc3ea4ca453c0262faaf88bc8239f8ce35cd5b62f2de4d07d232",
+      "imageTargets": [],
+      "title": "递归：用更小的问题建立返回过程"
+    },
+    {
+      "path": "view/learning/computer/05-算法/04-动态规划.md",
+      "decision": "code-or-table",
+      "reason": "金额和 dp 值的 text 对照列出零到六的状态，代码分开初始化、递增转移及 chosen 路径恢复；已有表格化数据与不可达输出足以说明依赖顺序和最优方案。",
+      "diagramIds": [],
+      "sha256": "f46c43d81a5d9d9b4f4050b73ae11b8a64598de79604fd7f60b51993d9c4db89",
+      "imageTargets": [],
+      "title": "动态规划：定义状态并复用子问题答案"
+    },
+    {
+      "path": "view/learning/computer/05-算法/05-贪心.md",
+      "decision": "code-or-table",
+      "reason": "B、C、D 的 text 半开区间链说明端点兼容，区间选择代码配合硬币四加一加一的反例；现有具体方案与交换论证足以界定贪心成立条件。",
+      "diagramIds": [],
+      "sha256": "0d8d0176e46ad5a8e961116dee4940357d50745617d461a1dd005f5291b2a93a",
+      "imageTargets": [],
+      "title": "贪心：局部选择成立的条件与反例"
+    },
+    {
+      "path": "view/learning/computer/05-算法/index.md",
+      "decision": "index",
+      "reason": "排序、搜索、递归、动态规划和贪心五课由输入前提与正确性串联，二分区间和零钱对照练习提供复习任务；目录足以承担算法分析路线导航。",
+      "diagramIds": [],
+      "sha256": "032bf01fd23095e4931eb5865090f522acd55b0610cf3e027931b2dffc119c0a",
+      "imageTargets": [],
+      "title": "算法"
+    },
+    {
+      "path": "view/learning/computer/06-编码基础/01-ASCII.md",
+      "decision": "code-or-table",
+      "reason": "字母、数字、标点和控制字符表列出编号与用途，A0 换行的码点与 UTF-8 字节输出可直接比较；现有表与代码足以说明 ASCII 映射和兼容范围。",
+      "diagramIds": [],
+      "sha256": "20c2872974a952bae3840a77601ff033b0e48a716d077c2220cf4bcce9d08c46",
+      "imageTargets": [],
+      "title": "ASCII：字符如何映射成数字"
+    },
+    {
+      "path": "view/learning/computer/06-编码基础/02-Unicode.md",
+      "decision": "code-or-table",
+      "reason": "emoji 的编码单元、码点与字节三列表明确计数单位，A中😀 和 NFC 比较代码显示长度及序列差异；已有单位对照足以区分编号、编码和用户感知字符。",
+      "diagramIds": [],
+      "sha256": "e17ca61744cb1db54592d96180a5270077c9699c3c994a3289286706c316cb5c",
+      "imageTargets": [],
+      "title": "Unicode：码点、编码单元与用户看到的字符"
+    },
+    {
+      "path": "view/learning/computer/06-编码基础/03-UTF-8.md",
+      "decision": "code-or-table",
+      "reason": "码点范围与字节前缀表明确变长编码布局，十六进制往返和拆开中字节的流式代码显示缓冲边界；现有表格与分块结果足以说明字节表示和解码状态。",
+      "diagramIds": [],
+      "sha256": "4c16fd837a636fd0ccc0a61559f2364c26c78c94ccacc5701e99aa87bb40159e",
+      "imageTargets": [],
+      "title": "UTF-8：把 Unicode 编成可传输的字节"
+    },
+    {
+      "path": "view/learning/computer/06-编码基础/04-二进制.md",
+      "decision": "code-or-table",
+      "reason": "位权与补码公式给出解释规则，DataView 大小端读取及 Number 位运算、BigInt 输出对照同一位模式；已有数值结果足以表达位宽、符号和字节序。",
+      "diagramIds": [],
+      "sha256": "5a1102d89983d3ab87267fb0421e0f2d29510b24569e79a20a74e9b7e9824c6c",
+      "imageTargets": [],
+      "title": "二进制：位、字节、整数与数据解释"
+    },
+    {
+      "path": "view/learning/computer/06-编码基础/index.md",
+      "decision": "index",
+      "reason": "ASCII、Unicode、UTF-8 和二进制四课沿编号到存储顺序链接，长度与汉字分块实验作为串联任务；目录已能帮助读者按计数单位定位所需正文。",
+      "diagramIds": [],
+      "sha256": "7ef5c908aa8b7a94eb46fccf6afe4326ab8354ef1ffcf74307c700e1dcedeac7",
+      "imageTargets": [],
+      "title": "编码基础"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/01-词法分析.md",
+      "decision": "code-or-table",
+      "reason": "源码到 Token 流的 text 例子给出类型与顺序，扫描器代码输出 12、加号、3 的起始位置；已有分类和位置结果足以呈现字符扫描与词法边界。",
+      "diagramIds": [],
+      "sha256": "34b6709310f6812553bf28ac413cc884d7f39a1d68ba35e99f1f0379fa9f1ab4",
+      "imageTargets": [],
+      "title": "词法分析：从源码字符到 Token"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/02-语法分析.md",
+      "decision": "code-or-table",
+      "reason": "Expression 文法在 text 中明确数字加法的重复结构，解析器消费位置和 BinaryExpression 组合代码展示左结合及多余输入检查；现有规则与树节点字段足以表达解析关系。",
+      "diagramIds": [],
+      "sha256": "78881478243901f585a857bb244519bf4e97b39e5bcd6891d5a69482b8ccfb02",
+      "imageTargets": [],
+      "title": "语法分析：用文法组织 Token"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/03-AST.md",
+      "decision": "code-or-table",
+      "reason": "加法根和乘法子树已有 text 树图，手写节点与递归 evaluate 代码输出七；静态结构和求值过程足以显示优先级、节点嵌套与源码结构的区别。",
+      "diagramIds": [],
+      "sha256": "9f2500a68e322f351e0bbd12890e71701cb7c2cc14d7d82335ae30448324c427",
+      "imageTargets": [],
+      "title": "AST：用抽象语法树表示代码含义"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/04-字节码.md",
+      "decision": "code-or-table",
+      "reason": "PUSH、ADD、MUL、RETURN 的 text 指令线逐步列出操作数栈内容，小解释器代码检查栈平衡和指令合法性；现有状态序列足以解释虚拟指令执行。",
+      "diagramIds": [],
+      "sha256": "d4b8c96f42f885ddf1a32e73437c44972b77dc9ef050a445d1ec3368a216f1e4",
+      "imageTargets": [],
+      "title": "字节码：位于源码与机器码之间的指令"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/05-JIT.md",
+      "decision": "code-or-table",
+      "reason": "反馈、编译、假设检查和回退已有 text 分支路径，数值累加及字符串调用代码固定语言语义；现有流程足以说明优化策略而不虚构必然触发的去优化。",
+      "diagramIds": [],
+      "sha256": "28efdb35ab9dd8a75678eb51069995f5da3bb5381e3025acd4236bba7b0b945b",
+      "imageTargets": [],
+      "title": "JIT：运行时编译、反馈与去优化"
+    },
+    {
+      "path": "view/learning/computer/07-编译原理/index.md",
+      "decision": "index",
+      "reason": "词法、语法、AST、字节码与 JIT 五课按中间表示顺序排列，并用 12 加 3 的实验连接 Token 和指令；链接目录足以承担编译执行链的学习入口。",
+      "diagramIds": [],
+      "sha256": "53ac1d3fd3f0b196c176294d7850bfa36725c3afb1130709c1a587975f361acc",
+      "imageTargets": [],
+      "title": "编译原理"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/01-HTTP请求全过程.md",
+      "decision": "code-or-table",
+      "reason": "缓存直接回答和连接复用的 text 分支已避免固定串行清单，本地 ETag、304 与跨端口 fetch 代码呈现缓存和 CORS 的可观察差异；现有分支与请求记录足以支撑全过程。",
+      "diagramIds": [],
+      "sha256": "b415d1781309aac789e065742b6c5199a03b6209e127ff0dac755b74a7214f02",
+      "imageTargets": [],
+      "title": "一个 HTTP 请求从地址栏到页面经历了什么"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/02-DNS域名解析.md",
+      "decision": "code-or-table",
+      "reason": "递归解析器到根、顶级域和权威的 text 往返序列明确谁继续查询，本地定值应答器则输出记录与 TTL；现有时序和报文字段足以区分授权查找、缓存期限与实验范围。",
+      "diagramIds": [],
+      "sha256": "034e43bc30b2e3c6589b45f495394fbb7fa7d47cefeb119303d39518596a646d",
+      "imageTargets": [],
+      "title": "DNS 是怎么解析域名的：递归、迭代与缓存"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/03-TCP三次握手与四次挥手.md",
+      "decision": "code-or-table",
+      "reason": "双列 text 时序同时列出 SYN、FIN、序列号、确认号及连接状态，半关闭代码与状态查看命令对照发送结束后继续接收；已有时序足以表达双向关闭和 TIME_WAIT。",
+      "diagramIds": [],
+      "sha256": "2af88c1ef705a8f3b560274a458d30b6e54883721039e91b336bea4a01232ed5",
+      "imageTargets": [],
+      "title": "TCP 为什么需要三次握手：建立、半关闭与四次挥手"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/04-进程与线程的区别.md",
+      "decision": "code-or-table",
+      "reason": "比较表按地址空间、执行状态、通信、故障和成本区分进程线程，单工作池实验用 PID 与字典变化对照共享；现有并列表和输出足以表达资源及调度边界。",
+      "diagramIds": [],
+      "sha256": "f0859ee6eea78f5a162fa0134656efd5c035c4a2a2dcd72748e6b455d3ab7dc5",
+      "imageTargets": [],
+      "title": "进程和线程有什么区别：从资源边界到调度与排查"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/05-内存堆与栈.md",
+      "decision": "code-or-table",
+      "reason": "main、parse、readToken 的 text 调用返回线展示栈顺序，闭包计数器及 Uint8Array 视图副本代码对照生命周期；现有例子足以解释保留关系而不臆测物理位置。",
+      "diagramIds": [],
+      "sha256": "46aec839d65f503534367baafa64a29e610a8ca9f7421f51d363ae59201e9284",
+      "imageTargets": [],
+      "title": "内存堆和栈分别是什么：从函数调用到动态分配与故障排查"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/06-哈希表为什么查询快.md",
+      "decision": "code-or-table",
+      "reason": "hash 到桶再比较原键的 text 路径展示候选缩小，四桶改八桶的代码直接输出比较次数三变二和负载零点五；现有数据与扩容总账足以表达平均、均摊和最坏边界。",
+      "diagramIds": [],
+      "sha256": "2c21dc10642496f92639d01d14012a1ebb86b17be936c557eca96c7df5e44db1",
+      "imageTargets": [],
+      "title": "哈希表为什么查询快：从定位桶到均摊成本"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/07-CPU执行JavaScript.md",
+      "decision": "code-or-table",
+      "reason": "源码、引擎、宿主、系统和硬件的职责表连接执行层次，double 与 A、D、C、B 输出分别追踪同步求值和异步安排；现有表和代码足以串联执行链并区分各层责任。",
+      "diagramIds": [],
+      "sha256": "a59658a442d0f0aa45e2336cacb7534f2479698d1c0ab276fe20a58a6c0072b9",
+      "imageTargets": [],
+      "title": "CPU 如何执行一段 JavaScript 代码？"
+    },
+    {
+      "path": "view/learning/computer/08-核心原理/index.md",
+      "decision": "index",
+      "reason": "七个完整问题按请求、解析、连接、调度、存储、索引和执行列出独立入口，并要求读者补缓存异常分支；问题清单已足以承担跨领域复习与检索用途。",
+      "diagramIds": [],
+      "sha256": "48ae5a3f8a82761bbc9b14d7beddad7cac3801e30adb7e48a207223e830f90a5",
+      "imageTargets": [],
+      "title": "七个核心原理"
+    },
+    {
+      "path": "view/learning/computer/index.md",
+      "decision": "index",
+      "reason": "总览用七领域表链接三十七个基础概念，再列七篇核心问题和四步学习法；表格及分组链接已经表达课程范围、学习顺序与其他技术路线的衔接。",
+      "diagramIds": [],
+      "sha256": "cd5f4710a1dec0009afab608a420c915b3f5d853491709b2147328c2a11a334c",
+      "imageTargets": [],
+      "title": "计算机基础知识"
+    },
+    {
       "path": "view/learning/engineering/01-模块与编译原理/01-ESM模块.md",
       "decision": "diagram",
       "reason": "为「ESM模块：静态结构与实时绑定」补「模块循环：连接成功不等于值已初始化」，解释从导入声明到执行、完整两文件实验中需要跨步骤或跨对象理解的关系。",
@@ -2273,8 +3335,17 @@
         "engineering-module-graph"
       ],
       "imageTargets": [],
-      "sha256": "6129ad9a7a29b5dc4f580a79248cf47d29b8310f096dfc32cb9d2752af2defa5",
+      "sha256": "16dcfb46ea1347f05c981c4445b0e906c8d51b34efbb8b864783471df2518e2c",
       "title": "模块依赖图：入口、边与失效传播"
+    },
+    {
+      "path": "view/learning/engineering/01-模块与编译原理/03b-模块打包原理.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：正文有入口→resolve→load/transform→parse/collect→graph/link→optimize→chunk/render→emit的ASCII职责链，以及逐阶段问题/失败表；完整requireModule工厂与cache实验解释先入缓存、再初始化及循环时半成品exports，且明确不冒充ESM打包器。当前文字流程、表与可运行代码已足以连接构建阶段和运行时缓存；未来若补图宜单独对照依赖图、Chunk和装载映射，当前未嵌图，不记existing-visual。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "bc7ce49d8ab41dfb9152c57f2afe77ea52ea298d7e40a360d4958f7f0a5af9fc",
+      "title": "模块打包原理：从源码依赖图到可执行产物"
     },
     {
       "path": "view/learning/engineering/01-模块与编译原理/04-AST抽象语法树.md",
@@ -2284,7 +3355,7 @@
         "engineering-ast-transform-boundaries"
       ],
       "imageTargets": [],
-      "sha256": "427a4dabe63358ee6ed9633e47d699ed191656f8408ea54e81d76193385b8a03",
+      "sha256": "191558975d081b547c2d41e0424ffa737e7c5d1f45aa5974507e9befeb8dcf85",
       "title": "AST：从文本语法到可变换结构"
     },
     {
@@ -2338,7 +3409,7 @@
       "reason": "本页为工程化阶段1：模块与编译原理，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "81eeeee68b0f844b8af56a75af8f4e4918ad2392fbb5bb50a74110c5101bc7ec",
+      "sha256": "f87a7643b70474dd1e3423719ad222e5126c1bc5e026fa08cc555d684c7a0378",
       "title": "模块与编译原理"
     },
     {
@@ -2621,6 +3692,33 @@
       "title": "编译与样式"
     },
     {
+      "path": "view/learning/engineering/04-测试与质量/33-ESLint代码检查.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：ESLint页以解析AST、作用域和规则诊断解释机制，flat config完整展示files/ignores/languageOptions/rules的不同职责，并用正例、unused/eqeqeq/no-undef反例、print-config与fix退出结果检验门禁。规则匹配和诊断位置由配置/代码对照更精确表达，无需把静态检查画成业务成功流水线；当前无嵌入图。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "7d8bf7d1d15fe9980c25f64825c8df039757b71b90cf3eb277c5ac7f25b30b83",
+      "title": "ESLint代码检查：语法树、规则与失败门禁"
+    },
+    {
+      "path": "view/learning/engineering/04-测试与质量/34-Prettier代码格式化.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：Prettier页明确解析后重新打印，完整配置与忽略文件、check失败→write改写→check通过及重复write无差异构成直接可验证的状态对照；另说明printWidth非硬截断、eslint-config-prettier只关冲突规则。当前命令/前后文本足以解释只读检查、写入与幂等前提；图不是理解此短实验的必要条件，未冒称已有机制图。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "b92b53990752b6b7c4571566321b9fcdb5244f7e0ce02b4ca56429e04f72b758",
+      "title": "Prettier代码格式化：解析打印、统一配置与检查模式"
+    },
+    {
+      "path": "view/learning/engineering/04-测试与质量/35-Husky提交钩子.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：Husky页按Git事件、prepare安装、受版本管理的pre-commit和命令非零退出逐段接线，完整隔离仓库实验显示提交被拒绝、修复并重新暂存、再次提交；还区分工作区与暂存快照、--no-verify/HUSKY=0和CI独立门禁。当前步骤与Git命令足够解释生命周期和可绕过边界；未来可画本地/CI双门禁，但此页无实际嵌图。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "5234b679d8580fe6c7f11d551883ae761e2399f53982d4b44a43d175e472fb0b",
+      "title": "Husky提交钩子：本地反馈、prepare与可绕过边界"
+    },
+    {
       "path": "view/learning/engineering/04-测试与质量/41-Vitest运行与配置.md",
       "decision": "existing-visual",
       "reason": "「Vitest运行与配置：测试进程、环境与确定性」已包含「测试证据分层：绿色命令各自证明什么」，其读取/执行边界与本页配置如何成为运行证据、执行资源与确定性对应；保留现图，不重复创建同一机制。",
@@ -2628,7 +3726,7 @@
         "engineering-test-evidence"
       ],
       "imageTargets": [],
-      "sha256": "b18919fc84aa356fc8cb1341411d4b8f9d188cb747d96a9596449f52280d60b6",
+      "sha256": "9b10f46d918b862d64c110c5466b65ae00efe937707ea58e346efe41729a4dea",
       "title": "Vitest运行与配置：测试进程、环境与确定性"
     },
     {
@@ -2659,8 +3757,26 @@
         "engineering-test-evidence"
       ],
       "imageTargets": [],
-      "sha256": "8a9b64fa50f90a0281a06e15cf7fe7da4484080426f44c2b98a2fc2151274a81",
+      "sha256": "8403a38568ca8da3bfe101346feab25a90af28d0e4e55815d2b9421826c48680",
       "title": "集成契约与验证层次：包、产物和浏览器"
+    },
+    {
+      "path": "view/learning/engineering/04-测试与质量/44a-Playwright浏览器测试.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：Playwright页给出完整HTML、只服务固定路径的HTTP服务器、webServer/baseURL和workers配置，以及成功添加/空输入拒绝/新上下文隔离两项测试；正文区分actionability自动等待与业务完成、浏览器上下文与后端存储清理。当前配置和可运行定位器断言明确执行者与观察条件，报告/trace用于真实失败证据，未假称存在截图或原理图；后续可视化可强调context隔离而非通用点击流水线。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "4571a3ff2ed73d0bdaaa22be95e87a33aef1299c46d7d920058611f5813e0be1",
+      "title": "Playwright浏览器测试：定位器、等待与隔离上下文"
+    },
+    {
+      "path": "view/learning/engineering/04-测试与质量/44b-CICD自动构建.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：CI/CD页用完整工程及顺序YAML表达固定提交→冻结安装→lint/format/test→build→产物导入/字节预算→artifact交接，并明确失败会阻断成功上传、安装cache不是受测产物、CD权限和同SHA交接另行处理。当前YAML即精确的可执行流程，命令与失败演练足以解释依赖和门禁；未来可以画CI/CD权限边界图，当前未嵌图，也未把模板存在算远端运行通过。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "ea8a525eee433b745cde57fec95366026b41aa520e135b943fd1d2c30da7c71a",
+      "title": "CI/CD自动构建：冻结安装、质量门禁与产物交接"
     },
     {
       "path": "view/learning/engineering/04-测试与质量/index.md",
@@ -2668,8 +3784,26 @@
       "reason": "本页为测试与质量，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "2ba1329604935d182adfdad057c3bccc303c7e668b70f751225fad95f328a42e",
+      "sha256": "b2335a259a6a29ef20332b8c84eb8733fc18afd5d62acc36f2cd3ca670017d1d",
       "title": "测试与质量"
+    },
+    {
+      "path": "view/learning/engineering/05-Monorepo/44a-npm依赖管理.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：npm页已有具体app→is-odd→is-number与semver的ASCII声明图和node_modules布局对照，语义版本表、npm ls/explain、ci哈希不变/清单冲突、omit=dev实验区分声明、解析和磁盘集合。当前文本图与真实命令能准确说明提升带来的幽灵依赖和冻结安装边界，无需再画不含版本与路径的泛化图；该ASCII归本记录code-or-table，diagramIds保持空。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "5b67e2e80c84a36e61c11f659c3702b848bde73f9b6b717dbe3df913c671babb",
+      "title": "npm依赖管理：清单、锁文件与可复现安装"
+    },
+    {
+      "path": "view/learning/engineering/05-Monorepo/44b-pnpm依赖管理.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：pnpm页已有store→文件导入→.pnpm虚拟存储→包旁依赖链接→顶层直接入口的ASCII路径图，并用Get-Item/require.resolve/list/why核验，明确hardlink、clone/copy与目录symlink/junction不同。冻结冲突、未声明导入失败/补声明成功及命令对照直接验证声明边界；此机制确实需要结构表达，现有具体ASCII已承担，不能因无SVG判无图解，也不能冒称MechanismDiagram已嵌入。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "406273562530a3e8684b24ab4f9d853312905974b7721492cf6dc4af50928284",
+      "title": "pnpm依赖管理：内容存储、链接与声明边界"
     },
     {
       "path": "view/learning/engineering/05-Monorepo/45-Monorepo是什么.md",
@@ -2679,7 +3813,7 @@
         "engineering-workspace-graph"
       ],
       "imageTargets": [],
-      "sha256": "daab85273dadf79a89fbd174f6eea4195a6c1851884228314ca3c3a40e614655",
+      "sha256": "1dab148a99789b23cb84b592bd06059774480a017ba8d483156f5fb287f43abf",
       "title": "Monorepo是什么：一个仓库与多个交付边界"
     },
     {
@@ -2745,7 +3879,7 @@
       "reason": "本页为Monorepo，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "fee7a49d93079188d96983d14c60b3b1cdad7af3828f4279f45187737347f778",
+      "sha256": "947ea73cf7093b88796d0369b6df8e95ec6026793a4f88882002858ac8f8a556",
       "title": "Monorepo"
     },
     {
@@ -3012,7 +4146,7 @@
       "reason": "本页为前端工程化：从模块原理到构建与微前端，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "406445725d083cb2bd6977057fd3c66d2f0545ece7654c00a8883d2a420b54b5",
+      "sha256": "07baaf1a859258a241430816c0aee1786816cb10481af8cf17be1a891d1643ab",
       "title": "前端工程化：从模块原理到构建与微前端"
     },
     {
@@ -6328,7 +7462,7 @@
       "imageTargets": [
         "/fullstack/request-transaction.svg"
       ],
-      "sha256": "2fb81ddcf8132958360ecd467de38cbe17a4846531cff0f30e4b8660304d2650",
+      "sha256": "62a7a677ca2ca0c39a05f8064a65880bc18f5eeb7baa2ac3346d45829fc2a5c4",
       "title": "全栈开发：从零到项目"
     },
     {
@@ -8072,7 +9206,7 @@
       "reason": "NestJS 从0到1：知识库、AI与企业架构承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "dfc609a345f1be1dd54c2957732da920ec38a0fdbf26374c417a4faec173132f",
+      "sha256": "28013f53f327595d5247ce37ebcd3b701bc59ce7509465618ac78261af977a1e",
       "title": "NestJS 从0到1：知识库、AI与企业架构"
     },
     {
@@ -9273,7 +10407,7 @@
       "reason": "Node.js 从0到1：运行时、API、AI Chat与Agent承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "492b8f09cda7e773e3233ab784c6f40293557b05f7f9a8997a3757b9fabac1bc",
+      "sha256": "11a0538337ff5a99c29c02323871f9b6609a8a2df77b19f91542cefd38a6c22d",
       "title": "Node.js 从0到1：运行时、API、AI Chat与Agent"
     },
     {
@@ -10734,7 +11868,7 @@
       "reason": "Python 从零到项目承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "2db318bce7ea6debf3b60d03a2909916eef7f4a93df7705fb0c6c037630a40b3",
+      "sha256": "d397f74a6eb912f2bde3d377f558bf10f8ee8a8a327d4ede1cf4d12312143459",
       "title": "Python 从零到项目"
     },
     {
@@ -11933,7 +13067,7 @@
       "reason": "Redis 从零到项目承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "0fb69ee5c6c05ef36dd02e596a982a87d64ee2e8608a98101f64295c10c4485b",
+      "sha256": "d2f0f02ce8a9cd9aff865551c46ed15da1fa83eecad18d823bee48ba738f3d6b",
       "title": "Redis 从零到项目"
     },
     {
@@ -12115,12 +13249,21 @@
       "title": "enum 枚举"
     },
     {
+      "path": "view/learning/typescript/01-类型基础/19-类与实例类型.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：类课用Article实例、typeof Article构造器类型与ArticleFactory静态工厂的成组代码区分实例侧和静态侧，并解释implements不生成字段、readonly不冻结、TS private/protected与JS #field不同及异步工厂边界。当前代码中new与类型位置直接标明两侧关系，足以支撑本课目标；未来可补构造器/原型/实例结构图，但当前并未嵌入，相关继承与原型深层机制由独立课负责。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "2b67a539e565292a696070d6bb0a022271040fda58b5c9833e633e89f2a62116",
+      "title": "类与实例类型"
+    },
+    {
       "path": "view/learning/typescript/01-类型基础/index.md",
       "decision": "index",
       "reason": "本页为类型基础，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "e350d870a317bda75e0c7468fc2628646ca620f8afd7c675971fda316513f828",
+      "sha256": "e1c4ae9b908bd5b265e62fdf0b69738ee8e2c016cb36ab339e44532116d353b7",
       "title": "类型基础"
     },
     {
@@ -12325,12 +13468,21 @@
       "title": "协变与逆变"
     },
     {
+      "path": "view/learning/typescript/03-类型运算/13-类型体操实战.md",
+      "decision": "code-or-table",
+      "reason": "已全文核对：类型体操页按TupleValues、逐键条件映射再索引成联合、DeepReadonly函数/元组/对象递归给出完整类型表达式和Equal/Expect断言，逐段解释-?、NonNullable、分布与终止/复杂度边界。这里是检查器计算，不是运行时对象遍历；可逐键展开的代码和正反类型测试比运行时箭头更准确。未来可对某个具体输入绘类型推导树，当前无嵌图，不记录existing-visual。",
+      "diagramIds": [],
+      "imageTargets": [],
+      "sha256": "db89120e79bcc305ae2d097a977f816097e6f1071221f26fd2f3baa13dd7c869",
+      "title": "类型体操实战"
+    },
+    {
       "path": "view/learning/typescript/03-类型运算/index.md",
       "decision": "index",
       "reason": "本页为类型运算，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "e137acb3e0e0bc4db650cb898ba8c68d6fb5e5e85939ea3f0d629ffb536390b9",
+      "sha256": "d0a69d412d89fb2a55b2a6b84945a86a4af23b117fcfdbbe949c134a183e5f45",
       "title": "类型运算"
     },
     {
@@ -12544,7 +13696,7 @@
       "reason": "本页为TypeScript 从零到项目，实际包含学习顺序与阶段/课程链接；机制图安排在对应知识点正文，保留目录的检索与导航用途。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "236aa6be228857f9516b64eddd1fcd846ffa0c9d2360e390675a1af55e075bb5",
+      "sha256": "4a2e8f2afa7be66d87adb039c4ccdccc02115d06f27f2f5c0e28e7d039d335a9",
       "title": "TypeScript 从零到项目"
     },
     {
@@ -14050,10 +15202,33 @@
         "fullstack-project-request-layers",
         "fullstack-postgres-job-claim",
         "fullstack-architecture-decision-feedback",
-        "fullstack-requirement-evidence-chain"
+        "fullstack-requirement-evidence-chain",
+        "saas-request-boundaries",
+        "saas-tenant-scope",
+        "saas-schema-relations",
+        "saas-transaction-boundary",
+        "saas-order-state-machine",
+        "saas-payment-cancel-race",
+        "saas-fulfillment-flow",
+        "saas-refund-recovery",
+        "saas-cache-race",
+        "saas-outbox-inbox",
+        "saas-retry-deadletter",
+        "saas-auth-token-trust-chain",
+        "saas-auth-oidc-code-pkce",
+        "saas-auth-logout-scopes",
+        "saas-auth-order-permission-intersection",
+        "saas-auth-policy-version-revocation",
+        "saas-python-dependency-scope",
+        "saas-python-sqlite-create",
+        "saas-python-command-payment",
+        "saas-http-request-boundaries",
+        "saas-nest-dependency-ownership",
+        "saas-create-snapshot-transaction",
+        "saas-http-transaction-error-boundary"
       ],
       "imageTargets": [],
-      "sha256": "a5b302b4adb79fda3c574fa43b048c77ec68c3f3a242972fd3d01d72ccb01b84",
+      "sha256": "94e8c93e87aaaa2096ea9f8ef9579e2a98e355c1d57135f9e5761d4dd377b917",
       "title": "原理图谱"
     },
     {
@@ -14062,7 +15237,7 @@
       "reason": "本页由LearningPaths展示方向、阶段、概念和资料链接，机制图片在对应正文与原理图谱呈现。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "a7e79755dfd99f80210d28050ab57908f1a5d99339005a9b7ce0731a32038b3c",
+      "sha256": "55612bbc15d0ab26045abce599f20e5df4146b5a7aea775cd09ffb3c440eed8d",
       "title": "学习路线"
     },
     {
@@ -14071,7 +15246,7 @@
       "reason": "知识库用于分类、关键词搜索和检索文章，保留紧凑导航，由文章解释具体执行过程与实现。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "b73a60122658b3929e2da0cc4326edeaf6251a67e7ccf1e516ac786e243a5f27",
+      "sha256": "25bdc86e11a7b445fcbdbd4730d40ccd742c630949c22c079a38977fa4d6d29a",
       "title": "知识库"
     }
   ]

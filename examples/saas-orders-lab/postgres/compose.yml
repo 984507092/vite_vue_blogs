@@ -1,0 +1,28 @@
+name: saas-orders-study
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_DB: orders
+      POSTGRES_PASSWORD: ${ORDERS_PG_PASSWORD:?Set ORDERS_PG_PASSWORD first}
+    ports:
+      - '127.0.0.1:55439:5432'
+    volumes:
+      - orders-pg:/var/lib/postgresql/data
+      - ./schema.sql:/schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U orders -d orders']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '127.0.0.1:56389:6379'
+    volumes:
+      - orders-redis:/data
+volumes:
+  orders-pg:
+  orders-redis:

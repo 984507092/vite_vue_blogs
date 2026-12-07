@@ -16,6 +16,10 @@ import { nodeLogicDiagrams } from './principle-diagrams-fullstack-node-logic.mjs
 import { foundationLogicDiagrams, foundationLogicReuses } from './principle-diagrams-fullstack-foundations-logic.mjs'
 import { dataLogicDiagrams, dataLogicReuses } from './principle-diagrams-fullstack-data-logic.mjs'
 import { operationsLogicDiagrams, operationsLogicReuses } from './principle-diagrams-fullstack-operations-logic.mjs'
+import { saasBusinessDiagrams } from './principle-diagrams-saas-business.mjs'
+import { saasAuthDiagrams } from './principle-diagrams-saas-auth.mjs'
+import { saasPythonDiagrams } from './principle-diagrams-saas-python.mjs'
+import { saasHttpDiagrams } from './principle-diagrams-saas-http.mjs'
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url))
 export const diagramGroups = [
@@ -33,6 +37,10 @@ export const diagramGroups = [
   ['全栈基础、前端与服务机制图解', foundationLogicDiagrams],
   ['全栈数据库与任务机制图解', dataLogicDiagrams],
   ['全栈交付、架构与智能应用图解', operationsLogicDiagrams],
+  ['SaaS 订单、租户与一致性图解', saasBusinessDiagrams],
+  ['SaaS 认证、单点登录与权限图解', saasAuthDiagrams],
+  ['Python SaaS 接口与事务图解', saasPythonDiagrams],
+  ['Node 与 NestJS SaaS 接口图解', saasHttpDiagrams],
 ]
 export const diagrams = diagramGroups.flatMap(([, group]) => group)
 extendFullstackDocuments(diagrams)

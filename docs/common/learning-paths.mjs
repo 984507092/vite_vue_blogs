@@ -1,11 +1,18 @@
 export const learningDomains = [
+  { id: 'computer', title: '计算机', description: '第一层：计算机基础知识。理解硬件、操作系统、网络、数据结构、算法、编码与编译，建立所有技术的底层认知。', order: '组成与操作系统 → 网络 → 数据结构与算法 → 编码与编译 → 核心原理' },
   { id: 'frontend', title: '前端', description: '从语言、类型和浏览器开始，走到组件、源码、全栈框架与工程交付。', order: 'JavaScript → ES6 / Promise → TypeScript → Vue / React → Next.js → 工程化 / 微前端' },
-  { id: 'backend', title: '后端', description: '掌握服务、数据与 AI 应用，把接口、知识库和 Agent 串成可运行的系统。', order: 'Node.js / Python → NestJS → Redis → AI → Agent' },
+  { id: 'backend', title: '后端', description: '掌握服务、数据与 AI 应用，把接口、鉴权、订单和多租户串成可运行的系统。', order: 'Node.js / Python → NestJS → 企业后端与 SaaS 订单 → Redis → AI → Agent' },
   { id: 'operations', title: '运维', description: '理解应用怎样运行、发布、监控和恢复，让本地项目走向可靠交付。', order: 'Linux 与网络 → Docker → Nginx → CI/CD → 可观测性与恢复' },
   { id: 'fullstack', title: '全栈', description: '以技术、原理、架构和工程四种能力贯穿一条独立路线，从零基础走到完整系统。', order: '基础 → Web → 前后端 → 数据与并发 → 交付与观测 → 架构 → AI → 项目' },
 ]
 
 export const learningPaths = [
+  {
+    id: 'computer', domain: 'computer', title: '计算机基础知识', directory: 'view/learning/computer',
+    description: '从 CPU、内存和进程出发，逐点学习七个基础领域，再串起 HTTP、DNS、TCP、堆栈、哈希表与 JavaScript 执行的七个核心问题。',
+    outcome: '能沿着数据流解释程序如何执行、请求如何传输，并根据资源、复杂度与运行机制分析实际问题。', prerequisite: '可以从零开始；代码实验使用 JavaScript，先读懂变量、函数与循环即可',
+    navigationExtras: [{ title: '计算机 · 七个核心原理', stage: '08-核心原理' }],
+  },
   {
     id: 'fullstack', domain: 'fullstack', title: '全栈开发', directory: 'view/learning/fullstack',
     description: '按阶段学习计算机、Web、Node.js / NestJS / Python 后端、数据库、交付、架构与 AI，另设核心机制专题说明。',
@@ -64,8 +71,8 @@ export const learningPaths = [
   },
   {
     id: 'engineering', domain: 'frontend', title: '前端工程化', directory: 'view/learning/engineering',
-    description: '从模块、AST 和构建器到编译、测试、Monorepo、优化、SSR/SSG 与微前端，串起开发和交付。',
-    outcome: '理解工具背后的依赖图与转换机制，完成多包项目、构建分析和微前端接入实验。', prerequisite: 'JavaScript、Node.js 与一个前端框架基础',
+    description: '从模块打包与编译器到 npm/pnpm、代码规范、测试、Monorepo、构建优化与 CI/CD，再拓展 SSR/SSG 和微前端。',
+    outcome: '理解模块图、Loader/Plugin、分块、HMR 与缓存，串起依赖管理、质量检查、浏览器测试和自动构建。', prerequisite: 'JavaScript、Node.js 与一个前端框架基础',
   },
   {
     id: 'python',
@@ -100,6 +107,11 @@ export const learningPaths = [
     prerequisite: '先掌握 Node.js 与 TypeScript 基础',
     stageOrder: ['01', '09', '08', '02', '03', '04', '05', '07', '06'],
     foundationStage: '09-HTTP框架与模块基础',
+  },
+  {
+    id: 'backend-business', domain: 'backend', title: '企业后端与 SaaS 订单', directory: 'view/learning/backend-business',
+    description: '以多租户订单贯通 Node、NestJS、Python 接口、全局鉴权、SSO、权限、数据库、缓存、队列和状态机。',
+    outcome: '运行三栈订单 API，解释租户隔离、并发库存、幂等、发货收货、退款补偿与故障恢复。', prerequisite: '任一后端语言基础、HTTP 与 SQL 入门',
   },
   {
     id: 'redis', domain: 'backend', title: 'Redis', directory: 'view/learning/redis',

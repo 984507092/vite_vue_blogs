@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-07",
+  "environment": {
+    "python": "3.14.3",
+    "fastapi": "0.128.0",
+    "pydantic": "2.14.4",
+    "uvicorn": "0.55.0",
+    "anyio": "4.12.1",
+    "pytest": "9.2.0",
+    "httpx": "0.28.1",
+    "registry": "https://pypi.org/simple",
+    "venv": "project-local .venv; source package must exclude it"
+  },
+  "checks": [
+    {"command": "uv sync --frozen --python 3.14", "exitCode": 0},
+    {"command": "uv run --frozen python -m pytest -q", "exitCode": 0, "passed": 25, "failed": 0, "seconds": 71.67, "transport": "real Uvicorn TCP on random loopback ports; no TestClient or ASGITransport", "newRegressionCoverage": ["Correct HMAC with UTF-16/UTF-32 header or payload rejected with 401 (four cases)", "Same payment with different events has one domain effect", "Payment cannot be reassigned across tenant, order or amount", "Second capture for one order rejected with 409; no multi-payment compensation implemented"]},
+    {"command": "uv run --frozen python -m compileall -q app tests", "exitCode": 0},
+    {"command": "uv lock --check", "exitCode": 0},
+    {"scope": "Four offline Python lesson blocks (02..05) executed verbatim after the fixes in isolated project interpreter with UTF-8 stdin", "passed": 4, "failed": 0},
+    {"scope": "Lesson 01 exact HTTP client block against isolated CLI-started factory server on 3522", "exitCode": 0},
+    {"scope": "Seven Markdown pages rendered and Vue SFC parsed", "parseErrors": 0, "localLinks": 28, "pendingRootArtifactsAtCheck": ["../index.md (root-owned course index)", "/learning/saas-orders-lab.zip (root-owned unified package)"]},
+    {"scope": "Three diagram definitions syntax, grid, edge and document targets", "passed": true}
+  ],
+  "liveCliAcceptance": {
+    "isolatedTemporaryState": true,
+    "port": 3522,
+    "init": "passed; local random secret was not printed",
+    "tokenIssuance": "buyer-a and warehouse-a; tokens not recorded",
+    "payment": "trusted CLI; explicit --payment and stable default fixture-payment:<order-id> verified",
+    "verificationScriptExitCode": 0,
+    "explicitPaymentNewEventDeduplicated": true,
+    "defaultPaymentStable": true,
+    "captureReplaySnapshotVersion": 2,
+    "shipHttpStatus": 200,
+    "receiveHttpStatus": 200,
+    "finalStatus": "completed",
+    "finalVersion": 4,
+    "signal": "Windows CTRL_BREAK_EVENT",
+    "processExitedWithinBudget": true,
+    "serverExitCode": 3,
+    "stderrCharacters": 0,
+    "portReleased": true,
+    "temporaryStateRemoved": true,
+    "counts": {"payment_events": 5, "payment_captures": 2, "audit_events": 6, "outbox": 6}
+  },
+  "evidenceBoundaries": [
+    "Fixture HS256 tokens implement signature and temporal checks; no real IdP or OIDC/JWKS login was integrated.",
+    "SQLite BEGIN IMMEDIATE and conditional updates verified; no PostgreSQL row-lock or production load test.",
+    "Outbox records are committed but not published; no real Redis, MQ, payment or refund network integration.",
+    "The fixture supports a single capture per order, with independent event/payment identities; another real capture returns 409, and multi-payment accounting or compensation is not implemented.",
+    "No browser or public TLS deployment acceptance; root owns whole-site build and packaging."
+  ]
+}

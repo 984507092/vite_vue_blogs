@@ -1,0 +1,33 @@
+{
+  "name": "saas-orders-learning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "setup": "node scripts/init-env.cjs",
+    "build": "tsc -p tsconfig.json",
+    "start:node": "node --env-file-if-exists=.env node/server.cjs",
+    "start:nest": "node --env-file-if-exists=.env dist/main.js",
+    "token": "node --env-file-if-exists=.env scripts/token.cjs",
+    "pay:fixture": "node --env-file-if-exists=.env scripts/pay-fixture.cjs",
+    "demo": "node --env-file-if-exists=.env scripts/demo.cjs",
+    "check:lessons": "node scripts/check-lessons.cjs",
+    "smoke:cli": "npm run build && node scripts/smoke-cli.cjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

@@ -7,7 +7,10 @@ import { diagrams } from './build-principle-diagrams.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const docsRoot = path.join(root, 'docs')
-const auditSources = ['es6', 'frontend', 'backend', 'fullstack', 'site'].map(group => path.join(root, `.design/visual-audit-${group}.json`))
+const selectedCourse = process.argv.find(value => value.startsWith('--course='))?.slice('--course='.length)
+if (selectedCourse) assert.match(selectedCourse, /^[a-z][a-z0-9-]*$/, 'Use a registered course directory name')
+const selectedPrefix = selectedCourse ? `view/learning/${selectedCourse}/` : null
+const auditSources = ['es6', 'frontend', 'backend', 'fullstack', 'site', 'saas-business', 'saas-auth', 'saas-python', 'saas-http', 'computer', 'concurrent-additions'].map(group => path.join(root, `.design/visual-audit-${group}.json`))
 const normalize = value => value.replaceAll('\\', '/').replace(/^docs\//, '')
 const files = []
 function walk(directory) {
@@ -18,7 +21,7 @@ function walk(directory) {
     else if (entry.isFile() && entry.name.endsWith('.md')) files.push(filename)
   }
 }
-walk(docsRoot)
+walk(selectedCourse ? path.join(docsRoot, 'view/learning', selectedCourse) : docsRoot)
 const reviews = new Map()
 for (const source of auditSources) {
   const data = JSON.parse(fs.readFileSync(source, 'utf8'))
@@ -26,6 +29,7 @@ for (const source of auditSources) {
   assert.ok(Array.isArray(rows), `${source}: expected review array`)
   for (const row of rows) {
     const document = normalize(row.path)
+    if (selectedPrefix && !document.startsWith(selectedPrefix)) continue
     assert.ok(!reviews.has(document), `${document}: duplicate review ownership`)
     assert.ok(['diagram', 'existing-visual', 'code-or-table', 'index'].includes(row.decision), `${document}: unknown visual decision`)
     assert.ok(typeof row.reason === 'string' && row.reason.length >= 12, `${document}: explain the teaching decision`)
@@ -64,22 +68,23 @@ for (const filename of files.sort()) {
     title: source.match(/^# (.+)$/m)?.[1] || source.match(/^title:\s*(.+)$/m)?.[1] || path.basename(filename),
   })
 }
-const report = { date: '2026-12-07', scope: 'docs/**/*.md excluding .vitepress, public and node_modules',
+const report = { date: '2026-12-07', scope: selectedPrefix ? `docs/${selectedPrefix}**/*.md` : 'docs/**/*.md excluding .vitepress, public and node_modules',
   method: 'Full-text inventory and per-file teaching decisions, followed by targeted mechanism authoring and review; a structural record is not a claim of exhaustive technical proof.',
   totalPages: files.length, counts, diagrams: diagrams.length,
   embeddedPages: rows.filter(row => row.diagramIds.length).length,
   files: rows,
 }
+const reportBase = selectedCourse ? path.join(root, `.design/visual-coverage-${selectedCourse}`) : path.join(root, 'visual-coverage-review')
 if (process.argv.includes('--write')) {
-  fs.writeFileSync(path.join(root, 'visual-coverage-review.json'), JSON.stringify(report, null, 2) + '\n')
-  const summary = ['# 全站图解复审清单', '', '日期：2026-12-07。逐文件清点正文、代码和既有图片，再按需要补机制图；索引、直接 API 查询与纯命令操作不机械配图。结构扫描和图文审查不等同于每项外部系统均已实际运行。', '',
+  fs.writeFileSync(`${reportBase}.json`, JSON.stringify(report, null, 2) + '\n')
+  const summary = [selectedCourse ? `# ${selectedCourse} 图解复审清单` : '# 全站图解复审清单', '', '日期：2026-12-07。逐文件清点正文、代码和既有图片，再按需要补机制图；索引、直接 API 查询与纯命令操作不机械配图。结构扫描和图文审查不等同于每项外部系统均已实际运行。', '',
     `当前范围 ${report.totalPages} 个 Markdown；本地图定义 ${report.diagrams} 张，${report.embeddedPages} 页使用机制图。`, '',
     '| 文件 | 决策 | 说明 |', '| --- | --- | --- |']
   const labels = { diagram: '机制图', 'existing-visual': '既有图', 'code-or-table': '代码/表格', index: '索引/入口' }
-  for (const row of rows) summary.push(`| [${row.path}](./docs/${encodeURI(row.path)}) | ${labels[row.decision]} | ${row.reason.replaceAll('|', '／').replaceAll('\n', ' ')} |`)
-  fs.writeFileSync(path.join(root, 'visual-coverage-review.md'), summary.join('\n') + '\n')
+  for (const row of rows) summary.push(`| [${row.path}](${selectedCourse ? '../' : './'}docs/${encodeURI(row.path)}) | ${labels[row.decision]} | ${row.reason.replaceAll('|', '／').replaceAll('\n', ' ')} |`)
+  fs.writeFileSync(`${reportBase}.md`, summary.join('\n') + '\n')
 } else {
-  const saved = JSON.parse(fs.readFileSync(path.join(root, 'visual-coverage-review.json'), 'utf8'))
+  const saved = JSON.parse(fs.readFileSync(`${reportBase}.json`, 'utf8'))
   assert.deepEqual(saved, report, 'Visual review evidence is stale; review changed content before refreshing the report')
 }
 console.log(JSON.stringify({ totalPages: report.totalPages, counts, diagrams: report.diagrams, embeddedPages: report.embeddedPages, result: 'passed' }, null, 2))

@@ -2,6 +2,7 @@ import { findLearningPath, formatStageTitle, getLearningStage, getLearningStageR
 import { resolveLearningConcepts } from './learning-concepts.mjs';
 
 export const articleCategories = [
+  { id: 'computer', title: '计算机基础知识', description: '计算机组成、操作系统、网络、数据结构、算法、编码与编译，以及七个贯穿各层的核心原理。' },
   { id: 'fullstack', title: '全栈开发', description: '从零到项目，贯穿四种能力与 Node.js、NestJS、Python 后端路线，独立详解数据并发、系统设计与运维机制。' },
   { id: 'javascript', title: 'JavaScript 与浏览器', description: 'JavaScript、CSS、浏览器原理与设计模式，串起前端开发的基础知识。' },
   { id: 'es6', title: 'ES6 与现代 JavaScript', description: '语言扩展、解构、对象方法、类与模块、装饰器、函数式和二进制，逐点讲清原理与标准状态。' },
@@ -10,12 +11,13 @@ export const articleCategories = [
   { id: 'vue', title: 'Vue', description: '组合式 API、响应式原理、源码与路由实践，建立完整的 Vue 知识体系。' },
   { id: 'react', title: 'React', description: '从组件与项目实战，到 Scheduler、Fiber 和 Hooks 源码的完整学习路线。' },
   { id: 'nextjs', title: 'Next.js', description: 'App Router、服务端组件、渲染缓存与全栈项目，理解 React 应用的服务端执行。' },
-  { id: 'engineering', title: '前端工程化', description: '模块、构建器、编译、测试、Monorepo、性能优化与微前端机制。' },
+  { id: 'engineering', title: '前端工程化', description: '模块打包、构建与编译、依赖管理、代码规范、测试、Monorepo、优化与 CI/CD，并拓展微前端。' },
   { id: 'node', title: 'Node.js', description: '运行时、异步、网络与工程化，逐步实现 API、AI Chat 和 Agent。' },
   { id: 'nest', title: 'NestJS', description: '模块、依赖注入、路由与鉴权，贯通知识库、流式聊天和 Agent 项目。' },
   { id: 'python', title: 'Python', description: '从语法基础到并发、Web、数据库和完整项目实战。' },
   { id: 'ai', title: 'AI', description: 'AI、LLM、token、Prompt、向量与知识库，逐层理解模型和检索应用。' },
   { id: 'agent', title: 'Agent', description: '工具、协议、执行系统、规划、记忆、协作与沙箱，完整理解 Agent。' },
+  { id: 'backend-business', title: '企业后端与 SaaS 订单', description: '三栈接口、SSO、租户与权限、订单状态、事务锁、缓存和消息的完整业务主线。' },
   { id: 'redis', title: 'Redis', description: '从数据类型、持久化到缓存一致性、分布式能力与应用接入的独立课程。' },
   { id: 'operations', title: '运维与交付', description: 'Linux、网络、容器、代理、发布、监控与恢复，让项目能够可靠运行。' },
   { id: 'practice', title: '专题实践', description: '富文本编辑器、微前端、小程序与 HarmonyOS，记录完整的实践过程。' }
