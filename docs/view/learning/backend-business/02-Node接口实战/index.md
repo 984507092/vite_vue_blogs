@@ -1,6 +1,6 @@
 ---
 title: "Node接口实战：从HTTP到订单事务"
-description: "先写第一个login接口，再贯通原生HTTP、输入、认证、权限、共享SQLite和真实验收。"
+description: "原生HTTP、Express Router、Koa Router三种方式写login，再贯通输入、认证、权限和订单事务。"
 track: "backend-business"
 stage: "02-Node接口实战"
 order: 0
@@ -16,12 +16,14 @@ sources:
 
 [下载完整SaaS订单实验包](/learning/saas-orders-lab.zip)。基线Node24，默认Node端口3520、Nest端口3521；两个入口复用SQLite领域模块，能够共享本机文件数据库。解压后在根目录依次运行 `npm ci --ignore-scripts`、`npm run setup`、`npm run build`、`npm test`，再 `npm run start:node`。README给出完整请求步骤。源码路径使用包内相对位置说明，本站不把仓库examples路径当网页链接。
 
-0. [Node：从零编写login接口](./00-从零编写login接口.md)
-1. [原生 HTTP 路由](./01-原生HTTP路由与协议.md)
-2. [输入校验与幂等键](./02-输入校验与幂等键.md)
-3. [全局 Bearer 与租户上下文](./03-全局Bearer与租户上下文.md)
-4. [路由权限与资源归属](./04-路由权限与资源归属.md)
-5. [SQLite 事务与 HTTP 验收](./05-SQLite事务与HTTP验收.md)
+1. [Node原生HTTP：路由表与login](./00-从零编写login接口.md)
+2. [Express Router：挂载与login](./00a-ExpressRouter登录接口.md)
+3. [Koa Router：中间件与login](./00b-KoaRouter登录接口.md)
+4. [原生 HTTP 路由](./01-原生HTTP路由与协议.md)
+5. [输入校验与幂等键](./02-输入校验与幂等键.md)
+6. [全局 Bearer 与租户上下文](./03-全局Bearer与租户上下文.md)
+7. [路由权限与资源归属](./04-路由权限与资源归属.md)
+8. [SQLite 事务与 HTTP 验收](./05-SQLite事务与HTTP验收.md)
 
 建议先回看[Node基础路线](../../node/index.md)中的HTTP请求、异步错误与数据精度。本阶段将这些能力连接到真实约束：价格是整数分且由服务器计算；Idempotency-Key防重复创建；expectedVersion与状态机防止非法修改；tenant和owner同时限制查询。章节顺序是请求实际走过的顺序，不能跳过认证就认为拥有对象权限。
 

@@ -2,15 +2,15 @@
   "date": "2026-12-07",
   "scope": "docs/**/*.md excluding .vitepress, public and node_modules",
   "method": "Full-text inventory and per-file teaching decisions, followed by targeted mechanism authoring and review; a structural record is not a claim of exhaustive technical proof.",
-  "totalPages": 1380,
+  "totalPages": 1382,
   "counts": {
-    "diagram": 725,
+    "diagram": 727,
     "index": 174,
     "existing-visual": 179,
     "code-or-table": 302
   },
-  "diagrams": 281,
-  "embeddedPages": 893,
+  "diagrams": 284,
+  "embeddedPages": 895,
   "files": [
     {
       "path": "guide/compiler-and-runtime.md",
@@ -2251,7 +2251,7 @@
         "login-route-dispatch"
       ],
       "imageTargets": [],
-      "sha256": "b745259503a131a5f411e565864f54d587c69166884ed8565f3d5b3b669d6a29",
+      "sha256": "c85639acab89bdbd3ea0f2a3e2818c6b21b4a512a48688727d1750e9f5934d50",
       "title": "第一个接口与路由：从login请求开始"
     },
     {
@@ -2299,13 +2299,35 @@
     {
       "path": "view/learning/backend-business/02-Node接口实战/00-从零编写login接口.md",
       "decision": "diagram",
-      "reason": "完整最小原生HTTP路由与共享凭证服务均已逐行核对并通过真实HTTP运行；用凭证流图串起POST、有限JSON、scrypt、token及受保护订单，图不替代完整文件和操作步骤。",
+      "reason": "原生HTTP使用独立精确路由表注册Controller并接入createServer，专图解释启动期注册与请求期分发，完整文件与真实HTTP承担可执行验收。",
       "diagramIds": [
-        "login-credentials-flow"
+        "native-http-route-table"
       ],
       "imageTargets": [],
-      "sha256": "2031860413f7e2b43446beae5cad5cff4bc6fab6b408244302b2b8ab26085267",
-      "title": "Node：从零编写login接口，第一次把POST请求接起来"
+      "sha256": "ef0593c089c33fb7317ee75f7a777fe2f1bef66f668b6529542ec36d2f68d93d",
+      "title": "Node原生HTTP：从零编写login接口与路由表"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/00a-ExpressRouter登录接口.md",
+      "decision": "diagram",
+      "reason": "新手需要看到Express应用挂载前缀、Router内部路径、JSON解析、Controller和共享LoginService的对应关系；专图表达请求派发与错误传播，完整四个源码文件及终端请求负责可操作性。保护订单的middleware与公开login分开，不把Router文件名当URL或把挂载当认证。",
+      "diagramIds": [
+        "express-router-mount"
+      ],
+      "imageTargets": [],
+      "sha256": "61150943aefeb0c7703af8bb0794cc9265ad33441e8ca64b8a845889b18c89fe",
+      "title": "Express Router：用express.Router编写login接口"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/00b-KoaRouter登录接口.md",
+      "decision": "diagram",
+      "reason": "Koa的外层错误边界、await next进入与回程、社区Router的routes/allowedMethods和请求正文解析容易被误读为Express next式单向派发；专图结合完整文件说明洋葱控制流与前缀，代码和真实HTTP请求区分请求body、响应body、405与404。",
+      "diagramIds": [
+        "koa-router-onion"
+      ],
+      "imageTargets": [],
+      "sha256": "4c77f572d32afce8f322d234524e556e2ab0f8d874a2a972d70e53b008664697",
+      "title": "Koa Router：用Router与洋葱中间件编写login接口"
     },
     {
       "path": "view/learning/backend-business/02-Node接口实战/01-原生HTTP路由与协议.md",
@@ -2368,7 +2390,7 @@
       "reason": "阶段索引按学习顺序指向五个独立主题，机制图放在正文避免入口重复。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "df2c418445d27ce4e005fb3a9d96b2a3c85a297ee21391fb638c37945b200c93",
+      "sha256": "62f372fad62174b9ce3c00f134743526a048c697cb36883da3aed57e8cf3d489",
       "title": "Node接口实战：从HTTP到订单事务"
     },
     {
@@ -2869,7 +2891,7 @@
       "reason": "总路线以阶段入口和具体课程链接为主，不用重复所有机制图。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "85dc4f1a498a9aa4a8c962ce216b9e7553de955fc9845431ca29442d1cb32646",
+      "sha256": "7ae3c924883ac658a4a200758175d709d6a1f43437260d40399e84faf6fa410d",
       "title": "企业后端与 SaaS 订单：从接口到完整业务"
     },
     {
@@ -15271,10 +15293,13 @@
         "saas-create-snapshot-transaction",
         "saas-http-transaction-error-boundary",
         "login-route-dispatch",
+        "native-http-route-table",
+        "express-router-mount",
+        "koa-router-onion",
         "login-credentials-flow"
       ],
       "imageTargets": [],
-      "sha256": "15a8f8f4c37a90a7eb21ef7264a828558e9fbdf69e7f94dc1ca0540beaa7efe4",
+      "sha256": "8c293a8799c3142ea94ec2894c351dece216ddb9e69691d2173276bf6a186834",
       "title": "原理图谱"
     },
     {

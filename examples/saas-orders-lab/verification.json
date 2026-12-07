@@ -1,6 +1,6 @@
 {
   "verifiedAt": "2026-12-07",
-  "scope": "JavaScript/TypeScript Node and Nest implementations only; Python has its own evidence",
+  "scope": "JavaScript/TypeScript native Node, Nest, Express and Koa implementations; Python retains its own separate evidence",
   "runtime": {
     "node": "24.18.0",
     "sqlite": "3.53.1",
@@ -12,7 +12,7 @@
     "defaultTest": {
       "command": "npm test",
       "strictCompilation": "passed",
-      "passed": 40,
+      "passed": 55,
       "failed": 0,
       "auth": 3,
       "domain": 10,
@@ -22,19 +22,36 @@
       "minimalLoginHttp": 1,
       "setupLogin": 1,
       "routeFirstHttp": 1,
+      "nativeRouteTable": 3,
+      "expressHttp": 6,
+      "koaHttp": 6,
       "concurrency": "serial test runner; one targeted test opens three independent SQLite Worker connections"
     },
     "lessons": {
       "command": "npm run check:lessons",
       "executedJavaScriptBlocks": 10,
-      "exactCompiledOrTestedSourceExcerpts": 18,
+      "exactCompiledOrTestedSourceExcerpts": 27,
       "passed": true
     },
     "cli": {
       "command": "npm run smoke:cli",
       "passed": true,
-      "implementations": ["node", "nest"],
-      "coverage": ["actual child-process startup", "setup does not overwrite existing env", "password login client gets Bearer and reads orders", "token issuer CLI", "create and replay through HTTP", "trusted payment adapter", "warehouse ship", "buyer receive", "payment CLI duplicate callback", "HTTP 200 original snapshot after payment"]
+      "implementations": [
+        "node",
+        "nest"
+      ],
+      "coverage": [
+        "actual child-process startup",
+        "setup does not overwrite existing env",
+        "password login client gets Bearer and reads orders",
+        "token issuer CLI",
+        "create and replay through HTTP",
+        "trusted payment adapter",
+        "warehouse ship",
+        "buyer receive",
+        "payment CLI duplicate callback",
+        "HTTP 200 original snapshot after payment"
+      ]
     },
     "documentation": {
       "markdownVuePages": 14,
@@ -67,14 +84,80 @@
     "three separate SQLite connections reserve only two units"
   ],
   "officialHttpSources": [
-    {"url": "https://nodejs.org/docs/latest-v24.x/api/http.html", "status": 200},
-    {"url": "https://nodejs.org/docs/latest-v24.x/api/crypto.html", "status": 200},
-    {"url": "https://nodejs.org/docs/latest-v24.x/api/sqlite.html", "status": 200},
-    {"url": "https://docs.nestjs.com/guards", "status": 200},
-    {"url": "https://docs.nestjs.com/techniques/validation", "status": 200},
-    {"url": "https://docs.nestjs.com/fundamentals/custom-providers", "status": 200},
-    {"url": "https://docs.nestjs.com/exception-filters", "status": 200},
-    {"url": "https://docs.nestjs.com/faq/request-lifecycle", "status": 200}
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/http.html",
+      "status": 200
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/crypto.html",
+      "status": 200
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/sqlite.html",
+      "status": 200
+    },
+    {
+      "url": "https://docs.nestjs.com/guards",
+      "status": 200
+    },
+    {
+      "url": "https://docs.nestjs.com/techniques/validation",
+      "status": 200
+    },
+    {
+      "url": "https://docs.nestjs.com/fundamentals/custom-providers",
+      "status": 200
+    },
+    {
+      "url": "https://docs.nestjs.com/exception-filters",
+      "status": 200
+    },
+    {
+      "url": "https://docs.nestjs.com/faq/request-lifecycle",
+      "status": 200
+    }
   ],
-  "notClaimed": ["production SSO/OIDC/JWKS integration", "real payment or refund", "Redis integration", "MQ delivery or consumption", "PostgreSQL row-lock validation", "production throughput or failover", "browser UI acceptance", "whole-site build"]
+  "notClaimed": [
+    "production SSO/OIDC/JWKS integration",
+    "real payment or refund",
+    "Redis integration",
+    "MQ delivery or consumption",
+    "PostgreSQL row-lock validation",
+    "production throughput or failover",
+    "browser UI acceptance",
+    "whole-site build"
+  ],
+  "routerExpansion": {
+    "date": "2026-12-07",
+    "fullSuite": {
+      "passed": 55,
+      "failed": 0,
+      "command": "npm test",
+      "strictCompilation": "passed"
+    },
+    "scope": "Original native Node/Nest plus native router registration and new Express/Koa login/read-list adapters",
+    "frameworkHttp": {
+      "express": 6,
+      "koa": 6,
+      "transport": "real random loopback TCP"
+    },
+    "smokeFrameworks": {
+      "command": "npm run smoke:frameworks",
+      "result": "passed; real child processes with isolated config and login-client"
+    },
+    "lessons": {
+      "executedJs": 10,
+      "exactSourceExcerpts": 27
+    },
+    "directDependencies": {
+      "express": "5.3.0",
+      "koa": "3.3.0",
+      "@koa/router": "15.7.1",
+      "@koa/bodyparser": "6.1.0"
+    },
+    "limits": [
+      "Express/Koa only register password login and read-only orders list",
+      "No production SSO or deployment evidence"
+    ]
+  }
 }

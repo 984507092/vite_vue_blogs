@@ -1,61 +1,89 @@
 ---
-title: "Node：从零编写login接口，第一次把POST请求接起来"
-description: "从文件、路由、正文与Service到用户名密码登录和Bearer访问订单，包含完整核心文件与实际运行步骤。"
-track: "backend-business"
-stage: "02-Node接口实战"
+title: "Node原生HTTP：从零编写login接口与路由表"
+description: "用node:http创建服务，再显式注册路由表、Controller和Service，完成真实密码登录与Bearer读取订单。"
+track: backend-business
+stage: 02-Node接口实战
 order: 0
 date: 2026-12-07
 sources:
   - https://nodejs.org/docs/latest-v24.x/api/http.html
-  - https://nodejs.org/docs/latest-v24.x/api/crypto.html
+  - https://nodejs.org/docs/latest-v24.x/api/url.html
 ---
 
-# Node：从零编写login接口，第一次把POST请求接起来
+# Node原生HTTP：从零编写login接口与路由表
 
-<MechanismDiagram id="login-credentials-flow" title="login接口：账号密码到可调用API的Token" />
+<MechanismDiagram id="native-http-route-table" title="原生HTTP：注册路由表，再由createServer分发" />
 
-**读图：** 先精确匹配公共POST登录路由，不要求已有Bearer或租户头。输入通过字段、正文和资源预算后，服务端读取本机账号散列，以scrypt校验密码；未知账号与错误密码统一401，成功才签发600秒Token。客户端下一次调用订单时加Bearer与租户选择，成员关系和操作权限仍由后端检查。密码散列不随响应返回，Token也不证明任意租户资格。
+**读图：** 左上是启动期：router.post将方法、完整路径和Controller函数存入Map，尚未执行业务。右上是请求期：http.createServer收到请求，dispatch解析pathname并按method查Map，再await选中的Controller。Controller读JSON并调用共享登录Service，最后返回响应。没有匹配交给404边界；参数、通配符与子Router不在这个教学注册器范围内。
 
-本课从“文件放哪里、哪行注册路由、请求体从哪里来”开始。目标是在本机发送 `POST /api/v1/auth/login`，后端验证用户名密码后返回Bearer，再用它读取订单。你只需先会打开终端、运行Node24、读对象与async函数；不要先运行token CLI绕过登录步骤。[下载完整项目](/learning/saas-orders-lab.zip)，所有路径均相对于解压后的实验包根目录。正文给出完整的最小入口文件，依赖的共享实现也在包中，不是复制单个文件就自动拥有所有依赖。
+这是三种Node写法的第一种。Node是运行时，`node:http`提供HTTP服务和请求/响应流，没有内置Express那样的Router。用方法和路径手动分发在技术上可行；项目教学还要展示服务如何启动、路由如何登记、请求如何交给Controller，而不是只给一个脱离上下文的if。
 
-如果连method、path、handler和JSON响应都还陌生，先读[第一个接口与路由入门](../01-业务与接口设计/00-第一个接口与路由入门.md)，用极小route-first只证明命中路由，再回到这里验证真实密码；命中路由的message不等于登录成功。
+本课用一个小型**精确路径路由表**组织代码：`router.post(path, handler)`负责登记，`http.createServer()`接到请求后调用`router.dispatch()`；Controller接参数，Service验密码。这个router是本课自己的模块，不是Node内置API。完成后对照[Express Router](./00a-ExpressRouter登录接口.md)和[Koa Router](./00b-KoaRouter登录接口.md)，观察框架替我们做了什么。
 
-## 第一步：认清要创建或查看的文件
+## 第一步：准备完整项目与文件
+
+[下载完整源码包](/learning/saas-orders-lab.zip)，解压后在含package.json的目录操作。以下完整文件依赖包内已提供的shared模块；不能只复制登录入口到空目录就拥有数据库和密码实现。
 
 ```text
 saas-orders-lab/
-  package.json
-  .env                         # setup本机生成，不提交
-  node/login-first.cjs          # 本课完整最小路由，只教login
-  node/server.cjs               # 正式实验入口，另有orders
-  shared/body.cjs               # 将有限字节流解析为JSON
-  shared/login.cjs              # 校验、预算、查账号、验密码、发token
-  shared/password.cjs           # scrypt参数与salt
-  shared/domain.cjs             # SQLite credentials与业务数据
-  scripts/init-env.cjs
-  scripts/setup-login.cjs
-  scripts/login-client.mjs
+  node/http-router.cjs       # 本课精确路由表
+  node/login-first.cjs       # 本课完整HTTP入口与两个Controller
+  node/server.cjs            # 原订单完整API入口，含写命令
+  shared/body.cjs            # 有界JSON正文解析
+  shared/login.cjs           # 校验字段、验证密码、签Token
+  shared/domain.cjs          # SQLite账号、成员和订单数据
+  shared/auth.cjs            # Bearer验证
+  scripts/login-client.mjs   # Node24请求客户端
+  .env                      # 本机生成，不提交
 ```
-
-如果想手工写入口，在项目根执行 `New-Item -ItemType Directory -Force node`，再 `New-Item -ItemType File -Force node/login-first.cjs`，把下面完整文件粘入保存。下载包已经有文件时直接打开，不要误把其余共享文件清空。`require('../shared/login.cjs')` 中的两个点是从node目录退到包根，再进入shared；Node按模块文件位置解析相对依赖，不是按终端猜路径。
-
-
-在解压后含 `package.json` 的目录打开PowerShell。它是后端项目目录，不是文档主站目录。新下载第一次执行：
 
 ```powershell
+node --version
 npm ci --ignore-scripts --no-audit --no-fund
 npm run setup
-npm run build
 ```
 
-`setup` 生成随机TOKEN_SECRET和LEARNING_LOGIN_PASSWORD，只保存本机.env，不打印值；文件已存在会拒绝覆盖。已有旧.env的读者执行 `npm run setup-login`，它只追加缺失密码字段，不动原密钥、端口、数据库路径；若字段已经存在，即使为空也不擅自替换，请在本机编辑为16至128字符随机值。启动时把密码逐账号转换成独立salt散列；账号已存在就保留原散列，所以后续修改.env不会重置密码。忘记本机密码应保留旧数据库，选择新的ORDERS_DB重新实验，而不是删除正在运行的文件。
+使用Node24。首次`setup`生成随机TOKEN_SECRET和LEARNING_LOGIN_PASSWORD，不打印秘密、不覆盖已有.env；旧项目执行`npm run setup-login`只补缺少的登录配置。账号已有散列时不会用新的.env值重置密码，所以请保留初始化文件；修改配置不等于修改数据库账号。没有登录配置返回503，不启用通用默认密码。
 
-后面的请求从.env读取本机密码，赋给变量而不显示。配置文件含明文初始化秘密，数据库保存散列是另一条保护；二者都不能提交仓库或分享到聊天。
+## 第二步：先写清楚路由注册器
 
+创建`node/http-router.cjs`并保存下面**完整文件**。它只支持精确GET/POST路径，故意不实现参数、通配符、子Router、插件或中间件系统。学习它是为了理解分发；需要这些能力时直接使用后两课的框架Router。
 
-## 第二步：写一个完整的原生HTTP登录路由
+```js
+// source: node/http-router.cjs
+// A deliberately small exact-path router for the node:http lesson.
+// No parameters, wildcards, prefixes or implicit trailing-slash handling.
+function createRouter() {
+  const routes = new Map();
+  function register(method, path, handler) {
+    if (typeof path !== 'string' || !path.startsWith('/') || /[?#]/.test(path)) throw new TypeError('Use a pathname without a query or fragment');
+    if (typeof handler !== 'function') throw new TypeError('Route handler must be a function');
+    const key = method + ' ' + path;
+    if (routes.has(key)) throw new Error('Route already registered: ' + key);
+    routes.set(key, handler);
+  }
+  return {
+    get(path, handler) { register('GET', path, handler); },
+    post(path, handler) { register('POST', path, handler); },
+    async dispatch(req, res) {
+      const pathname = new URL(req.url, 'http://localhost').pathname;
+      const handler = routes.get(req.method + ' ' + pathname);
+      if (!handler) return false;
+      await handler(req, res);
+      return true;
+    },
+  };
+}
+module.exports = { createRouter };
+```
 
-下面是 `node/login-first.cjs` **完整文件**。保存后执行 `node --env-file=.env node/login-first.cjs`。它监听127.0.0.1:3520，只注册login；验证完本节后按Ctrl+C停止它，下一步改启动包含orders的入口。两个程序不能同时占3520。
+`routes`是一个Map，键例如`POST /api/v1/auth/login`，值是实际处理函数。注册阶段只保存函数，不执行登录。请求到来时，URL解析器分离查询字符串，dispatch按方法和pathname取函数、await它执行。没有找到返回false，交给应用统一404。重复登记立即报错，避免后一次悄悄覆盖前一次。
+
+这里的`new URL(req.url, 'http://localhost')`仅用于解析当前请求目标，不会向localhost发送请求。请求头Host也不会决定要调用哪个数据库或租户。`?from=lesson`不属于pathname；`/login/extra`和`/login/`则是不同精确路径。本路由表不会自动规范化尾斜杠，边界写入测试。
+
+## 第三步：用node:http接入路由与Controller
+
+保存`node/login-first.cjs`的完整内容：
 
 ```js
 // source: node/login-first.cjs
@@ -64,22 +92,41 @@ const { createDomain } = require('../shared/domain.cjs');
 const { createLoginService } = require('../shared/login.cjs');
 const { readJson } = require('../shared/body.cjs');
 const { publicError } = require('../shared/errors.cjs');
+const { createRouter } = require('./http-router.cjs');
+const { verifyBearer } = require('../shared/auth.cjs');
 function createLoginServer(options) {
   const service = createLoginService(options);
-  const server = http.createServer(async (request, response) => {
-    function send(status, body) {
-      response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
-      response.end(JSON.stringify(body));
-    }
-    try {
-      const url = new URL(request.url, 'http://localhost');
-      if (request.method !== 'POST' || url.pathname !== '/api/v1/auth/login') {
-        send(404, { error: { code: 'NOT_FOUND', message: 'Use POST /api/v1/auth/login' } }); return;
-      }
+  const router = createRouter();
+  function send(response, status, body) {
+    response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+    response.end(JSON.stringify(body));
+  }
+  const authController = {
+    async login(request, response) {
       const body = await readJson(request);
       const data = await service.login(body, request.socket.remoteAddress);
-      send(200, { data });
-    } catch (error) { const result = publicError(error); send(result.status, result.body); }
+      send(response, 200, { data });
+    },
+  };
+  const ordersController = {
+    list(request, response) {
+      const subject = verifyBearer(request.headers.authorization, options.secret);
+      const principal = options.domain.resolvePrincipal(subject, request.headers['x-tenant-id']);
+      const query = Object.fromEntries(new URL(request.url, 'http://localhost').searchParams);
+      send(response, 200, { data: options.domain.list(principal, query) });
+    },
+  };
+  router.post('/api/v1/auth/login', authController.login);
+  router.get('/api/v1/orders', ordersController.list);
+  const server = http.createServer(async (request, response) => {
+    try {
+      if (!await router.dispatch(request, response)) {
+        request.resume();
+        send(response, 404, { error: { code: 'NOT_FOUND', message: 'Route not found' } });
+      }
+    } catch (error) {
+      if (!response.headersSent && !response.destroyed) { const result = publicError(error); send(response, result.status, result.body); }
+    }
   });
   server.requestTimeout = 15000; server.headersTimeout = 10000;
   return server;
@@ -95,120 +142,31 @@ if (require.main === module) {
 module.exports = { createLoginServer };
 ```
 
-
-`createServer` 注册每个请求到来时运行的handler，`listen` 才开始监听端口。handler里的request.method是客户端方法，URL.pathname是去掉查询字符串后的路径；两项都匹配才进入登录分支。写 `POST` 是因为客户端提交凭证进行验证，不是读取可缓存资源；不能把密码放GET查询参数。`response.writeHead` 设置状态与媒体类型，`response.end` 才完成正文，否则客户端会一直等待。
-
-读body、校验密码、签发token都可能失败，必须用try/catch把异常变成有状态码的JSON，不能让Promise拒绝逃出回调。`await readJson` 得到输入对象，`await service.login` 得到登录结果，两行分别负责协议和业务。send只被一条分支调用一次，404后立即return，防止重复写响应头。
-
-Express中的 `app.post('/api/v1/auth/login', handler)` 对应这里的method/path条件与handler注册；Express可以自动路由匹配，但仍需要有限JSON解析、Service验证和错误处理。它不是写app.post就自动登录成功，更不能把任意username直接交给签发器。本例保持原生HTTP，让第一次请求链看得见。
-
-## 第三步：明白body如何从网络变成对象
-
-下面是 `shared/body.cjs` **完整文件**，最小入口和完整订单入口共用。不要在每个data chunk中JSON.parse，因为网络分片可能把JSON或中文字符切开；先累计字节且限额，再严格UTF-8解码，最后解析JSON。超额立即拒绝并停止积累，后续字节只排空，连接另受超时约束。
+先看这两条注册：
 
 ```js
-// source: shared/body.cjs
-const { TextDecoder } = require('node:util');
-const { AppError, fail } = require('./errors.cjs');
-const BODY_LIMIT = 16 * 1024;
-function readJson(request) {
-  if (!/^application\/json(?:\s*;.*)?$/i.test(request.headers['content-type'] || '')) { request.resume(); fail(415, 'MEDIA_TYPE', 'Use application/json'); }
-  return new Promise((resolve, reject) => {
-    let size = 0, chunks = [], tooLarge = false;
-    request.on('data', chunk => {
-      size += chunk.length;
-      if (size > BODY_LIMIT && !tooLarge) { tooLarge = true; chunks = []; reject(new AppError(413, 'BODY_LIMIT', 'JSON body exceeds 16 KiB')); }
-      else if (!tooLarge) chunks.push(chunk);
-    });
-    request.on('aborted', () => reject(new Error('Request aborted')));
-    request.on('error', reject);
-    request.on('end', () => {
-      try {
-        if (tooLarge) return;
-        let text;
-        try { text = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)); }
-        catch { fail(422, 'VALIDATION', 'Body must contain valid UTF-8'); }
-        try { resolve(JSON.parse(text)); } catch { fail(422, 'VALIDATION', 'Malformed JSON'); }
-      } catch (error) { reject(error); }
-    });
-  });
-}
-module.exports = { readJson, BODY_LIMIT };
+// source: node/login-first.cjs
+  router.post('/api/v1/auth/login', authController.login);
+  router.get('/api/v1/orders', ordersController.list);
 ```
 
+没有括号的`authController.login`是在传函数；如果写成`login()`，就会在启动时调用它，拿不到本次请求。每次请求先到`http.createServer`回调，再由router选Controller。路由表只管分发，自己不保存密码或检查订单归属。
 
-`Content-Type: application/json` 告诉服务端如何解释字节，不是安全证明；成功JSON.parse只保证文法，不保证username/password存在。后面validateLogin会要求对象和两字段白名单。没有配置密码时服务返回503，不会拿一个通用示例密码尝试登录。
+登录Controller顺序是：`await readJson(request)`从有限字节流得到对象 → `service.login(body, socket地址)`验证账号密码 → `send(response, 200, {data})`返回JSON。Controller无需重复写scrypt。订单Controller是另一条受保护路由，先验Bearer，再查tenant membership，最后调用domain.list；登录公开并不表示订单公开。
 
-## 第四步：Service验证以后才签发token
+最外层try/catch负责将异步失败转为稳定HTTP错误；没有注册的请求返回404并排空正文。handler抛错不会被router吞掉；响应只完成一次。`listen()`才开始监听端口，单独定义createLoginServer或路由表不会对外提供服务。
 
-以下 `shared/login.cjs` 是**完整文件**，依赖包内auth、password、validation、errors模块和domain提供的凭证仓库。进入login的input来自上一段解析结果。validateLogin先拒绝多余role、非字符串密码和长度越界；enabled只控制功能是否配置。enter负责有界尝试，try中的getCredential查询数据库，derivePassword用同一salt计算，只有匹配才调用issueToken。
+## 第四步：启动并真正请求login
 
-```js
-// source: shared/login.cjs
-const { randomBytes, timingSafeEqual } = require('node:crypto');
-const { issueToken, secretValue } = require('./auth.cjs');
-const { derivePassword } = require('./password.cjs');
-const { object } = require('./validation.cjs');
-const { fail } = require('./errors.cjs');
-function validateLogin(input) {
-  object(input, ['username', 'password']);
-  if (typeof input.username !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(input.username)) fail(422, 'VALIDATION', 'Invalid username');
-  if (typeof input.password !== 'string' || input.password.length < 1 || input.password.length > 128) fail(422, 'VALIDATION', 'password requires 1..128 characters');
-  return { username: input.username, password: input.password };
-}
-function createLoginService({ domain, secret, learningLoginPassword, now = Date.now }) {
-  secretValue(secret);
-  const enabled = typeof learningLoginPassword === 'string' && learningLoginPassword.length > 0;
-  if (enabled) domain.seedCredentials(learningLoginPassword);
-  // Unknown users still perform the same scrypt work; this is not a timing-proof IdP.
-  const dummy = { salt: randomBytes(16).toString('hex'), password_hash: randomBytes(64).toString('hex') };
-  const buckets = new Map();
-  let inFlight = 0;
-  function enter(client) {
-    const timestamp = now();
-    for (const [key, bucket] of buckets) if (bucket.resetAt <= timestamp && bucket.reserved === 0) buckets.delete(key);
-    const key = typeof client === 'string' ? client.slice(0, 128) : 'local';
-    let bucket = buckets.get(key);
-    if (!bucket) {
-      if (buckets.size >= 64) fail(429, 'LOGIN_LIMIT', 'Too many login attempts; retry later');
-      bucket = { failures: 0, reserved: 0, resetAt: timestamp + 60000 }; buckets.set(key, bucket);
-    }
-    if (bucket.failures + bucket.reserved >= 5 || inFlight >= 2) fail(429, 'LOGIN_LIMIT', 'Too many login attempts; retry later');
-    bucket.reserved++; inFlight++;
-    return succeeded => { bucket.reserved--; inFlight--; if (!succeeded) bucket.failures++; };
-  }
-  async function login(input, client) {
-    const { username, password } = validateLogin(input);
-    if (!enabled) fail(503, 'LOGIN_UNAVAILABLE', 'Configure local learning login before using this endpoint');
-    const release = enter(client);
-    let succeeded = false;
-    try {
-      const account = domain.getCredential(username);
-      const stored = account || dummy;
-      const derived = await derivePassword(password, stored.salt);
-      const expected = Buffer.from(stored.password_hash, 'hex');
-      const matched = expected.length === derived.length && timingSafeEqual(expected, derived);
-      if (!account || !matched) fail(401, 'INVALID_CREDENTIALS', 'Invalid username or password');
-      succeeded = true;
-      return { accessToken: issueToken(account.subject, secret), tokenType: 'Bearer', expiresIn: 600, user: { id: account.subject, username: account.username } };
-    } finally { release(succeeded); }
-  }
-  return { login };
-}
-module.exports = { createLoginService, validateLogin };
+在包根执行：
+
+```powershell
+node --env-file=.env node/login-first.cjs
 ```
 
+默认监听回环3520，地址打印`Minimal login listening...`。它现在同时注册login和只读orders，便于完整对照。要创建、取消、发货或收货，先停这个进程，再`npm run start:node`启动原完整订单入口；两者不能同时占3520。别把文档站4186当后端地址。
 
-密码散列不是普通SHA256。`shared/password.cjs` 使用scrypt的N=16384、r=8、p=1和64字节输出，每账号随机16字节salt；登录验证走异步libuv线程池，Service在提交昂贵任务前限制并发。首次三账号初始化使用同步散列，发生在启动期，不在每个HTTP请求重复。参数是本机教学基线，生产需要按机器和安全策略评估，不承诺通用强度。
-
-credentials表只保存username、subject、salt和password_hash。salt可以公开，但不同账号的salt使相同密码散列不同；验证时取出旧salt重算，不会每次生成新salt。输入密码与hash不应直接字符串比较，派生后使用固定长度timingSafeEqual。数据库初始化的INSERT OR IGNORE使重启不重设账号，令牌仍只有600秒有效期，服务没有refresh token或生产登录会话管理。
-
-现在停止最小服务，执行 `npm run start:node`，设置请求目标 `$base = 'http://127.0.0.1:3520'`。完整入口在验证已有Bearer之前有一个精确login例外，概念上是“此处改为验证用户名密码”，并非“所有auth路径无需验证”。只有health GET与login POST公开；其余订单请求照常走Bearer和tenant。最小服务不含orders，继续请求订单必须启动完整入口。
-
-
-## 第五步：真的发出POST，再带Bearer读取订单
-
-服务终端保持运行，在第二个PowerShell窗口进入同一项目目录。浏览器地址栏发的是GET，不能测试这个POST；文档预览端口4186也不是后端端口。以下请求无需先准备token或tenant，base也要在这个新窗口定义：
+服务保持运行，在**第二个PowerShell终端**进入相同包目录：
 
 ```powershell
 $base = 'http://127.0.0.1:3520'
@@ -216,64 +174,53 @@ $learningPassword = (Get-Content .env | Where-Object { $_ -match '^LEARNING_LOGI
 $body = @{ username = 'buyer-a'; password = $learningPassword } | ConvertTo-Json
 $login = Invoke-RestMethod "$base/api/v1/auth/login" -Method Post -ContentType 'application/json' -Body $body
 $login.data | Select-Object tokenType, expiresIn, user
-$headers = @{ Authorization = "Bearer $($login.data.accessToken)"; 'X-Tenant-Id' = 'tenant-a' }
+
+$headers = @{
+  Authorization = "Bearer $($login.data.accessToken)"
+  'X-Tenant-Id' = 'tenant-a'
+}
 $orders = Invoke-RestMethod "$base/api/v1/orders" -Headers $headers
 $orders.data
 ```
 
-登录HTTP200，data里有accessToken、tokenType为Bearer、expiresIn为600秒，以及user的id/username。命令只显示安全摘要，不打印可用token。第二次请求从返回对象取accessToken拼接Bearer头，tenant-a则是当前业务空间选择器。订单列表HTTP200并返回items/total/page/pageSize。没有订单时total为0完全正常，登录不应偷偷创建订单或改变库存。
+第一条HTTP200的data包含accessToken、tokenType为Bearer、expiresIn600和user{id,username}。示例命令只输出安全摘要，不打印可用Token。第二条HTTP200读取本人订单，有界列表total可能为0，这不表示登录失败。
 
-想用fetch，可以运行包内 `node scripts/login-client.mjs`。下面是完整文件，或保存同样内容到项目根 `client.mjs` 并以Node24执行 `node client.mjs`。它在本机读取.env；**不要粘贴进4186文档页面的浏览器控制台**，那会涉及跨域。真实前端可以通过同源后端/proxy后使用相对路径，本项目没有为了教学随意开放CORS。
+地址栏直接打开login发的是GET，而本表只注册POST，因此404。请求JSON字段来自`-Body`，不来自查询参数；密码不能放URL或日志。JSON大小上限16KiB，解析成功后共享Service仍检查username/password类型、长度和额外字段。
 
-```js
-// source: scripts/login-client.mjs
-// Run with Node 24 from the project root; never paste into a documentation page console.
-process.loadEnvFile('.env');
-const base = process.env.DEMO_URL || 'http://127.0.0.1:3520';
-const response = await fetch(base + '/api/v1/auth/login', {
-  method: 'POST',
-  headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ username: 'buyer-a', password: process.env.LEARNING_LOGIN_PASSWORD })
-});
-const result = await response.json();
-if (!response.ok) throw new Error('Login HTTP ' + response.status + ': ' + result.error?.code);
-console.log('Login:', response.status, result.data.tokenType, result.data.expiresIn, result.data.user.username);
-const orders = await fetch(base + '/api/v1/orders', {
-  headers: { authorization: result.data.tokenType + ' ' + result.data.accessToken, 'x-tenant-id': 'tenant-a' }
-});
-const list = await orders.json();
-if (!orders.ok) throw new Error('Orders HTTP ' + orders.status + ': ' + list.error?.code);
-console.log('Orders:', orders.status, 'total', list.data.total);
+也可在包根运行现有Node24客户端：
+
+```powershell
+$env:DEMO_URL = 'http://127.0.0.1:3520'
+node scripts/login-client.mjs
 ```
 
+它用fetch发送相同login再读orders，预期摘要为`Login: 200 Bearer 600 buyer-a`与`Orders: 200 total 0`。请由Node运行，不在文档网页控制台跨端口粘贴；真正前端需同源或开发代理。
 
-预期摘要为 `Login: 200 Bearer 600 buyer-a` 和 `Orders: 200 total 0`（已有订单时数字不同）。fetch收到401不会自动抛网络异常，所以程序先检查response.ok再读业务结果。不要把整个login对象直接console.log到共享日志。
+## 第五步：知道真正验证发生在哪里
 
+`shared/login.cjs`先校验输入，再查询SQLite credentials中的username、subject、salt和password_hash。它按记录的salt计算scrypt并比较；未知账号也计算dummy散列，未知账号和错密码统一401。**只有匹配后才调用issueToken**，不是收到username就直接生成Token。
 
-## 第六步：把失败也作为接口的一部分
+密码散列用固定本机教学参数N16384/r8/p1，64字节输出，各账号随机16字节salt；它是锁定的可运行实验基线，生产需独立评估参数与迁移。初始化同步计算发生在启动，登录走异步KDF，并在提交前限制并发；数据库只存散列，本机.env仍含初始化秘密，需要本机权限保护。
 
-| 观察结果 | 发生原因 | 下一步 |
+失败预算按socket地址：一分钟五次失败，最多64桶、进程最多两个验证在途，拒绝时429，无无限队列。它不相信任意X-Forwarded-For，也不构成多实例防护。Token仅证明本机教学身份；tenant头只是选择器，domain每次查询当前成员与权限，仍能403或404。
+
+## 第六步：验证边界并对照框架
+
+| 请求或失败 | 本课结果 | 理由 |
 | --- | --- | --- |
-| 404或401，地址栏访问login | 实际发出GET或路径写错 | 用POST，核对完整路径 |
-| 422 VALIDATION | 缺字段、类型错误、空密码、额外role等 | 修改请求，不原样无限重试 |
-| 413 BODY_LIMIT | 请求正文大于16KiB | 缩小输入；不把大文件当登录正文 |
-| 401 INVALID_CREDENTIALS | 用户不存在或密码错误 | 统一提示，核对本机初始化值 |
-| 503 LOGIN_UNAVAILABLE | 服务没有配置登录密码 | 执行setup-login后重启 |
-| 429 LOGIN_LIMIT | 本机失败窗口或并发预算用尽 | 停止重试，等待一分钟或降低并发 |
-| 登录200，订单403 | token有效但tenant没有成员关系 | 选择有membership的工作空间 |
+| 正确POST login | 200和600秒Token | Service验密码成功 |
+| GET login / 相似子路径 | 404 | 本精确表未登记该组合 |
+| 正文不是JSON媒体类型 | 415 | 正文读取器拒绝 |
+| JSON坏、空密码、多传role | 422 | 格式或字段不满足 |
+| 错密码 / 不存在账号 | 相同401 | 不暴露账号存在细节 |
+| 正文超过16KiB | 413 | 有界读取 |
+| 失败或KDF预算耗尽 | 429 | 本机预算，不无限重试 |
+| 不带Bearer访问orders | 401 | 订单仍是受保护路由 |
+| 有Token但无当前租户成员 | 403 | 身份不等于租户资格 |
 
-账号名校验允许规范字符串，不只允许三个已知名字；因此nobody与错密码都会经历散列计算并统一401，避免直接用“用户不存在”泄露账号枚举。未知账号用同样参数的dummy scrypt。这里没有宣称严格恒定总响应时长，数据库、调度和网络仍会变化。服务端日志只记录请求ID、方法、状态和耗时，不能输出password、散列、Authorization或accessToken。
+运行`npm test`可验证真实HTTP。原生router测试还检查query不影响pathname、尾斜杠不自动匹配、重复登记拒绝、async错误传给HTTP边界。请求测试不能只断言200，还要确认实际handler、权限、响应与数据效果。
 
-限流按服务端socket的remoteAddress计数，不相信客户端X-Forwarded-For。每地址一分钟最多五次失败，运行中的验证也占用预约名额；进程最多两个scrypt任务并行，最多64个地址桶，没有无界排队。两套进程各自计数，重启会清空窗口；它适合本机学习，未替代生产共享限流、反代信任配置、账号锁定、MFA或审计告警。错误请求也需资源限制，不能因为异步就无限提交昂贵散列。
+这个精确表展示了“注册→查找→执行”的原理。Express提供Router、参数匹配、链式中间件和错误分发；Koa以中间件组合为核心，需要独立安装Router与正文解析器。三种都是基于Node HTTP生态的有效方式，下一步按[Express课](./00a-ExpressRouter登录接口.md)、[Koa课](./00b-KoaRouter登录接口.md)运行相同业务，比较路由接线而非重写密码算法。
 
-## 最后自己验收
-
-先正确登录并读订单，再把password改为wrong，期望401；把username改为nobody也应同样401。加入role字段应422，不能得到仓管身份。连续五次错密码后第六次应429，别把这个限制误认为服务损坏。停止再启动服务，用原密码仍能登录；仅修改.env为另一密码不会重设已保存散列。
-
-运行 `npm test` 能看到Node/Nest真实HTTP的登录、未知用户、错密码、限流、并发、散列不含明文、重启保留以及token访问订单检查；`npm run smoke:cli` 从真实子进程验证启动与客户端文件。本地HS256发行器仍是教学issuer，没有生产SSO/OIDC联调；登录成功也没有赋予所有tenant或任意路由权限，订单还会继续检查membership、role、buyerId、版本与状态。
-
-
----
-
-[本阶段索引](./index.md) · [下一课：原生HTTP路由与协议](./01-原生HTTP路由与协议.md) · [NestJS写法对照](../03-NestJS接口实战/00-从零编写login接口.md)
+[阶段目录](./index.md) · [Express Router](./00a-ExpressRouter登录接口.md) · [Koa Router](./00b-KoaRouter登录接口.md) · [NestJS对照](../03-NestJS接口实战/00-从零编写login接口.md)
 

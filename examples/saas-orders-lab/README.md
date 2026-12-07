@@ -2,6 +2,8 @@
 
 基线为 Node **24.x**（本次运行 24.18.0）、TypeScript **5.9.3** 和 NestJS **11.2.12**。独立 npm 锁文件固定依赖；不会修改文档主站清单。Node 入口只使用标准库，Nest 入口使用本目录依赖。SQLite 由 `node:sqlite` 提供。Python 是另一套独立实验，运行方式见 `python/` 自己的说明。
 
+另有两套真实框架Router入口：**Express 5.3.0**、**Koa 3.3.0**，后者配 **@koa/router 15.7.1**、**@koa/bodyparser 6.1.0**。这些包是直接精确依赖，不借用Nest的传递依赖。当前固定Node24满足Express/Koa/bodyparser的Node>=18及router的Node>=20要求；本次查询npm与官方文档日期2026-12-07。
+
 ## 安装与启动
 
 在这个 README 所在目录执行：
@@ -24,6 +26,45 @@ npm run start:nest
 ```
 
 默认地址为 `http://127.0.0.1:3520`（Node）和 `http://127.0.0.1:3521`（Nest）。两套入口默认共用 `.data/orders.sqlite`，因此能在 Node 创建、在 Nest 查询。想分别演练时，设置不同的 `ORDERS_DB`。只监听 loopback，避免把本地 fixture 当生产公共服务。服务没有管理 UI。
+
+## Express / Koa 的真实 Router 对照
+
+在同一项目根、同一.env下启动，不需要build这两套CommonJS文件：
+
+```powershell
+npm run start:express
+# 或另一个终端
+npm run start:koa
+```
+
+Express默认 `http://127.0.0.1:3523`，可设EXPRESS_PORT；Koa默认3524，可设KOA_PORT。两者仅监听127.0.0.1，并沿用ORDERS_DB、TOKEN_SECRET、LEARNING_LOGIN_PASSWORD。已有.env无需重跑setup；若旧文件缺登录配置，执行setup-login并重启服务。它们的数据库会员、salt+scrypt和600秒token与原生/Nest相同，未配置登录仍503。
+
+**这两套对照入口只实现POST login和GET orders列表**。它们没有health、创建订单、详情或cancel/ship/receive，不要对它们执行完整订单demo；完整业务继续使用原生3520或Nest3521。两套框架共用同一SQLite文件时，可读取其他入口创建的订单，权限仍由服务端成员和归属决定。
+
+| 文件 | 责任 |
+| --- | --- |
+| express/server.cjs、koa/server.cjs | 加载环境、创建领域、回环监听、超时与关闭 |
+| express/app.cjs | 组合路由、请求ID、尾部404、四参错误middleware |
+| express/router.cjs | app挂载的Router.post/login与Router.get/orders |
+| express/controller.cjs | 读取req.body，调用共享LoginService/领域，写JSON |
+| koa/app.cjs | 最外错误边界、routes/allowedMethods与统一404/405 |
+| koa/router.cjs | Router prefix、route链、bodyParser及onError |
+| koa/controller.cjs | 读取ctx.request.body与ctx.state，调用共享用例 |
+
+Express真实链为 `app.use('/api/v1/auth', authRouter)` → `authRouter.post('/login', requireJson, express.json, controller.login)`；完整地址为POST /api/v1/auth/login。Express5会把异步handler拒绝传给尾部四参错误middleware。Koa真实链为 `new Router({prefix:'/api/v1/auth'})` → `router.post('/login', ...)` → `app.use(router.routes())` 和 `allowedMethods()`；最外层await next返回后才统一404，不抢先截断方法判断。两者没有调用旧原生HTTP回调进行转发。
+
+只有精确注册的login POST走公开凭证链；orders GET先验证Bearer、tenant与orders:read，再由领域限定列表。相似路径404。本例Express的GET login、POST orders没有注册，返回404；这不排除框架对GET路由的隐式HEAD或Router的OPTIONS处理。Koa对已有路径的错误方法405并保留Allow头，OPTIONS由allowedMethods处理。登录路由先检查JSON媒体类型和拒绝压缩请求，再使用框架解析器限制16KiB；语法/字段422、媒体415、大小413，错误正文不包含内部堆栈或凭证。Parser是各框架适配器，不能把其实现细节等同原生TextDecoder；测试验证约定的输入/错误与授权边界。
+
+用现有Node24客户端验证（不要在文档页浏览器控制台运行）：
+
+```powershell
+$env:DEMO_URL = 'http://127.0.0.1:3523'
+node scripts/login-client.mjs
+$env:DEMO_URL = 'http://127.0.0.1:3524'
+node scripts/login-client.mjs
+```
+
+依次得到Login 200和Orders 200；只有已经启动对应服务才会成功。第二个PowerShell窗口也可把下一节$base改3523/3524，仅运行login与列表，不运行创建/付款段。`npm run smoke:frameworks` 会在自己的临时数据库与随机端口启动真实子进程，使用同一客户端完成登录和受保护列表，再清理进程与目录。
 
 ## 最小可验证流程
 
@@ -50,7 +91,7 @@ login不要求已有Authorization或X-Tenant-Id，输入只有username/password�
 
 SQLite credentials每账号独立随机salt+scrypt散列，首次seed才写入，重启不重置；改变.env不是重置密码。当前三账号共用本机随机初始化密码是教学简化，没有注册、找回密码、MFA或生产SSO。错密码与未知账号同401，非法字段422，16KiB限额413；每socket地址一分钟最多5次失败，进程最多2次scrypt并行、64个桶，超限429，无无界等待队列。参数N16384/r8/p1/maxmem32MiB为本机锁定教学基线，不宣称生产推荐。启动期同步初始化与请求期异步验证分开；生产共享限流、参数升级、凭证轮换另需实现。密码/散列/token不得写服务日志。
 
-最简路由完整文件是 `node/login-first.cjs`，用 `node --env-file=.env node/login-first.cjs` 单独运行；它只有login，必须停止后换 `npm run start:node` 才能读orders。Nest登录核心完整文件为 `nest/auth.ts`，Module注册在 `nest/app.ts`。旧 `scripts/token.cjs` 保留为受信本机开发工具，读者主流程现在使用真实login。
+原生路由完整入口是 `node/login-first.cjs`，用 `node --env-file=.env node/login-first.cjs` 运行；它通过 `node/http-router.cjs` 精确表注册login与GET orders，取得Token后即可读列表。要执行创建/取消/发货/收货等写命令，先停这个3520进程，再换 `npm run start:node`。Nest登录核心完整文件为 `nest/auth.ts`，Module注册在 `nest/app.ts`。旧 `scripts/token.cjs` 保留为受信本机开发工具，读者主流程使用真实login。
 
 订单初始 `status=pending_payment`、`version=1`、`totalMinor=1990`，金额单位为分。fixture 每租户有 `sku-1` 两件。客户端只能传 SKU 和数量，不能传价格、归属、租户字段或最终状态。
 
@@ -113,3 +154,5 @@ $completed.status
 `npm test` 先严格编译Nest，再串行执行全部测试；`npm run check:lessons` 在完整仓库中运行正文独立JS实验并核对12课源码片段；完整永驻文件以 `// source:` 标明，由实际子进程/HTTP测试覆盖，不用eval卡住检查器。独立源码ZIP不含站点文稿时明确跳过文稿检查。`npm run smoke:cli` 在临时数据库分别启动真实Node/Nest子进程，验证setup防覆盖、密码登录客户端→orders、token工具、完整demo、支付CLI去重与原快照重放，结束后关闭进程并清理自身目录，不消耗你的.data库存。课程下载入口为 `/learning/saas-orders-lab.zip`。
 
 官方参考：[Node HTTP](https://nodejs.org/docs/latest-v24.x/api/http.html)、[Node SQLite](https://nodejs.org/docs/latest-v24.x/api/sqlite.html)、[Nest请求生命周期](https://docs.nestjs.com/faq/request-lifecycle)、[Nest ValidationPipe](https://docs.nestjs.com/techniques/validation)。版本与API于2026-12-07核验。
+
+框架路由参考：[Express路由](https://expressjs.com/en/guide/routing.html)、[Express API](https://expressjs.com/en/api.html)、[Koa应用与中间件](https://koajs.com/)、[@koa/router](https://github.com/koajs/router)、[@koa/bodyparser](https://github.com/koajs/bodyparser)。这些官方页面已HTTP200读取；本项目通过实际锁定版本测试，不把后续latest变化当兼容承诺。

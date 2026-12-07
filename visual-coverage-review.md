@@ -2,7 +2,7 @@
 
 日期：2026-12-07。逐文件清点正文、代码和既有图片，再按需要补机制图；索引、直接 API 查询与纯命令操作不机械配图。结构扫描和图文审查不等同于每项外部系统均已实际运行。
 
-当前范围 1380 个 Markdown；本地图定义 281 张，893 页使用机制图。
+当前范围 1382 个 Markdown；本地图定义 284 张，895 页使用机制图。
 
 | 文件 | 决策 | 说明 |
 | --- | --- | --- |
@@ -196,7 +196,9 @@
 | [view/learning/backend-business/01-业务与接口设计/02-HTTP接口与路由契约.md](./docs/view/learning/backend-business/01-%E4%B8%9A%E5%8A%A1%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1/02-HTTP%E6%8E%A5%E5%8F%A3%E4%B8%8E%E8%B7%AF%E7%94%B1%E5%A5%91%E7%BA%A6.md) | 机制图 | 该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。 |
 | [view/learning/backend-business/01-业务与接口设计/03-请求分层与错误恢复.md](./docs/view/learning/backend-business/01-%E4%B8%9A%E5%8A%A1%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1/03-%E8%AF%B7%E6%B1%82%E5%88%86%E5%B1%82%E4%B8%8E%E9%94%99%E8%AF%AF%E6%81%A2%E5%A4%8D.md) | 机制图 | 该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。 |
 | [view/learning/backend-business/01-业务与接口设计/index.md](./docs/view/learning/backend-business/01-%E4%B8%9A%E5%8A%A1%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1/index.md) | 索引/入口 | 阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。 |
-| [view/learning/backend-business/02-Node接口实战/00-从零编写login接口.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/00-%E4%BB%8E%E9%9B%B6%E7%BC%96%E5%86%99login%E6%8E%A5%E5%8F%A3.md) | 机制图 | 完整最小原生HTTP路由与共享凭证服务均已逐行核对并通过真实HTTP运行；用凭证流图串起POST、有限JSON、scrypt、token及受保护订单，图不替代完整文件和操作步骤。 |
+| [view/learning/backend-business/02-Node接口实战/00-从零编写login接口.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/00-%E4%BB%8E%E9%9B%B6%E7%BC%96%E5%86%99login%E6%8E%A5%E5%8F%A3.md) | 机制图 | 原生HTTP使用独立精确路由表注册Controller并接入createServer，专图解释启动期注册与请求期分发，完整文件与真实HTTP承担可执行验收。 |
+| [view/learning/backend-business/02-Node接口实战/00a-ExpressRouter登录接口.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/00a-ExpressRouter%E7%99%BB%E5%BD%95%E6%8E%A5%E5%8F%A3.md) | 机制图 | 新手需要看到Express应用挂载前缀、Router内部路径、JSON解析、Controller和共享LoginService的对应关系；专图表达请求派发与错误传播，完整四个源码文件及终端请求负责可操作性。保护订单的middleware与公开login分开，不把Router文件名当URL或把挂载当认证。 |
+| [view/learning/backend-business/02-Node接口实战/00b-KoaRouter登录接口.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/00b-KoaRouter%E7%99%BB%E5%BD%95%E6%8E%A5%E5%8F%A3.md) | 机制图 | Koa的外层错误边界、await next进入与回程、社区Router的routes/allowedMethods和请求正文解析容易被误读为Express next式单向派发；专图结合完整文件说明洋葱控制流与前缀，代码和真实HTTP请求区分请求body、响应body、405与404。 |
 | [view/learning/backend-business/02-Node接口实战/01-原生HTTP路由与协议.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/01-%E5%8E%9F%E7%94%9FHTTP%E8%B7%AF%E7%94%B1%E4%B8%8E%E5%8D%8F%E8%AE%AE.md) | 机制图 | 已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。 |
 | [view/learning/backend-business/02-Node接口实战/02-输入校验与幂等键.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/02-%E8%BE%93%E5%85%A5%E6%A0%A1%E9%AA%8C%E4%B8%8E%E5%B9%82%E7%AD%89%E9%94%AE.md) | 机制图 | 已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。 |
 | [view/learning/backend-business/02-Node接口实战/03-全局Bearer与租户上下文.md](./docs/view/learning/backend-business/02-Node%E6%8E%A5%E5%8F%A3%E5%AE%9E%E6%88%98/03-%E5%85%A8%E5%B1%80Bearer%E4%B8%8E%E7%A7%9F%E6%88%B7%E4%B8%8A%E4%B8%8B%E6%96%87.md) | 机制图 | 已阅读正文、运行完整实验并核对源码摘录，配特定机制图连接执行顺序与责任边界。 |

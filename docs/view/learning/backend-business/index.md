@@ -16,7 +16,9 @@ order: 0
 
 先读[接口与路由入门](./01-业务与接口设计/00-第一个接口与路由入门.md)，再选一种语言按文件写完整登录：
 
-- [Node：从零编写login接口](./02-Node接口实战/00-从零编写login接口.md)
+- [Node原生HTTP：路由表与login](./02-Node接口实战/00-从零编写login接口.md)
+- [Express Router：挂载与login](./02-Node接口实战/00a-ExpressRouter登录接口.md)
+- [Koa Router：中间件与login](./02-Node接口实战/00b-KoaRouter登录接口.md)
 - [NestJS：从零编写login接口](./03-NestJS接口实战/00-从零编写login接口.md)
 - [Python：从零编写login接口](./04-Python接口实战/00-从零编写login接口.md)
 
@@ -51,7 +53,9 @@ order: 0
 
 [本阶段学习顺序](./02-Node接口实战/index.md)
 
-- [从零编写login接口](./02-Node接口实战/00-从零编写login接口.md)
+- [原生HTTP：从零编写login接口](./02-Node接口实战/00-从零编写login接口.md)
+- [Express Router登录接口](./02-Node接口实战/00a-ExpressRouter登录接口.md)
+- [Koa Router登录接口](./02-Node接口实战/00b-KoaRouter登录接口.md)
 - [原生 HTTP 路由：把订单协议变成可执行入口](./02-Node接口实战/01-原生HTTP路由与协议.md)
 - [输入校验与幂等键：让重试只创建一张订单](./02-Node接口实战/02-输入校验与幂等键.md)
 - [全局 Bearer 与租户上下文：先验证身份再选择工作空间](./02-Node接口实战/03-全局Bearer与租户上下文.md)

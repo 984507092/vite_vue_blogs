@@ -10,7 +10,7 @@ const docsRoot = path.join(root, 'docs')
 const selectedCourse = process.argv.find(value => value.startsWith('--course='))?.slice('--course='.length)
 if (selectedCourse) assert.match(selectedCourse, /^[a-z][a-z0-9-]*$/, 'Use a registered course directory name')
 const selectedPrefix = selectedCourse ? `view/learning/${selectedCourse}/` : null
-const auditSources = ['es6', 'frontend', 'backend', 'fullstack', 'site', 'saas-business', 'saas-auth', 'saas-python', 'saas-http', 'computer', 'concurrent-additions', 'login-business', 'login-http', 'login-python'].map(group => path.join(root, `.design/visual-audit-${group}.json`))
+const auditSources = ['es6', 'frontend', 'backend', 'fullstack', 'site', 'saas-business', 'saas-auth', 'saas-python', 'saas-http', 'computer', 'concurrent-additions', 'login-business', 'login-http', 'login-python', 'three-routers'].map(group => path.join(root, `.design/visual-audit-${group}.json`))
 const normalize = value => value.replaceAll('\\', '/').replace(/^docs\//, '')
 const files = []
 function walk(directory) {
