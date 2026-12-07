@@ -11,6 +11,10 @@ sources:
 
 # Generator：暂停、恢复和双向传值
 
+<MechanismDiagram id="javascript-iterator-generator-resume" title="迭代协议：消费方驱动暂停与恢复" />
+
+**读图：** 左列是消费方的一次次 next 调用，右列是 Generator 保存的暂停状态。首次 next 开始执行函数体，到 yield 才交还结果；后续 next 的参数进入上一个 yield 表达式，函数继续向下执行。done 为 true 表示迭代结束，不能把生成器当作自动并行任务。for...of 在适用的提前退出场景会尝试 IteratorClose；资源释放仍取决于迭代器是否实现关闭协议，不能只丢弃引用。
+
 普通函数调用一次运行到返回，Generator可以在yield暂停并稍后继续。前置是迭代器；本课解释执行时机、next传值和清理，不把Generator当自动并发或后台线程。
 
 ## 调用不等于执行函数体

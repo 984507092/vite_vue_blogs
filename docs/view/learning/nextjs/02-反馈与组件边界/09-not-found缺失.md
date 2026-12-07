@@ -11,6 +11,10 @@ sources:
 
 # not-found：资源缺失与信息边界
 
+<MechanismDiagram id="nextjs-nested-route-feedback" title="App Router：布局保留与等待错误边界" />
+
+**读图：** 左侧由路由段形成 layout 与 page 树，在适用的客户端导航中，共用布局可以保留状态，变化的子段被替换。右侧是该段内的等待与错误处理：loading为相应子树建立等待反馈，error处理其覆盖子树的未捕获渲染错误，但不能捕获同一段自身 layout 抛出的错误；真正缺失由 notFound 控制流进入适用的缺失界面。pending、业务校验失败和异常是不同状态，不能统一送给错误页。
+
 一个地址不存在，与用户没有权限读取，都不应该直接展示堆栈。前置是动态参数和会话。本课解释notFound控制流、not-found页面和资源存在性边界，也说明流式响应已经开始后HTTP状态可能不能再改。
 
 ## notFound是框架控制流

@@ -12,6 +12,8 @@ sources:
 
 # NestJS 从0到1：知识库、AI与企业架构
 
+> 中文社区文档：[NestJS 中文入门](https://docs.nestjs.cn/introduction/)。查具体 API 时，可对照各课引用的英文官方文档和示例锁定版本。
+
 本后端路线共有 **77个独立知识点、九个阶段**，每个知识点一个编号文件，索引不计课程。先讲机制和执行过程，再运行代码，观察正常与失败，最后练习验收。前置JavaScript、Promise和HTTP；基础不足先完成[Node路线](../node/index.md)。
 
 第一次接触服务框架，可先读[HTTP框架与模块基础](./09-HTTP框架与模块基础/index.md)：从[Express](./09-HTTP框架与模块基础/01-Express是什么.md)、[Fastify](./09-HTTP框架与模块基础/05-Fastify是什么.md)到Nest的[Controller](./09-HTTP框架与模块基础/13-Controller控制器.md)、[Service](./09-HTTP框架与模块基础/14-Service与Provider.md)和[Module四种配置](./09-HTTP框架与模块基础/15-Module配置关系.md)。[Python FastAPI](./09-HTTP框架与模块基础/08-FastAPI是什么.md)单独对照，不与Node的Fastify混用。原有路径保留，完成环境准备后先读这个基础阶段，再进入请求生命周期与核心能力。

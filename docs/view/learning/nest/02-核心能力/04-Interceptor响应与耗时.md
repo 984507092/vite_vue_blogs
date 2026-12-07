@@ -11,6 +11,10 @@ sources:
 
 # Interceptor 响应与耗时
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：** 沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 目标与前置
 
 前置DI和请求生命周期。本课理解Interceptor包围处理器执行，既能在之前建立上下文，也能在返回Observable上变换结果。适合统一data包装、日志耗时或缓存协调，不是输入DTO校验或身份认证的替代。

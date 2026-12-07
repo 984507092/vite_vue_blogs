@@ -12,6 +12,14 @@ sources:
 
 # Promise：状态、反应与值传播
 
+<MechanismDiagram id="promise-first-notification-lock" title="首次通知锁与最终结算是两层状态" />
+
+**读图：** 左列是某次 thenable 调用自己的 called 保护，首次成功或失败通知先占用决定权，后续通知与调用后抛错不再改写这次决定。右列说明成功通知的值还会递归采用：如果它是 pending Promise，外层仍 pending，但已经不能被同一次调用随后发出的 reject 抢走。外部构造器 resolve/reject 的首次决定锁与每层 thenable 的 called 也应分开管理，不能只用最终 state===pending 作为全部保护条件。
+
+<MechanismDiagram id="promise-child-chain-resolution" title="Promise 链：回调结果决定新子链" />
+
+**读图：** 调用 then 会立即返回新子链，上游结算后再异步运行对应处理器。处理器返回普通值使子链成功，返回 Promise 或 thenable 则采用最终结果，抛错则拒绝子链。下游继续处理这个新结果，不会把上游改写。图中的三条分支按回调实际结果选择，缺失处理器则透传原值或原拒绝原因。
+
 Promise 表示一项工作将来会得到的结果，以及结果确定后要运行的反应。它不是线程，也不自动发网络请求。前置是函数、调用栈与异常。本课解决两个实际问题：如何按顺序组合异步工作，如何保证每个失败属于一条可等待的链。
 
 ## 状态与解析方向需要分开

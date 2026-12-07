@@ -4,6 +4,10 @@ date: 2024-05-06
 
 # 模拟Promise.all 的实现
 
+<MechanismDiagram id="promise-all-indexed-aggregation" title="Promise.all：计数与输入索引分别保存" />
+
+**读图：** 左列枚举输入并为每项保存稳定索引，采用每项结果后登记成功与失败处理器。右列中不同项可按任意顺序完成，成功时写回原索引位置并递减剩余计数，全部成功后交付数组；首次拒绝则让聚合结果拒绝，但不会自动取消其他任务。实现还必须正确处理空输入、迭代抛错与 thenable 重复通知，不能只在最后一个索引回调里返回结果。
+
 ```javascript
 function isPromise(x) {
     if ((typeof x == 'object' && x !== null) || typeof x == 'function') {

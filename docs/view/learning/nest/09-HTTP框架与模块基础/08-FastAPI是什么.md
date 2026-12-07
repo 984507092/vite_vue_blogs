@@ -13,6 +13,10 @@ sources:
 
 # FastAPI 是什么：Python ASGI 框架对照
 
+<MechanismDiagram id="python-asgi-request-lifecycle" title="ASGI HTTP：scope、receive 和 send 连接应用与服务器" />
+
+**读图：** 服务器解析连接与 HTTP，为一次请求创建 scope 并调用 ASGI 应用；应用通过 receive 取得可能分块的正文事件，经路由、解析校验和依赖处理进入 endpoint，再用 send 发出响应开始与正文。右列断开是单独事件，长任务还要由应用传播取消并清理。箭头表示协议事件交接，不是一次 receive 就有完整 JSON；HTTP scope 通常是一条请求，不能把复用连接当共享用户上下文。
+
 ## 先把名字、语言与角色分开
 
 本课不要求已经熟悉 Python 框架，前置是函数、类型标注和 HTTP。目标是认识 Python 侧的接口开发方式，避免把 FastAPI 当成 Nest 的 FastifyAdapter。FastAPI 使用 Python，Fastify 使用 Node/JavaScript；Nest 的两种 HTTP 平台包连接的是 Node 宿主。两者可以在一个系统中通过 HTTP 协作，但不能交换导入语句或把一个 Python 对象直接传给 NestFactory。

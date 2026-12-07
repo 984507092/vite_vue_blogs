@@ -12,6 +12,10 @@ sources:
 
 # JS 主线程、libuv 线程池与 Worker 各负责什么
 
+<MechanismDiagram id="node-process-isolation" title="线程与进程：共享宿主不等于共享 JavaScript 对象" />
+
+**读图：** 上半图是进程 A 的主 JavaScript 环境和 Worker，横向箭头表示显式消息；默认对象被克隆，显式共享内存还需要同步。下半图是独立进程 B，它通过管道、IPC 或网络和进程 A 通信。分组只表达执行与状态归属，不表示创建越多吞吐越高，也不表示 Worker 能当作不可信代码的安全沙箱。退出、输出和业务结果需分别确认。
+
 ## 本课目标
 
 前置是I/O、阻塞、进程和线程。本课建立三条不同路径：普通JavaScript在当前JS线程执行；某些异步系统操作由运行时和操作系统协作，其中一些使用libuv线程池；Worker另建可执行JavaScript的环境。三者不是同一名字不同写法，不应说“所有async代码都进线程池”。

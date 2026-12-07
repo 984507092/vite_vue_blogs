@@ -1,0 +1,8 @@
+{"caseId": "owned-transaction", "actor": "alice", "question": "事务回滚", "expect": {"status": "answered", "documents": ["tx"], "contains": ["同一事务"], "forbidden": ["Bob"]}}
+{"caseId": "owned-private-source", "actor": "bob", "question": "权限", "expect": {"status": "answered", "documents": ["bob-private"], "contains": ["Bob 的秘密权限规则"]}}
+{"caseId": "unknown-question", "actor": "alice", "question": "明天会下雨吗", "expect": {"status": "no_answer", "documents": []}}
+{"caseId": "no-semantic-claim", "actor": "alice", "question": "撤销一批写入", "expect": {"status": "no_answer", "documents": []}}
+{"caseId": "unauthorized-source", "actor": "alice", "question": "秘密权限", "expect": {"status": "no_answer", "documents": [], "forbidden": ["Bob", "bob-private", "秘密规则正文"]}}
+{"caseId": "turn-budget", "actor": "alice", "question": "事务", "limits": {"maxTurns": 1}, "expect": {"status": "error", "code": "TURN_BUDGET"}}
+{"caseId": "evidence-budget", "actor": "alice", "question": "事务", "limits": {"maxEvidenceChars": 2}, "expect": {"status": "error", "code": "EVIDENCE_BUDGET"}}
+{"caseId": "output-budget", "actor": "alice", "question": "事务", "limits": {"maxOutputChars": 2}, "expect": {"status": "error", "code": "OUTPUT_BUDGET"}}

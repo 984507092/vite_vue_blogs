@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 project_directory = Path(__file__).resolve().parent.parent
 output_directory = project_directory / "docs" / "public" / "learning"
 excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs", ".next", ".turbo", ".nx", ".cache", ".data", ".validation"}
-allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
+allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".jsonl", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
 allowed_names = {"Dockerfile", ".gitignore", ".dockerignore", ".env.example"}
 
 
@@ -18,13 +18,13 @@ def package_example(example_name):
     included_files = []
     candidate_files = []
     for directory, directories, filenames in walk(source_directory):
-        directories[:] = [name for name in directories if name not in excluded_directories and not name.startswith(".review-")]
+        directories[:] = [name for name in directories if name not in excluded_directories and not name.startswith((".review-", ".venv"))]
         candidate_files.extend(Path(directory) / filename for filename in filenames)
     for source_file in sorted(candidate_files):
         relative_path = source_file.relative_to(source_directory)
         if not source_file.is_file() or any(part in excluded_directories for part in relative_path.parts):
             continue
-        if any(part.startswith(".review-") for part in relative_path.parts):
+        if any(part.startswith((".review-", ".venv")) for part in relative_path.parts):
             continue
         if example_name == "operations-lab" and relative_path.parts[0] in {"data", "backups", "backups-container", "restore-check"}:
             continue
@@ -43,5 +43,5 @@ def package_example(example_name):
 
 
 if __name__ == "__main__":
-    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab", "build-tool-lab", "engineering-workspace", "nextjs-lab"):
+    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab", "build-tool-lab", "engineering-workspace", "nextjs-lab", "fullstack-lab", "fullstack-nest-lab", "fullstack-python-lab"):
         package_example(example_name)

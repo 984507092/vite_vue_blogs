@@ -1,5 +1,9 @@
 # useSyncExternalStore
 
+<MechanismDiagram id="browser-history-route-restoration" title="路由状态：URL驱动、并发切换与退出清理" />
+
+**读图：** 图从地址变化进入解析和匹配，URL 中的查询、页码与筛选需要校验后恢复，不能仅存在组件局部变量里。路由驱动给每次切换建立任务身份，异步加载完成后只有当前任务可以提交界面；旧页面的监听和请求则应在退出时清理。pushState 本身不会像浏览器后退那样派发 popstate，驱动需要统一自己的导航入口与外部历史事件。刷新深链接还依赖服务器的回退或路由能力。
+
 useSyncExternalStore 是 React 18 引入的一个 Hook，用于从外部存储（例如状态管理库、浏览器 API 等）获取状态并在组件中同步显示。这对于需要跟踪外部状态的应用非常有用。
 
 ## 场景

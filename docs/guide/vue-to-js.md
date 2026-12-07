@@ -1,5 +1,9 @@
 # 前言
 
+<MechanismDiagram id="vue-sfc-compiler-runtime-contract" title="SFC编译信息如何帮助运行时更新" />
+
+**读图：** 左列是构建阶段：SFC 分块后，脚本宏与模板分别进入相应转换；模板 AST 经过节点转换再生成 render 代码，适用时附带静态提升、patch flag 或动态节点信息。右列是执行阶段：组件 setup 建立实例绑定，render 产生 VNode，patch 消费编译信息缩小需要检查的范围。优化标记不是所有输入都存在的普遍保证；运行时编译或手写 render 也必须走适用的路径。
+
 我们每天写的 Vue 代码都是写在 Vue 文件中，但是浏览器却只认识 HTML、CSS、JavaScript 等文件类型。所以这个时候就需要一个工具将 Vue 文件转换为浏览器能够认识的 JavaScript 文件，想必你第一时间就想到了 Webpack 或者 Vite。但是 Webpack 和 Vite 本身是没有能力处理 Vue 文件的，其实实际背后生效的是[vue-loader](https://link.juejin.cn/?target=https%3A%2F%2Fvue-loader.vuejs.org%2F)和[@vitejs/plugin-vue](https://link.juejin.cn/?target=https%3A%2F%2Fgithub.com%2Fvitejs%2Fvite-plugin-vue%2Ftree%2Fmain%2Fpackages%2Fplugin-vue)。本文以 `@vitejs/plugin-vue` 举例，通过 debug 的方式带你一步一步的搞清楚 Vue 文件是如何编译为 JavaScript 文件的。
 
 # 举个例子

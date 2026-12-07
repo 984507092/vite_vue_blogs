@@ -9,6 +9,10 @@ checkDate: "2026-12-04"
 
 # context 源码详解
 
+<MechanismDiagram id="react-context-provider-dependencies" title="Context：最近Provider与消费者依赖" />
+
+**读图：** 左列表示渲染遍历进入与离开 Provider 时维护当前作用域，内层 Provider 为其后代覆盖同一个 Context 的值。右列表示消费者读取最近值并记录依赖，Provider 值按 Object.is 比较发生变化时，React 使相关消费工作重新参与渲染。memo不会阻止组件读取的Context更新，但这也不等于Provider下所有无关组件必然执行同样的工作。高频状态应拆范围并保持适当值身份，不能靠空依赖掩盖真正变化。
+
 > **来源说明**：本页整理自用户提供的本地资料「25. context 源码详解.md」，原写作日期未记录；2026-12-04 仅为导入核对日期。正文保留原有作者口吻、署名、代码及技术图片链接，不代表本站原创。本系列主要讲解 React 18 的内部实现；React 19 的公共 API 与行为请以 [React 学习文档](https://react.dev/learn/) 和 [API 参考](https://react.dev/reference/react) 为准，内部函数、文件位置及调度细节可能已经变化。
 
 **阅读准备**：先完成[入门与组件](../01-入门与组件/index.md)及[知识清单项目](../02-项目实战/index.md)，再带着一个具体问题追踪源码。

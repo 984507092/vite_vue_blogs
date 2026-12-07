@@ -13,6 +13,10 @@ sources:
 
 # Compiler：模板解析、转换与代码生成
 
+<MechanismDiagram id="vue-sfc-compiler-runtime-contract" title="SFC编译信息如何帮助运行时更新" />
+
+**读图：** 左列是构建阶段：SFC 分块后，脚本宏与模板分别进入相应转换；模板 AST 经过节点转换再生成 render 代码，适用时附带静态提升、patch flag 或动态节点信息。右列是执行阶段：组件 setup 建立实例绑定，render 产生 VNode，patch 消费编译信息缩小需要检查的范围。优化标记不是所有输入都存在的普遍保证；运行时编译或手写 render 也必须走适用的路径。
+
 ## 目标与前置
 
 理解真实 SFC 编译链路与编译优化，区分编译期和运行期。

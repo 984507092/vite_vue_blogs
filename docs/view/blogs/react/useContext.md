@@ -1,5 +1,9 @@
 # useContext
 
+<MechanismDiagram id="react-context-provider-dependencies" title="Context：最近Provider与消费者依赖" />
+
+**读图：** 左列表示渲染遍历进入与离开 Provider 时维护当前作用域，内层 Provider 为其后代覆盖同一个 Context 的值。右列表示消费者读取最近值并记录依赖，Provider 值按 Object.is 比较发生变化时，React 使相关消费工作重新参与渲染。memo不会阻止组件读取的Context更新，但这也不等于Provider下所有无关组件必然执行同样的工作。高频状态应拆范围并保持适当值身份，不能靠空依赖掩盖真正变化。
+
 useContext 提供了一个无需为每层组件手动添加 props，就能在组件树间进行数据传递的方法。设计的目的就是解决组件树间数据传递的问题。
 
 './img/useContext.png'

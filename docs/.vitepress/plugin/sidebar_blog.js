@@ -6,6 +6,31 @@ import {
 } from '../../common/article-metadata.mjs';
 
 const { articles, categories, courses, domains } = buildArticleCatalog(readArticlePages(articleSources));
+function stageLessonItems(course, stage) {
+  if (course.id !== 'fullstack') return stage.articles.map(article => ({ text: article.title, link: article.url }));
+  const prefix = `${course.directory}/${stage.id}/`;
+  const items = [];
+  const nestedGroups = new Map();
+  for (const article of stage.articles) {
+    const relative = article.id.slice(prefix.length);
+    const parts = relative.split('/');
+    if (parts.length === 1) {
+      items.push({ text: article.title, link: article.url });
+      continue;
+    }
+    const folder = parts[0];
+    if (!nestedGroups.has(folder)) {
+      const group = {
+        text: folder.replace(/^\d+-/, ''), collapsed: true,
+        items: [{ text: '本路线学习顺序', link: `/${prefix}${folder}/index.html` }],
+      };
+      nestedGroups.set(folder, group);
+      items.push(group);
+    }
+    nestedGroups.get(folder).items.push({ text: article.title, link: article.url });
+  }
+  return items;
+}
 const categoryGroups = categories.map(category => ({
   text: category.title,
   collapsed: true,
@@ -17,7 +42,7 @@ const categoryGroups = categories.map(category => ({
       { text: '从零开始 · 学习路线', link: course.url },
       ...course.stages.map(stage => ({ text: stage.title, collapsed: true, items: [
         { text: '本阶段学习顺序', link: stage.url },
-        ...stage.articles.map(article => ({ text: article.title, link: article.url })),
+        ...stageLessonItems(course, stage),
       ] })),
       ...(notes.length ? [{ text: '补充笔记', collapsed: true, items: notes }] : []),
     ];

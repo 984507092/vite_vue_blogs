@@ -11,6 +11,10 @@ sources:
 
 # Promise.resolve：采用结果与身份
 
+<MechanismDiagram id="promise-resolution-read-once" title="A+解析：身份、类型与一次性读取then" />
+
+**读图：** 图从解析子 Promise 与返回值 x 的关系开始，先排除直接自解析。x 为普通值时成功交付；为对象或函数时只读取一次 then，getter 抛错就拒绝，非函数 then 则仍把 x 作为普通值交付。可调用 then 必须以 x 为接收者调用，并进入带首次通知保护的采用过程。这里讲 A+ 的互操作核心，不规定原生 Promise 的全部构造器、微任务和组合器行为；旧手写代码也需要逐项检查，图本身不证明它已经通过官方测试。
+
 Promise.resolve(value) 是把结果接入 Promise 协议的入口，不是“无论输入如何都成功”。前置是状态、命运与链值传递。本课区分普通值、同构原生 Promise 与 thenable，解释身份检查以及解析过程中可能发生的副作用。
 
 ## 三类输入得到不同处理

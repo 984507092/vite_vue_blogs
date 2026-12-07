@@ -11,6 +11,14 @@ sources:
 
 # Promise组合：all、allSettled、race与any
 
+<MechanismDiagram id="promise-all-indexed-aggregation" title="Promise.all：计数与输入索引分别保存" />
+
+**读图：** 左列枚举输入并为每项保存稳定索引，采用每项结果后登记成功与失败处理器。右列中不同项可按任意顺序完成，成功时写回原索引位置并递减剩余计数，全部成功后交付数组；首次拒绝则让聚合结果拒绝，但不会自动取消其他任务。实现还必须正确处理空输入、迭代抛错与 thenable 重复通知，不能只在最后一个索引回调里返回结果。
+
+<MechanismDiagram id="promise-combinators" title="四种 Promise 组合器怎样选择终态" />
+
+**读图：** 四格是对同一组异步结果的不同组合契约。all 等全部成功，任一拒绝就拒绝；allSettled 等全部终态并记录每项状态；race 接受首个结算，不论成功或拒绝；any 接受首个成功，全部拒绝时产生 AggregateError。数组输出或聚合错误原因按输入顺序关联，不能按完成先后误配业务。组合器接收已有结果时，不会替你限制任务启动或取消其他在途工作。
+
 多个任务何时一起等待，某个失败是否中断，最快成功还是最快结算？Promise组合表达不同完成条件，前置是Promise链。本课把结果顺序、空集合与取消边界讲清，不把all当并发限流器。
 
 ## 四种完成条件

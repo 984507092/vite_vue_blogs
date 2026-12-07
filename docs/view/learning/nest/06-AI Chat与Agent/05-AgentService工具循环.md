@@ -12,6 +12,10 @@ sources:
 
 # AgentService 工具循环
 
+<MechanismDiagram id="agent-tool-contract" title="Tools：模型建议经过宿主门禁才成为真实调用" />
+
+**读图：** 模型看到工具契约后返回名称、参数和调用 ID，宿主按白名单查找实现，执行运行时校验和主体授权，再调用真实能力。结果校验、限额与调用 ID 关联完成后才作为数据回到模型。右列拒绝出口不会产生工具副作用。箭头是建议到执行的责任交接，不能把模型选择正确工具、Schema 合法或“只读”三个条件当作已获得全部权限。
+
 ## 目标与前置
 
 前置是ModelProvider与ToolsService。本课将受控Agent循环装入Nest服务，让Controller不承担推理状态。AgentService依赖模型和工具，构造AgentRunner；HTTP层传可信owner、question和signal。框架提供组织方式，不改变模型调用、观察和终止的协议原则。

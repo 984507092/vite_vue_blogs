@@ -1,6 +1,6 @@
 # 鹤鸣的个人文档
 
-使用 Vue 3 与 VitePress 搭建的个人知识库，按前端、后端、运维组织学习和实践。学习路线采用“方向 → 技术课程 → 阶段文件夹 → 独立知识点文件”，从基础逐步走到项目。
+使用 Vue 3 与 VitePress 搭建的个人知识库，按前端、后端、运维与独立全栈路线组织学习和实践。学习路线采用“方向 → 技术课程 → 阶段文件夹 → 独立知识点文件”，从基础逐步走到项目。
 
 ## 本地开发
 
@@ -22,14 +22,19 @@ pnpm docs:preview
 
 静态文件输出到 `docs/.vitepress/dist/`。部署时将该目录发布到 `/vite_vue_blogs/` 路径；如果更换部署路径，需要同步修改 `docs/.vitepress/config.mjs` 中的 `base`。
 
+重新运行 `docs:build` 后，应先停止旧的 `docs:preview` 进程，再启动预览。VitePress 预览服务器会保留启动时的静态文件索引；构建替换带哈希的 JS 后，旧进程可能返回新 HTML，却对新的入口 JS 返回 404，表现为文章文字可见、目录无法展开或切换。编辑期间可用 `docs:dev`；验收构建产物时，使用新启动的预览进程。
+
+预览启动后，可运行 `node scripts/check-preview.mjs http://127.0.0.1:4186/vite_vue_blogs/`，检查课程页引用的 JS/CSS 是否返回正确状态、类型，并与当前构建文件指纹一致。端口按实际预览地址填写；此命令检查资源加载，目录展开、连续切换与搜索仍需实际浏览器检查。
+
 ## 内容目录
 
 学习路线位于 `docs/view/learning/`，站内入口为“学习路线”；顶栏、侧栏、首页和知识库使用统一的前端、后端、运维分组。
 
 | 路线目录 | 学习内容 |
 | --- | --- |
+| `fullstack/` | 独立全栈：技术、原理、架构、工程四能力；后端包含 Node.js、NestJS、Python/FastAPI 独立文章与项目，覆盖数据并发、交付观测、系统设计与 AI；另设 `12-专题说明/` 深入机制 |
 | `javascript/` | 前端：语言、对象、异步、浏览器、工程与手写项目 |
-| `es6/` | 前端独立专题：ES2015 作用域、函数、类、集合、迭代、模块、反射与库存项目 |
+| `es6/` | 110个独立知识点、12阶段：ES2015与现代语言扩展、解构、字符串/正则/数组/对象方法、Class/Module、装饰器、Mixin/Trait、柯里化、函数式与二进制；提案和历史API明确标注 |
 | `promise/` | 前端独立专题：Promise、组合并发、A+ 规范、完整手写实现与官方套件 |
 | `typescript/` | 前端：类型、泛型、类型运算、工程与类型安全项目 |
 | `vue/` | 前端：Vue 3、生态、原理与后台、表单、工作流项目 |
@@ -90,18 +95,22 @@ date: 2026-12-04
 
 ## 内容检查
 
-课程与运行结果见 `learning-acceptance.md`；Node/Nest 基础扩充、独立 Promise/A+ 与 ES6 的本轮结果见 `backend-foundations-acceptance.md`。
+独立全栈路线入口为 `docs/view/learning/fullstack/index.md`，范围与真实运行边界见 `fullstack-acceptance.md`；配套代码分别为 `examples/fullstack-lab/`（原生 Node.js + PostgreSQL 全栈切片）、`examples/fullstack-nest-lab/`（NestJS + SQLite 任务服务）和 `examples/fullstack-python-lab/`（Python/FastAPI + SQLite 任务服务）。课程与运行结果见 `learning-acceptance.md`；Node/Nest 基础扩充、独立 Promise/A+ 与 ES6 的历史结果见 `backend-foundations-acceptance.md`。
 
 原理图、全局与监听补课，以及工程化、微前端、Next.js 的追加结果见 `principles-engineering-acceptance.md`。
 
-原理图嵌入对应知识点正文，另有 `docs/view/原理图谱.md` 汇总。SVG 保存在 `docs/public/principles/`，使用本地字体与静态资源；窄屏支持图内滚动和打开完整图。图的节点、箭头、边界和文字解读在 `scripts/principle-diagrams-frontend.mjs`、`scripts/principle-diagrams-backend.mjs` 维护，`node scripts/build-principle-diagrams.mjs --write` 重建，`--check` 验证图与源定义、正文引用一致。图示服务于具体机制，不代替正文与可执行实验。
+2026-12-07 的 ES6 扩充、八组资料入口和全站图解复审见 `es6-visual-expansion-acceptance.md`。逐文件教学媒介选择记录在 [全站图解复审清单](./visual-coverage-review.md)，机器可读记录为 `visual-coverage-review.json`，包含当前文件SHA-256。通过 `node scripts/check-visual-coverage.mjs` 检查是否漏页、重复图、未知图ID或清单过期；修改内容后先重新审查，再使用 `--write` 更新报告。
+
+学习路线卡片与课程总览提供用户指定的 ES6、JavaScript、Node、Nest、Next、React、Vue、Python 文档入口，来源分别标为教程、中文社区文档或官方文档。`latest`链接不会改变示例锁定版本，正文仍需按课程基线阅读。
+
+原理图嵌入对应知识点正文，另有 `docs/view/原理图谱.md` 汇总。SVG 保存在 `docs/public/principles/`，使用本地字体与静态资源；窄屏支持图内滚动和打开完整图。图的节点、箭头、边界和读图文字在 `scripts/principle-diagrams-*.mjs` 分领域维护，额外的同机制文章复用由 `principle-diagram-document-links.json` 登记。`node scripts/build-principle-diagrams.mjs --write` 重建SVG，`--write-docs` 同步正文，`--write-atlas` 重建图谱，`--check` 验证图与源定义、正文引用一致；需要先查看补丁时使用 `--patch-docs` 或 `--patch-atlas`。导入生成器不执行写入，命令入口才运行相应操作。图示服务于具体机制，不代替正文与可执行实验。
 
 ```bash
 pnpm docs:check
 pnpm docs:build
 ```
 
-`docs:check` 检查全部注册路线的阶段、文章唯一 URL、侧边栏覆盖、三方向分类和站内文档/资源链接，并拒绝含空格目标未正确包裹、在页面上变成原始文字的 Markdown 链接。构建还会检查 Markdown/Vue 编译与 VitePress 站内链接。长篇导入资料的外部图片依然依赖原图床；这些图片的可用性不等同于站内构建检查。
+`docs:check` 检查全部注册路线的阶段、文章唯一 URL、侧边栏覆盖、四方向分类和站内文档/资源链接，并拒绝含空格目标未正确包裹、在页面上变成原始文字的 Markdown 链接。构建还会检查 Markdown/Vue 编译与 VitePress 站内链接。长篇导入资料的外部图片依然依赖原图床；这些图片的可用性不等同于站内构建检查。
 
 `node scripts/learning-depth.mjs` 生成全部课程的正文深度检查报告；也可传入 `javascript typescript vue` 等课程标识。它剥离代码块后统计中文讲解长度，并报告未设置独立入口的核心概念。长度只是审稿辅助，不能代替对原理、示例正确性和学习顺序的人工核对。
 

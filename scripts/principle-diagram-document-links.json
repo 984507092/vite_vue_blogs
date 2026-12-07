@@ -1,0 +1,201 @@
+{
+  "javascript-closure-bindings": [
+    "view/learning/javascript/01-语言基础/02-变量与绑定.md",
+    "view/problem/词法作用域.md"
+  ],
+  "fullstack-utf8-stream-boundary": [
+    "view/learning/javascript/01-语言基础/11-字符串与Unicode.md",
+    "view/learningNotes/5.NodeAPI.md"
+  ],
+  "es6-collection-selection": [
+    "view/learning/javascript/02-作用域与对象/25-Map键值集合.md",
+    "view/learning/javascript/02-作用域与对象/26-Set集合去重.md",
+    "view/learning/javascript/02-作用域与对象/27-WeakMap与WeakSet.md"
+  ],
+  "promise-child-chain-resolution": [
+    "view/learning/javascript/03-模块与异步/34-Promise状态与链.md",
+    "view/learning/promise/01-结果与链/06-错误穿透.md",
+    "view/learning/promise/01-结果与链/08-finally清理.md",
+    "view/learning/promise/04-Promises-A+规范/21-then行为2-2.md"
+  ],
+  "promise-combinators": [
+    "view/learning/javascript/03-模块与异步/35-Promise并发组合.md"
+  ],
+  "async-await-suspend-resume": [
+    "view/learning/javascript/03-模块与异步/36-async与await.md"
+  ],
+  "javascript-host-event-loop": [
+    "view/learning/javascript/03-模块与异步/37-微任务队列.md",
+    "view/learning/promise/01-结果与链/03-执行器同步.md",
+    "view/learning/promise/02-采用与调度/12-微任务检查点.md"
+  ],
+  "engineering-chunk-loading": [
+    "view/learning/javascript/06-性能与工程/62-懒加载.md",
+    "view/learning/vue/05-高级与架构/53-懒加载策略.md",
+    "view/vue-problem/vite包的拆分.md"
+  ],
+  "vue-reactive-dependency-flow": [
+    "view/blogs/vue/2.Reactive.md",
+    "view/blogs/vue/4.Vue3 响应式原理.md",
+    "view/learning/javascript/07-手写与项目/70-简易响应式项目.md",
+    "view/vue-problem/Vue3和Vue2的区别.md"
+  ],
+  "typescript-compile-runtime-boundary": [
+    "view/blogs/typescript/1.TypeScript.md",
+    "view/learning/typescript/01-类型基础/01-TypeScript是什么.md",
+    "view/learning/typescript/01-类型基础/16-类型断言.md",
+    "view/learning/typescript/01-类型基础/17-satisfies.md",
+    "view/learning/typescript/04-工程与边界/02-tsconfig配置.md",
+    "view/learning/typescript/04-工程与边界/03-声明文件.md",
+    "view/learning/typescript/04-工程与边界/04-模块扩展.md",
+    "view/learning/typescript/04-工程与边界/07-API类型共享.md",
+    "view/learning/typescript/05-完整项目/07-表单Schema系统.md",
+    "view/typescript-problem/TypeScript详解.md"
+  ],
+  "typescript-conditional-distribution": [
+    "view/learning/typescript/03-类型运算/05-条件类型.md"
+  ],
+  "engineering-workspace-graph": [
+    "view/learning/engineering/05-Monorepo/50-共享包版本与发布.md",
+    "view/learning/typescript/04-工程与边界/08-Monorepo类型工程.md",
+    "view/learning/vue/05-高级与架构/60-Monorepo.md"
+  ],
+  "fullstack-optimistic-update": [
+    "view/learning/typescript/05-完整项目/04-CRUD与版本冲突.md"
+  ],
+  "engineering-css-processing-chain": [
+    "view/learning/vue/02-响应式与组件/24-样式与scoped.md"
+  ],
+  "engineering-render-times": [
+    "view/learning/vue/05-高级与架构/54-SSR.md",
+    "view/learning/vue/05-高级与架构/55-SSG.md",
+    "view/vue-problem/vitepress打包问题.md"
+  ],
+  "engineering-microfrontend-lifecycle": [
+    "view/learning/vue/05-高级与架构/56-微前端.md",
+    "view/learning/vue/05-高级与架构/57-ModuleFederation.md",
+    "view/problem/微前端.md"
+  ],
+  "engineering-ast-transform-boundaries": [
+    "view/learning/engineering/03-编译与样式/24-Babel插件.md",
+    "view/learning/engineering/03-编译与样式/25-SWC.md",
+    "view/learning/engineering/03-编译与样式/26-Oxc.md",
+    "view/learning/engineering/03-编译与样式/31-JSX编译边界.md",
+    "view/learning/engineering/03-编译与样式/32-环境变量与构建替换.md",
+    "view/learning/react/03-源码起步/02-深入理解-JSX-本质.md",
+    "view/learning/react/03-源码起步/03-通过-Babel-了解-JSX-构成.md",
+    "view/learningNotes/11.Babe记录.md",
+    "view/problem/ES6.md"
+  ],
+  "react-update-render-commit": [
+    "view/learning/react/05-Hooks与并发/23-useTransition-源码详解.md"
+  ],
+  "nextjs-rsc-hydration": [
+    "view/learning/nextjs/01-入门与路由/01-Next是什么.md",
+    "view/learning/nextjs/02-反馈与组件边界/10-Server组件.md",
+    "view/learning/nextjs/02-反馈与组件边界/11-Client组件.md",
+    "view/learning/nextjs/02-反馈与组件边界/12-组件边界.md"
+  ],
+  "nextjs-action-security": [
+    "view/learning/nextjs/04-服务与安全/21-RouteHandler.md",
+    "view/learning/nextjs/06-知识笔记项目/35-HTTP与权限.md"
+  ],
+  "fullstack-session-authorization": [
+    "view/learning/nextjs/04-服务与安全/23-会话鉴权.md"
+  ],
+  "engineering-cache-fingerprint": [
+    "view/learning/engineering/02-构建工具/17-Turbopack.md",
+    "view/learning/nextjs/05-界面与工程/28-Turbopack.md"
+  ],
+  "engineering-webpack-lifecycle": [
+    "view/blogs/webpack/1.搭建最简单的webpack.md",
+    "view/blogs/webpack/10.webpack5详细配置(附带注释).md",
+    "view/blogs/webpack/9.webpack5基础配置.md",
+    "view/learning/engineering/02-构建工具/10-Webpack最小项目.md"
+  ],
+  "engineering-module-graph": [
+    "view/learning/engineering/02-构建工具/14-Rollup机制与项目.md",
+    "view/learning/engineering/02-构建工具/15-Rspack.md",
+    "view/learning/engineering/02-构建工具/16-esbuild.md",
+    "view/learning/engineering/02-构建工具/18-Rolldown.md",
+    "view/learning/engineering/02-构建工具/19-Farm.md"
+  ],
+  "vue-computed-cache-invalidation": [
+    "view/blogs/vue/5.认识computed计算属性.md"
+  ],
+  "node-runtime": [
+    "view/learning/node/01-环境与基础/01-认识Node与运行环境.md",
+    "view/learning/node/01-环境与基础/05-事件循环与阻塞.md",
+    "view/learning/node/09-数据与IO基础/01-IO是什么.md",
+    "view/learning/node/09-数据与IO基础/02-同步与异步.md",
+    "view/learning/node/09-数据与IO基础/03-阻塞与非阻塞.md",
+    "view/learning/node/09-数据与IO基础/07-CPU密集与IO密集.md",
+    "view/learningNotes/3.Node基础.md",
+    "view/learningNotes/5.NodeAPI.md"
+  ],
+  "node-stream-backpressure": [
+    "view/learningNotes/5.NodeAPI.md"
+  ],
+  "nest-listen": [
+    "view/learning/node/03-工程化/06-优雅退出与运行诊断.md",
+    "view/learning/operations/01-运行基础/05-进程与信号.md"
+  ],
+  "nest-request-pipeline": [
+    "view/learning/nest/01-环境与基础/04-Controller与请求参数.md",
+    "view/learning/nest/02-核心能力/01-DTO与ValidationPipe.md",
+    "view/learning/nest/02-核心能力/02-Pipe参数转换.md",
+    "view/learning/nest/02-核心能力/03-Guard认证边界.md",
+    "view/learning/nest/02-核心能力/04-Interceptor响应与耗时.md",
+    "view/learning/nest/02-核心能力/05-Filter统一异常.md",
+    "view/learning/nest/08-请求与生命周期/01-Middleware请求链.md",
+    "view/learning/nest/09-HTTP框架与模块基础/06-NestExpressAdapter.md",
+    "view/learning/nest/09-HTTP框架与模块基础/07-NestFastifyAdapter.md"
+  ],
+  "backend-database-transaction": [
+    "view/learning/nest/03-工程化/01-SQLite与持久化.md"
+  ],
+  "nest-resource-authorization": [
+    "view/learning/nest/07-企业架构/01-PrismaClient与查询.md"
+  ],
+  "python-asgi-request-lifecycle": [
+    "view/learning/python/03-高级/04-03-中间件文件与鉴权.md"
+  ],
+  "ai-structured-output-validation": [
+    "view/learning/ai/01-AI基础/10-幻觉与事实校验.md"
+  ],
+  "agent-context": [
+    "view/learning/agent/01-Agent基础/08-Context与对话历史.md",
+    "view/learning/ai/02-模型与提示/13-上下文构建与模型请求.md"
+  ],
+  "agent-idempotent-recovery": [
+    "view/learning/ai/02-模型与提示/16-超时重试与错误分类.md"
+  ],
+  "ai-rag": [
+    "view/learning/agent/03-记忆与知识/31-知识库.md",
+    "view/learning/ai/03-知识与检索/19-知识库是什么.md",
+    "view/learning/ai/03-知识与检索/20-文档解析与清洗.md",
+    "view/learning/ai/03-知识与检索/21-切块与来源标识.md",
+    "view/learning/ai/04-LangChain/36-Document检索器与回调.md",
+    "view/learning/ai/05-项目实战/37-知识库CLI完整项目.md",
+    "view/learning/ai/05-项目实战/38-知识库HTTP接口.md"
+  ],
+  "ops-observability-correlation": [
+    "view/learning/ai/04-LangChain/36-Document检索器与回调.md"
+  ],
+  "agent-harness": [
+    "view/learning/agent/01-Agent基础/01-Agent是什么.md",
+    "view/learning/agent/01-Agent基础/03-环境感知行动反馈.md",
+    "view/learning/agent/02-执行系统/18-预算与停止条件.md",
+    "view/learning/agent/06-完整项目/47-从零写AgentLoop.md",
+    "view/learning/agent/06-完整项目/48-研究助手Harness.md"
+  ],
+  "redis-cache-aside": [
+    "view/learning/redis/01-入门与建模/01-Redis是什么.md",
+    "view/learning/redis/05-部署与项目/06-项目结构与启动.md",
+    "view/learning/redis/05-部署与项目/07-缓存项目实现.md"
+  ],
+  "ops-reverse-proxy": [
+    "view/learning/operations/01-运行基础/01-运维是什么.md",
+    "view/learning/operations/02-网络与代理/02-HTTP与TLS.md"
+  ]
+}

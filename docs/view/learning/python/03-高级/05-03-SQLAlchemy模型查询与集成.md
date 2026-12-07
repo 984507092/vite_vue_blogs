@@ -9,6 +9,10 @@ checkDate: "2026-12-04"
 
 # SQLAlchemy模型查询与集成
 
+<MechanismDiagram id="python-fastapi-yield-dependency" title="FastAPI yield 依赖：资源清理时点取决于 scope 与版本" />
+
+**读图：** 依赖在 yield 前取得资源，提供值给 endpoint。支持显式 scope 的版本中，function scope 在处理函数返回后、响应发送前退出；request scope 可覆盖响应发送，适合仍需资源的流式过程。两条分支是不同配置，不会在一次请求同时执行；具体默认与历史行为需核对已安装版本。异常展开仍应清理并传播正确原因，后台任务需建立自己的资源，不能延用已结束请求的会话。
+
 > **来源说明**：本页整理自用户提供的本地资料「高级/05-数据库与ORM.md」，原写作日期未记录；2026-12-04 仅为导入核对日期。正文保留原有作者口吻、署名、代码及技术图片链接，不代表本站原创。原文中的“本机”、Python 2.7 / 3.14.3、py 启动器及测试输出属于来源作者当时的环境记录；请先在自己的终端检查版本，再创建项目虚拟环境。文中代码与命令用于学习，不会在导入时执行。
 
 
@@ -158,6 +162,8 @@ with Session(engine) as session:
 ```
 
 `back_populates` 两边必须写对方的关系属性名，写错不会报错但双向同步失效。只配 `ForeignKey` 不配 `relationship` 也能存，但取关联数据要手动 JOIN。多对多需要中间表和 `secondary` 参数，初学阶段先把一对多写熟。
+
+> **映射校注（2026-12-07）**：原稿“写错不会报错”不能作为 SQLAlchemy 的保证。`back_populates` 引用不存在或不匹配的关系属性，可能在 mapper 配置、首次查询或实例化时抛出映射错误；应通过实际映射初始化和双向赋值验证。外键约束、ORM 关系属性和数据库事务也是不同层次。[SQLAlchemy 官方双向关系说明](https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html#one-to-many)
 
 ## 11. 查询：select、where、order_by、limit、分页
 

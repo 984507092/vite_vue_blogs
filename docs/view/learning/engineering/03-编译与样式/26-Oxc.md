@@ -12,6 +12,10 @@ sources:
 
 # Oxc：解析、语义工具与转换
 
+<MechanismDiagram id="engineering-ast-transform-boundaries" title="源码转换：AST、生成与独立检查" />
+
+**读图：** 左列按解析、访问转换、生成和运行组成语法处理链，Source Map把生成位置连接回源码。右列是独立检查路径：类型检查可以拒绝语法合法但类型错误的程序，运行时解析再验证外部未知输入。横向虚线表示同一项目需要额外检查，不表示Babel、SWC或Oxc默认替你运行完整TypeScript检查器。
+
 ## 工具集合而非单一打包命令
 
 前置是AST、Babel与SWC。Oxc提供围绕JavaScript/TypeScript的解析、语义分析、转换及相关工具组件。本课固定oxc-parser和oxc-transform0.161.0，使用Node接口实际处理源码。它们可被更高层工具集成，但独立解析器不会自动构建HTML、启动HMR或完成整个应用打包。

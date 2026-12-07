@@ -4,6 +4,10 @@ date: 2024-08-28
 
 # vite 实现包的拆分
 
+<MechanismDiagram id="engineering-chunk-loading" title="代码分割：模块边到产物映射再到装载" />
+
+**读图：** 左列是静态入口依赖，右列从动态import边走到可延后的报告chunk。构建器归组模块并生成资源引用，浏览器按实际import与预加载策略取文件。manifest可供服务端定位入口，但不是所有运行时都直接请求manifest。箭头表示依赖或装载关系，不保证每个模块独立一文件，也不保证动态chunk一定等点击才请求。
+
 Vite 和 Rollup 是现代前端开发中两个非常流行的工具，它们各自有独特的用途和特点，但它们之间也存在一定的联系。
 
 ### Vite

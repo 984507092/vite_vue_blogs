@@ -11,6 +11,10 @@ sources:
 
 # Reflect：显式内部操作与receiver
 
+<MechanismDiagram id="javascript-proxy-reflect-receiver" title="Proxy 与 Reflect：把 receiver 传到底" />
+
+**读图：** 左列从代理属性访问进入 get/set trap，trap 可以观察操作，却仍要遵守对象不变量。横向箭头把操作转交 Reflect，并保留 receiver；当目标或原型上命中访问器时，getter/setter 的 this 才与原来的接收者保持关联。直接写 target[key] 可能使 getter 内部读取绕过代理。右列最后说明结果仍可能是失败或异常，Reflect 并不是忽略只读规则的后门。
+
 Proxy里为什么经常配Reflect，而不是直接访问target？Reflect提供一组以函数形式表达对象内部操作的API，有助保留默认行为与返回结果。前置是Proxy和描述符；本课独立讲它不是“反射所有秘密”的工具。
 
 ## 操作与结果

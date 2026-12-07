@@ -1,5 +1,9 @@
 # useImperativeHandle
 
+<MechanismDiagram id="react-commit-effect-phases" title="React提交：DOM、ref与不同Effect" />
+
+**读图：** 左列给出本系列 React18 模型的 before-mutation、mutation、layout 与后续 passive 处理。Mutation 对可见宿主树应用变化，并处理对应清理；layout 阶段运行布局类 setup 与相关 ref 挂接。右侧强调 insertion effect 在变更相关处理中工作，不能依赖整个DOM或ref已经就绪；passive effect 可在不同调度条件下于绘制前执行，不能把本文中“绘制后”的简化描述当作保证。浏览器是否获得绘制机会由宿主和工作负载共同决定。
+
 可以在子组件内部暴露给父组件`句柄`，那么说人话就是，父组件可以调用子组件的方法，或者访问子组件的属性。
 如果你学过Vue，就类似于Vue的`defineExpose`。
 

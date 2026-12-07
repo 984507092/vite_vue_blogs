@@ -5,6 +5,10 @@ description: 独立解释 Stream 消费组 的机制、并发时序、失败恢�
 
 # Stream 消费组
 
+<MechanismDiagram id="redis-stream-pending-ack" title="Stream 消费组：PEL、业务提交和确认的故障窗口" />
+
+**读图：** XREADGROUP 取得消息并建立待确认记录，消费者验证任务身份、执行业务并提交，再 XACK 移除该组 PEL 中的待确认。右列表示消费者停顿或崩溃后可按空闲条件认领，但空闲不证明旧消费者已停止，因此新旧执行必须幂等。虚线是重领后再次处理，不表示 Stream 会把业务修改回滚。XACK 不删除消息，裁剪也不能凭待确认 ID 恢复已丢正文。
+
 ## 投递、处理与确认是三步
 
 消费组为组内消费者分配新消息，并记录 Pending Entries List。XREADGROUP 读到消息不代表处理完成；只有业务成功后 XACK 才完成确认。消费者在外部写入成功后、确认之前崩溃，接管者会再次处理同一消息，因此必须设计幂等。

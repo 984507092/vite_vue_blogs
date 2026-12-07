@@ -18,3 +18,12 @@ test('default expression snapshots differ from default live-binding exports', ()
     assert.equal(result.stdout.trim(), expected)
   }
 })
+
+test('ESM cycles may link successfully while premature lexical initialization fails', () => {
+  const success = spawnSync(process.execPath, [fileURLToPath(new URL('../lessons/cycle-a.mjs', import.meta.url))], { encoding: 'utf8', timeout: 5000 });
+  assert.equal(success.status, 0, success.stderr);
+  assert.equal(success.stdout.trim(), 'A:B');
+  const failure = spawnSync(process.execPath, [fileURLToPath(new URL('../lessons/cycle-fail-a.mjs', import.meta.url))], { encoding: 'utf8', timeout: 5000 });
+  assert.notEqual(failure.status, 0);
+  assert.match(failure.stderr, /ReferenceError/);
+});

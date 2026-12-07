@@ -12,6 +12,10 @@ sources:
 
 # watchEffect：自动依赖与副作用作用域
 
+<MechanismDiagram id="vue-watch-flush-cleanup" title="watch：批处理时点与失效清理" />
+
+**读图：** 左侧描述一次变更后的调度：默认 watcher 通常在所属组件 DOM 更新前运行，post 在该组件 DOM 更新后，sync 则走同步触发并失去批处理收益。右侧表示每次回调拥有自己的请求和清理函数；下一轮失效或停止时清理旧工作，旧响应仍要有防覆盖判断。watchEffect 只自动追踪同步执行期间的读取，第一次 await 之后的新读取不会自然成为它的依赖。
+
 ## 目标与前置
 
 理解自动收集同步读取依赖，选择 watch 或 watchEffect 并正确清理。

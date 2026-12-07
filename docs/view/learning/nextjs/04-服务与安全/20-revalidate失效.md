@@ -13,7 +13,7 @@ sources:
 
 <MechanismDiagram id="nextjs-cache-invalidation" title="Next缓存与失效不是数据库事务" />
 
-**读图：**权威数据先完成写入，之后按需要失效路径或数据标签，再由后续读取取得结果。revalidatePath针对路由，revalidateTag带max通常允许陈旧同时重验证，updateTag仅在Server Action中提供读到自身写入的立即过期语义。客户端刷新不自动删除所有数据缓存，数据库提交与各层失效也不是一项原子事务。
+**读图：** 权威数据先完成写入，之后按需要失效路径或数据标签，再由后续读取取得结果。revalidatePath针对路由，revalidateTag带max通常允许陈旧同时重验证，updateTag仅在Server Action中提供读到自身写入的立即过期语义。客户端刷新不自动删除所有数据缓存，数据库提交与各层失效也不是一项原子事务。
 
 # Revalidate：路径、标签与读到自己的写入
 

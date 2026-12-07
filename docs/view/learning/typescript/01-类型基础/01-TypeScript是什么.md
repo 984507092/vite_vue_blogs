@@ -5,6 +5,10 @@ description: 独立理解TypeScript 是什么的类型关系、运行边界与�
 
 # TypeScript 是什么
 
+<MechanismDiagram id="typescript-compile-runtime-boundary" title="TypeScript 检查与运行时解析的边界" />
+
+**读图：** 左列是项目构建与执行过程，类型检查建立静态约束，生成的 JavaScript 才进入运行环境；类型声明不会自动变成网络输入校验。右列从文件或接口的未知数据出发，经过真实解析器后才构造符合范围与字段规则的业务值。虚线连接数据接收，不表示检查器会在每次请求时重新执行。
+
 ## JavaScript 加上静态约束
 
 TypeScript 在 JavaScript 语法上增加类型信息，并在执行之前分析可能的错误。浏览器和 Node 最终运行 JavaScript，类型标注通常会被擦除。因此编译通过表示代码符合静态检查规则，不代表网络数据正确、权限正确或业务状态正确。

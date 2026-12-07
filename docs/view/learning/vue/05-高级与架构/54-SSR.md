@@ -12,6 +12,14 @@ sources:
 
 # SSR：服务端渲染、水合与请求隔离
 
+<MechanismDiagram id="vue-pinia-instance-ownership" title="Pinia：共享状态属于哪一个实例" />
+
+**读图：** 左侧在应用或请求开始时创建 Pinia，组件和组件外的守卫显式进入相应实例，才能访问预期的一组 store。右侧每个 store 以 state 为源、getter派生、action编排变化；storeToRefs保留状态连接，不能用普通解构制造静态副本。SSR的不同请求应使用不同实例，模块单例跨用户共享会泄漏状态。异步action也没有自动事务，结果提交前仍要确认任务身份、主体和版本。
+
+<MechanismDiagram id="engineering-render-times" title="SSR、SSG与水合：生成时点和接管边界" />
+
+**读图：** 左列在每次请求中建立独立状态并渲染HTML，右列在构建时枚举路由和固定数据生成文件。两边最终都可能发送已有内容与相同初始状态，浏览器使用匹配客户端代码水合并绑定事件。箭头表示数据与产物路径，不表示SSR/SSG自动持久化交互，也不表示静态页没有客户端代码。
+
 ## 目标与前置
 
 理解 HTML 生成与客户端接管，防跨请求状态泄露和水合不一致。

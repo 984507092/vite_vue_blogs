@@ -11,6 +11,10 @@ sources:
 
 # App Router：目录、路由段与page入口
 
+<MechanismDiagram id="nextjs-nested-route-feedback" title="App Router：布局保留与等待错误边界" />
+
+**读图：** 左侧由路由段形成 layout 与 page 树，在适用的客户端导航中，共用布局可以保留状态，变化的子段被替换。右侧是该段内的等待与错误处理：loading为相应子树建立等待反馈，error处理其覆盖子树的未捕获渲染错误，但不能捕获同一段自身 layout 抛出的错误；真正缺失由 notFound 控制流进入适用的缺失界面。pending、业务校验失败和异常是不同状态，不能统一送给错误页。
+
 为什么创建一个文件夹不会自动变成页面，而page.tsx会？前置是模块与React函数组件。本课从文件系统建立URL映射，理解App Router的路由段、公开入口和可共置文件，避免把业务目录、模块路径与浏览器地址混为一件事。
 
 ## 路由段与公开入口

@@ -5,6 +5,10 @@ description: 把表单 Schema 系统的原理、完整项目和失败验收串�
 
 # 表单 Schema 系统
 
+<MechanismDiagram id="typescript-compile-runtime-boundary" title="TypeScript 检查与运行时解析的边界" />
+
+**读图：** 左列是项目构建与执行过程，类型检查建立静态约束，生成的 JavaScript 才进入运行环境；类型声明不会自动变成网络输入校验。右列从文件或接口的未知数据出发，经过真实解析器后才构造符合范围与字段规则的业务值。虚线连接数据接收，不表示检查器会在每次请求时重新执行。
+
 表单字段用判别联合描述：text 字段有 required，number 字段有 minimum。kind 决定可读取的配置，避免每个字段都拥有一堆可选属性。运行输入是 unknown，validateForm 根据 schema 生成规范化结果或字段错误。
 
 ## 限定而不是执行任意表达式

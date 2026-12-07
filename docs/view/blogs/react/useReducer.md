@@ -1,5 +1,9 @@
 # useReducer
 
+<MechanismDiagram id="react-hook-slots-state-queue" title="Hook：稳定调用槽位与状态更新队列" />
+
+**读图：** 左列表示挂载时按调用次序建立 Hook 记录，更新时按相同次序复用；若条件分支跳过一个普通 Hook，后面的调用会对不上原来的记录。右列以状态 Hook 为例，dispatch 把更新加入对应队列并请求调度，下次渲染按选定优先级计算新状态。这里并非每种 Hook 都有相同的状态队列；ref保存对象、effect保存副作用描述，必须区分其负载。当前正在执行的函数仍读取本轮快照。
+
 `useReducer`是React提供的一个高级Hook,没有它我们也可以正常开发，但是`useReducer`可以使我们的代码具有更好的可读性，可维护性。
 
 `useReducer` 跟 `useState` 一样的都是帮我们管理组件的`状态`的，但是呢与`useState`不同的是 `useReducer` 是`集中式`的管理状态的。

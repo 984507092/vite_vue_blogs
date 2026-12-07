@@ -13,6 +13,10 @@ sources:
 
 # Nest ExpressAdapter：框架组织与HTTP宿主
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：** 沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 要理解的两层关系
 
 前置是 Express、Nest Module 与 Controller。目标是看清 Nest 没有取代 HTTP 宿主，而是在上层组织依赖、路由元数据、Guard、Pipe 等行为。ExpressAdapter 将 Nest 的抽象操作映射到 Express。默认启动常使用 Express 平台，本课显式传入适配器，让这层关系可观察，也为下一课对比 Fastify 提供相同业务基础。

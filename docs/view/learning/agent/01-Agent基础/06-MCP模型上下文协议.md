@@ -12,6 +12,10 @@ sources:
 
 # MCP：协议、客户端与服务端
 
+<MechanismDiagram id="agent-mcp-boundaries" title="MCP：Host、Client、Server 的连接与授权分层" />
+
+**读图：** Host 管理模型上下文、用户体验和授权；每个 client 与相应 server 建立连接、协商能力并交换协议消息。模型建议先进入 Host 的校验，再映射为指定 client 的 tools/call，结果沿原连接返回。左右连线是会话和消息往返，不是 server 自动获得所有 Host 权限。另一个 server 的令牌和资料不能因为都接入 MCP 就被透传共享。
+
 ## 本课目标与前置
 
 说明 MCP 的角色、能力发现与工具调用，区分连接、认证和业务授权。

@@ -14,7 +14,7 @@ sources:
 
 <MechanismDiagram id="node-worker-message" title="主线程与 Worker 的消息通信" />
 
-**读图：**左右两列属于同一个 Node 进程，但拥有各自的模块实例和 JavaScript 执行环境。主线程创建 Worker 后，用消息发送输入；普通对象按结构化克隆传递，修改副本不会直接修改主线程原对象。对可转移 ArrayBuffer 显式使用 transferList 时，所有权转移，发送端缓冲区会被分离。收到结果还要处理退出与资源回收，不能把收到一条 message 当成线程已经结束。
+**读图：** 左右两列属于同一个 Node 进程，但拥有各自的模块实例和 JavaScript 执行环境。主线程创建 Worker 后，用消息发送输入；普通对象按结构化克隆传递，修改副本不会直接修改主线程原对象。对可转移 ArrayBuffer 显式使用 transferList 时，所有权转移，发送端缓冲区会被分离。收到结果还要处理退出与资源回收，不能把收到一条 message 当成线程已经结束。
 
 ## 目标与文件地图
 

@@ -12,6 +12,10 @@ sources:
 
 # SWC：解析转换与原生编译边界
 
+<MechanismDiagram id="engineering-ast-transform-boundaries" title="源码转换：AST、生成与独立检查" />
+
+**读图：** 左列按解析、访问转换、生成和运行组成语法处理链，Source Map把生成位置连接回源码。右列是独立检查路径：类型检查可以拒绝语法合法但类型错误的程序，运行时解析再验证外部未知输入。横向虚线表示同一项目需要额外检查，不表示Babel、SWC或Oxc默认替你运行完整TypeScript检查器。
+
 ## SWC不只是Babel的另一个名字
 
 前置是AST与编译链。SWC提供Rust实现的解析、转换、生成等能力，在许多框架中承担JavaScript与TypeScript语法处理。本课固定官方 `@swc/wasm 1.16.22` 在Node中实际运行，不假定Babel插件能原样加载，也不把某个框架使用SWC等同于应用全部构建都由SWC完成。

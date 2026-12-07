@@ -5,6 +5,10 @@ description: 学习Proxy 与代理不变量的协议、执行机制与项目边�
 
 # Proxy 与代理不变量
 
+<MechanismDiagram id="es6-proxy-receiver-forwarding" title="Proxy转发：目标、代理与receiver" />
+
+**读图：** 消费者从代理读取属性，get trap接到目标、键与receiver。正确转发把receiver交给Reflect.get，getter内部this于是可继续是代理，读取其他字段时再次进入trap；直接target[key]则改变这一关系。末端还要遵守目标不可配置属性等不变量，代理并非任意透明或安全沙箱。
+
 ## 代理拦截对象操作
 
 Proxy 包装目标对象并定义 traps，能够观察 get、set、has、ownKeys 等操作。它不是自动响应式系统：依赖收集、变更通知、调度与停止订阅都需要额外代码。Vue 响应式利用代理机制，但 Proxy 自身只提供语言拦截入口。

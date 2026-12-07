@@ -5,6 +5,10 @@ description: 把tsconfig 配置的原理、完整项目和失败验收串起来�
 
 # tsconfig 配置
 
+<MechanismDiagram id="typescript-compile-runtime-boundary" title="TypeScript 检查与运行时解析的边界" />
+
+**读图：** 左列是项目构建与执行过程，类型检查建立静态约束，生成的 JavaScript 才进入运行环境；类型声明不会自动变成网络输入校验。右列从文件或接口的未知数据出发，经过真实解析器后才构造符合范围与字段规则的业务值。虚线连接数据接收，不表示检查器会在每次请求时重新执行。
+
 tsconfig 是项目检查和输出行为的契约。strict 开启一组严格规则，noUncheckedIndexedAccess 让动态索引面对缺失，exactOptionalPropertyTypes 区分缺失与显式 undefined。配置不是越多越好，要理解每个规则解决的错误及迁移成本。
 
 ```json

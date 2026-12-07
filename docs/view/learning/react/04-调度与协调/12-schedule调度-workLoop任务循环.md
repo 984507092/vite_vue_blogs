@@ -13,6 +13,10 @@ checkDate: "2026-12-04"
 
 # Schedule 调度 — workLoop 任务循环
 
+<MechanismDiagram id="react-scheduler-two-heaps" title="React18调度：延迟队列与可执行队列" />
+
+**读图：** 左列从更新 lanes 的选择与根调度进入 Scheduler 任务，映射后的调度优先级不是把 lane 位图原样塞进堆。右列 timerQueue 按 startTime 管理未到时任务，到期后移入按 expirationTime 排序的 taskQueue。执行循环在适用时检查让出条件，返回 continuation 可表示仍有后续工作。让出只发生在实现安排的检查点，不能抢占任意正在执行的 JavaScript；过期任务也有不同处理路径。
+
 在前面我们看到 flushWork 负责建立执行环境，并最终把任务处理交给 workLoop。workLoop 是 Scheduler 的核心工作循环，不断从任务队列中取出最高优先级的任务执行，在时间片用尽时中断任务，在下一帧恢复执行。本文将详细分析 workLoop 如何实现任务的中断、恢复和执行。
 
 ## workLoop 任务的中断和恢复

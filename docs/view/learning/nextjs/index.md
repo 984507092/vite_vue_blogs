@@ -11,6 +11,8 @@ sources:
 
 # Next.js 从0到1：原理与知识笔记项目
 
+> 官方文档：[Next.js Docs](https://nextjs.org/docs)。缓存、渲染和构建默认值会随版本改变，阅读时对照本课程的版本基线与配置。
+
 这条路线包含36个独立知识点和6个阶段，前置是[JavaScript](../javascript/index.md)、[Promise](../promise/index.md)和[React](../react/index.md)。先把文件、URL、执行环境和渲染过程讲清，再处理数据、缓存与授权，最后交付真实Next知识笔记项目。每课有机制、可操作实验、故障对照和验收，不用一个总览替代所有底层概念。
 
 版本基线为2026-12-04官方元数据核验的 **Next16.5.0、React19.3.1、TypeScript5.9.3、Node24**。项目手工初始化并明确 **cacheComponents:false**；官网新建推荐默认已可能启用Cache Components，两种模型分别讲，不沿用Next14的fetch默认缓存说法。

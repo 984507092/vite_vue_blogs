@@ -7,7 +7,7 @@ from zipfile import ZipFile
 project_directory = Path(__file__).resolve().parent.parent
 public_directory = project_directory / "docs" / "public" / "learning"
 excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs", ".next", ".turbo", ".nx", ".cache", ".data", ".validation"}
-allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
+allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".jsonl", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
 allowed_names = {"Dockerfile", ".gitignore", ".dockerignore", ".env.example"}
 failures = []
 
@@ -23,11 +23,11 @@ for archive_path in sorted(public_directory.glob("*.zip")):
     expected = {}
     candidate_files = []
     for directory, directories, filenames in walk(source_directory):
-        directories[:] = [name for name in directories if name not in excluded_directories and not name.startswith(".review-")]
+        directories[:] = [name for name in directories if name not in excluded_directories and not name.startswith((".review-", ".venv"))]
         candidate_files.extend(Path(directory) / filename for filename in filenames)
     for source_file in candidate_files:
         relative = source_file.relative_to(source_directory)
-        if not source_file.is_file() or any(part in excluded_directories or part.startswith(".review-") for part in relative.parts):
+        if not source_file.is_file() or any(part in excluded_directories or part.startswith((".review-", ".venv")) for part in relative.parts):
             continue
         if example_name == "operations-lab" and relative.parts[0] in {"data", "backups", "backups-container", "restore-check"}:
             continue

@@ -12,6 +12,10 @@ sources:
 
 # LCEL 与 Runnable：组合、并行和错误边界
 
+<MechanismDiagram id="ai-runnable-dataflow" title="Runnable 组合：同一输入分支，再按明确形状汇合" />
+
+**读图：** 本页示例把同一个 question 分别交给保留问题的 identity 分支和检索分支，RunnableParallel 合成包含 question 与 documents 的字典，再由后续格式化器消费。箭头表示实际数据形状，不是任意节点共享一个全局对象；漏掉 question 或把列表直接交给期望文本的提示都可能破坏契约。两个独立分支可并行，但并发预算、失败政策和取消仍需明确，不能把 LCEL 组合当持久状态图。
+
 把检索、提示和模型串起来时，函数越来越多，怎样保持接口清楚？LCEL 常指 LangChain Expression Language，用 Runnable 组合表达执行关系。前置是知道模型、消息与检索返回什么；本课先无密钥运行，避免将链语法与模型效果混在一起。
 
 ## 管道的实际含义

@@ -12,6 +12,10 @@ sources:
 
 # CommonJS模块：执行与导出对象
 
+<MechanismDiagram id="javascript-module-cycle-initialization" title="模块循环：连接成功不等于值已初始化" />
+
+**读图：** 两列比较相同循环关系中的不同机制。ESM 先建立模块与导出绑定关系，再按依赖求值；在初始化完成前读取词法绑定可能触发暂时性死区。CommonJS 在首次 require 时执行模块，循环返回时可能取得尚未填完的导出对象；后续重赋 module.exports 也不会神奇替换别人已保存的旧引用。错误发生在读取或使用的时点，打包成功不能证明循环初始化安全。
+
 ## 先理解执行模型
 
 前置是 ESM 独立作用域与对象引用。CommonJS 是 Node 长期支持的模块体系，典型入口是 `require` 与 `module.exports`。理解它不是为了把所有新项目改回旧形式，而是为了读取构建配置、Loader、历史依赖和互操作错误。实验请在 [构建工具实验室](/learning/build-tool-lab.zip) 根目录使用 `.cjs` 文件，避免包的 `type: module` 把 `.js` 当成 ESM。

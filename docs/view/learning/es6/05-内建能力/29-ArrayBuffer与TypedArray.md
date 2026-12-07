@@ -5,6 +5,10 @@ description: 结合完整实验、数据边界和验收学习ArrayBuffer、Typed
 
 # ArrayBuffer、TypedArray 与 DataView
 
+<MechanismDiagram id="es6-binary-buffer-views" title="二进制：共享存储与有界协议视图" />
+
+**读图：** buffer保存字节，视图选择起点、长度和解释方式；多个视图可观察同一存储，subarray通常共享而复制有独立字节。解析器先验证头和预算，再以视图自己的byteOffset读取字段。协议长度不可信，不能先按声明分配无限结果；共享内存的原子同步又是另一层。
+
 ## 字节存储和解释视图分离
 
 ArrayBuffer 表示一段原始字节存储，TypedArray 以固定数值类型解释其中区域，DataView 允许按不同类型和明确字节序读写。它们不是三个独立自动复制的数组，同一个 buffer 上的多个视图可以共享数据。

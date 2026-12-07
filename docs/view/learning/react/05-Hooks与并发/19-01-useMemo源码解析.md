@@ -9,6 +9,10 @@ checkDate: "2026-12-04"
 
 # useMemo 源码解析
 
+<MechanismDiagram id="react-memo-dependency-cache" title="memo与Hook缓存：身份、依赖和重新计算" />
+
+**读图：** 左列是 useMemo/useCallback 的依赖比较：React 按 Object.is 逐项比较本轮与前轮依赖，相同时可复用之前的值或函数身份，变化时重新计算或采用本轮函数。右列是 memo 组件的 props 比较，它与 Hook 缓存不是同一个缓存入口；组件自身状态和消费的 Context 仍能触发更新。遗漏依赖会让旧闭包被继续使用，增加缓存本身也有比较和保留成本。正确性不应依赖这些性能缓存永远不被丢弃。
+
 > **来源说明**：本页整理自用户提供的本地资料「19. useCallback 和 useMemo 源码解析.md」，原写作日期未记录；2026-12-04 仅为导入核对日期。正文保留原有作者口吻、署名、代码及技术图片链接，不代表本站原创。本系列主要讲解 React 18 的内部实现；React 19 的公共 API 与行为请以 [React 学习文档](https://react.dev/learn/) 和 [API 参考](https://react.dev/reference/react) 为准，内部函数、文件位置及调度细节可能已经变化。
 
 **阅读准备**：先完成[入门与组件](../01-入门与组件/index.md)及[知识清单项目](../02-项目实战/index.md)，再带着一个具体问题追踪源码。

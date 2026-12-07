@@ -13,6 +13,10 @@ sources:
 
 # Nest FastifyAdapter：相同业务与不同宿主
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：** 沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 为什么单独做一节
 
 前置是 Fastify 的 request/reply 与上一课 ExpressAdapter。目标是实际把同一组 Nest 业务模块运行在另一个宿主上，说明哪些契约保留、哪些能力需要重新验收。FastifyAdapter 是官方 Node 平台适配器，不是 Python FastAPI。安装名字、运行时和 HTTP 请求对象都不同，看到 Fast 开头不能凭名称猜测依赖。

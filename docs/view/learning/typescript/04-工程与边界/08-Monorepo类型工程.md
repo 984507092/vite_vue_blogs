@@ -5,6 +5,10 @@ description: 把Monorepo 类型工程的原理、完整项目和失败验收串�
 
 # Monorepo 类型工程
 
+<MechanismDiagram id="engineering-workspace-graph" title="Workspace：包依赖与任务依赖分别声明" />
+
+**读图：** 上半图从contracts到domain再到应用，箭头表示提供的公开能力被消费者依赖。下半图是工具依据声明构造的任务顺序，先完成需要的依赖任务再运行消费者，输入和输出影响缓存。两张图相关但不完全相同：不是每个源码包都需要build任务，也不能从同仓推导共同部署或共享运行状态。
+
 Monorepo 把多个包放在同一仓库，便于共享契约和统一工具，但每个包仍需要清楚入口与依赖。不能靠 TypeScript paths 绕过包边界，然后发布时才发现运行包不存在。workspace 负责本地依赖关系，exports 描述公开入口。
 
 ```text

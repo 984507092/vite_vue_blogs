@@ -12,6 +12,10 @@ sources:
 
 # POST SSE 聊天服务：先校验再开始流
 
+<MechanismDiagram id="backend-cancel-propagation" title="取消与流终态：信号必须到达实际工作" />
+
+**读图：** 左列展示客户端断开或总截止汇成一次取消，信号继续传给真实 fetch、流读取或协作任务。正常完成才进入成功提交；右列的取消与错误路径负责中止读取、移除监听和释放锁。箭头表示控制传播，不代表远程服务已回滚。已发送 HTTP 头后不能改写状态码；SSE 必须区分完成、错误、取消与无终态的 EOF。
+
 ## 本课目标
 
 先运行上一课下载项目。本课沿POST /api/chat写清流式接口。SSE是一种UTF8文本事件格式，不等同于WebSocket；服务器到客户端单向推送，HTTP请求仍可以是POST。浏览器原生EventSource常用于GET且不便自定义Authorization，本项目选择fetch读取响应流，正文里发message和可选sessionId。

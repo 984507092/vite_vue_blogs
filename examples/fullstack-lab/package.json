@@ -1,0 +1,19 @@
+{
+  "name": "workspacehub-fullstack-lab",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.mjs",
+    "migrate": "node --env-file-if-exists=.env src/migrate.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/app.test.mjs",
+    "test:ai": "node --test ai/lab.test.mjs",
+    "ai:demo": "node ai/run.mjs",
+    "test:postgres": "node --env-file-if-exists=.env --test tests/postgres.test.mjs"
+  },
+  "dependencies": { "pg": "8.16.3", "vue": "3.5.47" },
+  "devDependencies": { "vite": "5.4.21", "typescript": "5.9.3" }
+}

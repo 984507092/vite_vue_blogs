@@ -11,6 +11,10 @@ sources:
 
 # Link：客户端导航与预取
 
+<MechanismDiagram id="nextjs-nested-route-feedback" title="App Router：布局保留与等待错误边界" />
+
+**读图：** 左侧由路由段形成 layout 与 page 树，在适用的客户端导航中，共用布局可以保留状态，变化的子段被替换。右侧是该段内的等待与错误处理：loading为相应子树建立等待反馈，error处理其覆盖子树的未捕获渲染错误，但不能捕获同一段自身 layout 抛出的错误；真正缺失由 notFound 控制流进入适用的缺失界面。pending、业务校验失败和异常是不同状态，不能统一送给错误页。
+
 Link与普通a都能打开地址，为什么框架推荐内部导航用Link？前置是路由与layout。本课从文档刷新、软导航和预取三种行为建立区别，目标是保留正确URL和可访问语义，而不是把所有点击都改成router.push。
 
 ## 浏览器导航与框架导航

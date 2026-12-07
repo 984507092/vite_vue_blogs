@@ -1,5 +1,9 @@
 # 前言
 
+<MechanismDiagram id="vue-sfc-compiler-runtime-contract" title="SFC编译信息如何帮助运行时更新" />
+
+**读图：** 左列是构建阶段：SFC 分块后，脚本宏与模板分别进入相应转换；模板 AST 经过节点转换再生成 render 代码，适用时附带静态提升、patch flag 或动态节点信息。右列是执行阶段：组件 setup 建立实例绑定，render 产生 VNode，patch 消费编译信息缩小需要检查的范围。优化标记不是所有输入都存在的普遍保证；运行时编译或手写 render 也必须走适用的路径。
+
 发现不少同学还分不清楚什么是编译时？什么是运行时？这篇文章我们来让你彻底搞清楚编译时和运行时的区别。
 
 # 编译时

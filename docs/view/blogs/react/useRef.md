@@ -1,5 +1,9 @@
 # useRef
 
+<MechanismDiagram id="react-hook-slots-state-queue" title="Hook：稳定调用槽位与状态更新队列" />
+
+**读图：** 左列表示挂载时按调用次序建立 Hook 记录，更新时按相同次序复用；若条件分支跳过一个普通 Hook，后面的调用会对不上原来的记录。右列以状态 Hook 为例，dispatch 把更新加入对应队列并请求调度，下次渲染按选定优先级计算新状态。这里并非每种 Hook 都有相同的状态队列；ref保存对象、effect保存副作用描述，必须区分其负载。当前正在执行的函数仍读取本轮快照。
+
 当你在React中需要处理DOM元素或需要在组件渲染之间保持持久性数据时，便可以使用useRef。
 
 ```ts

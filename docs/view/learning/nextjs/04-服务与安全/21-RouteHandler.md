@@ -11,6 +11,10 @@ sources:
 
 # Route Handler：HTTP输入输出契约
 
+<MechanismDiagram id="nextjs-action-security" title="Server Action的重新授权与变更" />
+
+**读图：** 每次Action先读取当前会话，再检查可信Origin、字段与资源归属；仓库在变更边界比较revision，成功提交后再失效和跳转。预期校验或冲突返回表单错误，保留用户输入；不能在catch里吞掉redirect控制流。pending和确认弹窗改善交互，但不能替代服务器拒绝。
+
 页面读数据不需要自己HTTP绕行，但外部客户端、测试或移动端仍需要稳定JSON接口。前置是HTTP与核心校验。本课将Route Handler作为公开输入输出边界，使用标准Request/Response，不把框架文件约定当自动认证。
 
 ## 文件到HTTP方法

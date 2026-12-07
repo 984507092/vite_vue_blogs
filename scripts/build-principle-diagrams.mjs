@@ -8,10 +8,61 @@ import { extraDiagrams } from './principle-diagrams-extra.mjs'
 import { buildDiagrams } from './principle-diagrams-build.mjs'
 import { advancedEngineeringDiagrams } from './principle-diagrams-engineering-advanced.mjs'
 import { nextjsDiagrams } from './principle-diagrams-nextjs.mjs'
+import { es6ExpandedDiagrams } from './principle-diagrams-es6-expanded.mjs'
+import { frontendExpandedDiagrams } from './principle-diagrams-frontend-expanded.mjs'
+import { backendExpandedDiagrams } from './principle-diagrams-backend-expanded.mjs'
+import { fullstackExpandedDiagrams, extendFullstackDocuments } from './principle-diagrams-fullstack-expanded.mjs'
+import { nodeLogicDiagrams } from './principle-diagrams-fullstack-node-logic.mjs'
+import { foundationLogicDiagrams, foundationLogicReuses } from './principle-diagrams-fullstack-foundations-logic.mjs'
+import { dataLogicDiagrams, dataLogicReuses } from './principle-diagrams-fullstack-data-logic.mjs'
+import { operationsLogicDiagrams, operationsLogicReuses } from './principle-diagrams-fullstack-operations-logic.mjs'
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url))
-export const diagrams = [...frontendDiagrams, ...backendDiagrams, ...extraDiagrams, ...buildDiagrams, ...advancedEngineeringDiagrams, ...nextjsDiagrams]
+export const diagramGroups = [
+  ['前端原理', frontendDiagrams],
+  ['后端、AI 与运维原理', backendDiagrams],
+  ['异步、引擎与装饰器补充', extraDiagrams],
+  ['构建、编译与热更新原理', buildDiagrams],
+  ['工程协作、优化与微前端原理', advancedEngineeringDiagrams],
+  ['Next.js 全栈渲染与数据原理', nextjsDiagrams],
+  ['ES6 与现代语言机制详解', es6ExpandedDiagrams],
+  ['前端执行、源码与实现详解', frontendExpandedDiagrams],
+  ['后端、AI 与执行系统详解', backendExpandedDiagrams],
+  ['全栈数据、网络与一致性详解', fullstackExpandedDiagrams],
+  ['全栈 Node.js 执行与资源图解', nodeLogicDiagrams],
+  ['全栈基础、前端与服务机制图解', foundationLogicDiagrams],
+  ['全栈数据库与任务机制图解', dataLogicDiagrams],
+  ['全栈交付、架构与智能应用图解', operationsLogicDiagrams],
+]
+export const diagrams = diagramGroups.flatMap(([, group]) => group)
+extendFullstackDocuments(diagrams)
+for (const mapping of [foundationLogicReuses, dataLogicReuses, operationsLogicReuses]) {
+  for (const [id, docs] of Object.entries(mapping)) {
+    const diagram = diagrams.find(item => item.id === id)
+    assert.ok(diagram, `Unknown fullstack logic reuse: ${id}`)
+    diagram.docs.push(...docs.filter(document => !diagram.docs.includes(document)))
+  }
+}
+const documentLinks = JSON.parse(fs.readFileSync(new URL('./principle-diagram-document-links.json', import.meta.url), 'utf8'))
+for (const [id, documents] of Object.entries(documentLinks)) {
+  const diagram = diagrams.find(item => item.id === id)
+  assert.ok(diagram, `Unknown diagram reuse: ${id}`)
+  for (const document of documents) if (!diagram.docs.includes(document)) diagram.docs.push(document)
+}
+// Canonical Node lessons live beside Nest/Python. Old files only redirect.
+for (const diagram of diagrams) {
+  diagram.docs = [...new Set(diagram.docs.map(document => document.replace(
+    /^(view\/learning\/fullstack\/04-后端服务开发\/)((?:0[1-9]|10)-[^/]+\.md)$/,
+    (_match, prefix, filename) => `${prefix}10-NodeJS服务/${filename}`,
+  )))];
+  if (diagram.id === 'node-runtime') diagram.docs = diagram.docs.filter(document => document !== nodeLogicDiagrams[0].docs[0]);
+  if (diagram.id === 'nest-provider-resolution') diagram.docs = diagram.docs.filter(document => document !== 'view/learning/fullstack/04-后端服务开发/10-NodeJS服务/03-分层与依赖注入.md');
+  if (diagram.id === 'nest-listen') diagram.docs = diagram.docs.filter(document => document !== 'view/learning/fullstack/04-后端服务开发/12-Python服务/12-配置部署与关闭.md');
+}
 const diagramDirectory = path.join(projectDirectory, 'docs/public/principles')
+const activeDiagrams = process.argv.includes('--fullstack-only')
+  ? diagrams.filter(diagram => diagram.docs.some(document => document.startsWith('view/learning/fullstack/')))
+  : diagrams
 const nodeWidth = 350
 const nodeHeight = 104
 const columns = [70, 540]
@@ -52,6 +103,8 @@ function edgeMarkup(edge, nodes) {
   let points
   let labelX
   let labelY
+  let labelRotation = 0
+  let labelAnchor = source.row === target.row ? 'middle' : 'start'
   if (source.column === target.column && target.row === source.row + 1) {
     points = [[sourceX + nodeWidth / 2, sourceY + nodeHeight], [targetX + nodeWidth / 2, targetY - 4]]
     labelX = points[0][0] + 12
@@ -65,18 +118,29 @@ function edgeMarkup(edge, nodes) {
     const toRight = target.column > source.column
     const middleX = 480 + (edge.offset || 0)
     points = [[sourceX + (toRight ? nodeWidth : 0), sourceY + nodeHeight / 2], [middleX, sourceY + nodeHeight / 2], [middleX, targetY + nodeHeight / 2], [targetX + (toRight ? -4 : nodeWidth + 4), targetY + nodeHeight / 2]]
-    labelX = middleX + 10
+    labelX = 480
+    labelAnchor = 'middle'
     labelY = (sourceY + targetY) / 2 + nodeHeight / 2 + (edge.labelOffset || 0)
   } else {
     const outsideX = source.column === 0 ? 35 : 925
     const sideX = sourceX + (source.column === 0 ? 0 : nodeWidth)
     points = [[sideX, sourceY + nodeHeight / 2], [outsideX, sourceY + nodeHeight / 2], [outsideX, targetY + nodeHeight / 2], [sideX + (source.column === 0 ? -4 : 4), targetY + nodeHeight / 2]]
-    labelX = outsideX + (source.column === 0 ? 8 : -8)
+    labelX = outsideX
+    labelAnchor = 'middle'
+    labelRotation = source.column === 0 ? -90 : 90
     labelY = (sourceY + targetY) / 2 + nodeHeight / 2
   }
-  if (edge.labelPosition) [labelX, labelY] = edge.labelPosition
+  if (edge.labelPosition) {
+    [labelX, labelY] = edge.labelPosition
+    labelRotation = 0
+    labelAnchor = source.row === target.row ? 'middle' : 'start'
+  }
   const route = points.map((point, index) => `${index ? 'L' : 'M'} ${point[0]} ${point[1]}`).join(' ')
-  return `<g><path d="${route}" class="edge${edge.dashed ? ' dashed' : ''}" marker-end="url(#arrow)"/>${edge.label ? `<text class="edge-label" x="${labelX}" y="${labelY}" text-anchor="${source.row === target.row ? 'middle' : 'start'}">${escapeXml(edge.label)}</text>` : ''}</g>`
+  const labelLines = edge.label ? textLines(edge.label, 8) : []
+  const labelTop = labelY - (labelLines.length - 1) * 8
+  const labelTransform = labelRotation ? ` transform="rotate(${labelRotation} ${labelX} ${labelY})"` : ''
+  const labelMarkup = labelLines.length ? `<text class="edge-label" x="${labelX}" y="${labelTop}" text-anchor="${labelAnchor}"${labelTransform}>${labelLines.map((line, index) => `<tspan x="${labelX}" dy="${index ? 16 : 0}">${escapeXml(line)}</tspan>`).join('')}</text>` : ''
+  return `<g><path d="${route}" class="edge${edge.dashed ? ' dashed' : ''}" marker-end="url(#arrow)"/>${labelMarkup}</g>`
 }
 
 export function renderDiagram(diagram) {
@@ -115,15 +179,10 @@ function filePatch(filename, updated) {
   return `*** Update File: ${filename}\n@@\n${context}${[...removed, ...added].join('\n')}\n`
 }
 
-if (process.argv.includes('--patch-atlas')) {
-  const sections = [
-    ['前端原理', frontendDiagrams],
-    ['后端、AI 与运维原理', backendDiagrams],
-    ['异步、引擎与装饰器补充', extraDiagrams],
-    ['构建、编译与热更新原理', buildDiagrams],
-    ['工程协作、优化与微前端原理', advancedEngineeringDiagrams],
-    ['Next.js 全栈渲染与数据原理', nextjsDiagrams],
-  ]
+const isEntryPoint = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isEntryPoint) {
+if (process.argv.includes('--patch-atlas') || process.argv.includes('--write-atlas')) {
+  const sections = diagramGroups
   const content = ['---', 'title: 原理图谱', 'description: 从执行过程、状态和数据流理解前后端机制，回到独立知识点运行验证。', '---', '', '# 原理图谱', '', '先看图中的输入、执行者、状态变化与失败出口，再进入对应文章运行代码。实线表示当前图的主要关系，虚线表示条件路径或跨边界通知；每张图的说明会限定箭头含义。图是简化模型，不能代替正文中的版本、权限和资源清理边界。', '', '[完整学习路线](./学习路线.md)', '']
   for (const [title, group] of sections) {
     content.push(`## ${title}`, '')
@@ -133,15 +192,24 @@ if (process.argv.includes('--patch-atlas')) {
     }
   }
   const filename = path.join(projectDirectory, 'docs/view/原理图谱.md')
-  const patch = filePatch(filename, content.join('\n'))
-  process.stdout.write(patch ? `*** Begin Patch\n${patch}*** End Patch\n` : '')
-} else if (process.argv.includes('--patch-docs')) {
-  const requestedId = process.argv[process.argv.indexOf('--patch-docs') + 1]
+  if (process.argv.includes('--write-atlas')) {
+    fs.writeFileSync(filename, content.join('\n'))
+    console.log(JSON.stringify({ atlasDiagrams: diagrams.length, result: 'written' }))
+  } else {
+    const patch = filePatch(filename, content.join('\n'))
+    process.stdout.write(patch ? `*** Begin Patch\n${patch}*** End Patch\n` : '')
+  }
+} else if (process.argv.includes('--patch-docs') || process.argv.includes('--write-docs')) {
+  const mode = process.argv.includes('--write-docs') ? '--write-docs' : '--patch-docs'
+  const nextArgument = process.argv[process.argv.indexOf(mode) + 1]
+  const requestedId = nextArgument && !nextArgument.startsWith('--') ? nextArgument : undefined
+  const fullstackOnly = process.argv.includes('--fullstack-only')
   const chosenDiagrams = diagrams.filter(diagram => !requestedId || diagram.id === requestedId)
   assert.ok(chosenDiagrams.length, 'Unknown diagram id')
   const changes = new Map()
   for (const diagram of chosenDiagrams) {
     for (const document of diagram.docs) {
+      if (fullstackOnly && !document.startsWith('view/learning/fullstack/')) continue
       const filename = path.join(projectDirectory, 'docs', document)
       const original = fs.readFileSync(filename, 'utf8')
       const current = changes.get(filename) || original
@@ -150,33 +218,48 @@ if (process.argv.includes('--patch-atlas')) {
         const readingPosition = current.indexOf('**读图：**', componentPosition)
         assert.ok(readingPosition >= 0, `${document}: diagram reading required`)
         const readingEnd = current.indexOf('\n', readingPosition)
-        const updated = current.slice(0, readingPosition) + `**读图：**${diagram.reading}` + current.slice(readingEnd < 0 ? current.length : readingEnd)
+        const updated = current.slice(0, readingPosition) + `**读图：** ${diagram.reading}` + current.slice(readingEnd < 0 ? current.length : readingEnd)
         if (updated !== current) changes.set(filename, updated)
         continue
       }
       const heading = current.match(/^# .+$/m)?.[0]
       assert.ok(heading, `${document}: H1 required`)
-      const block = `\n\n<MechanismDiagram id="${diagram.id}" title="${diagram.title}" />\n\n**读图：**${diagram.reading}`
-      changes.set(filename, current.replace(heading, heading + block))
+      const block = `\n\n<MechanismDiagram id="${diagram.id}" title="${diagram.title}" />\n\n**读图：** ${diagram.reading}`
+      if (diagram.section) {
+        const start = current.indexOf(diagram.section)
+        assert.ok(start >= 0, `${document}: diagram section missing ${diagram.section}`)
+        if (diagram.placement === 'end') {
+          const next = current.indexOf('\n## ', start + diagram.section.length)
+          const insertion = next < 0 ? current.length : next
+          changes.set(filename, current.slice(0, insertion).trimEnd() + block + '\n\n' + current.slice(insertion).trimStart())
+        } else changes.set(filename, current.replace(diagram.section, diagram.section + block))
+      } else changes.set(filename, current.replace(heading, heading + block))
     }
   }
-  const patches = [...changes].map(([filename, updated]) => filePatch(filename, updated))
-  process.stdout.write(patches.length ? `*** Begin Patch\n${patches.join('')}*** End Patch\n` : '')
+  if (mode === '--write-docs') {
+    for (const [filename, updated] of changes) fs.writeFileSync(filename, updated)
+    console.log(JSON.stringify({ updatedPages: changes.size, scope: fullstackOnly ? 'fullstack' : 'all' }))
+  } else {
+    const patches = [...changes].map(([filename, updated]) => filePatch(filename, updated))
+    process.stdout.write(patches.length ? `*** Begin Patch\n${patches.join('')}*** End Patch\n` : '')
+  }
 } else if (process.argv.includes('--check')) {
   const seenIds = new Set()
-  for (const diagram of diagrams) {
+  for (const diagram of activeDiagrams) {
     assert.ok(!seenIds.has(diagram.id), `Duplicate diagram ${diagram.id}`)
     seenIds.add(diagram.id)
     assert.equal(fs.readFileSync(path.join(diagramDirectory, `${diagram.id}.svg`), 'utf8'), renderDiagram(diagram), `${diagram.id}: regenerate SVG`)
     for (const document of diagram.docs) {
+      if (process.argv.includes('--fullstack-only') && !document.startsWith('view/learning/fullstack/')) continue
       const source = fs.readFileSync(path.join(projectDirectory, 'docs', document), 'utf8')
       assert.ok(source.includes(`id="${diagram.id}"`), `${diagram.id}: not embedded in ${document}`)
-      assert.ok(source.includes(`**读图：**${diagram.reading}`), `${diagram.id}: reading out of sync in ${document}`)
+      assert.ok(source.includes(`**读图：** ${diagram.reading}`), `${diagram.id}: reading out of sync in ${document}`)
     }
   }
-  console.log(JSON.stringify({ diagrams: diagrams.length, embeddedReferences: diagrams.reduce((total, diagram) => total + diagram.docs.length, 0), result: 'passed' }))
+  console.log(JSON.stringify({ diagrams: activeDiagrams.length, embeddedReferences: activeDiagrams.reduce((total, diagram) => total + diagram.docs.filter(document => !process.argv.includes('--fullstack-only') || document.startsWith('view/learning/fullstack/')).length, 0), result: 'passed' }))
 } else if (process.argv.includes('--write')) {
   fs.mkdirSync(diagramDirectory, { recursive: true })
-  for (const diagram of diagrams) fs.writeFileSync(path.join(diagramDirectory, `${diagram.id}.svg`), renderDiagram(diagram))
-  console.log(`Generated ${diagrams.length} SVG mechanism diagrams.`)
+  for (const diagram of activeDiagrams) fs.writeFileSync(path.join(diagramDirectory, `${diagram.id}.svg`), renderDiagram(diagram))
+  console.log(`Generated ${activeDiagrams.length} SVG mechanism diagrams.`)
+}
 }

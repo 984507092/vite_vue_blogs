@@ -12,6 +12,10 @@ sources:
 
 # LangGraph Interrupt：人工中断与恢复
 
+<MechanismDiagram id="agent-checkpoint-interrupt" title="检查点与中断：保存状态后恢复，副作用不能盲重放" />
+
+**读图：** 图运行把状态与 thread_id 保存到 checkpointer，interrupt 将待决操作交给宿主和人工。批准结果通过 resume 回到同一任务，先重新校验主体、资源版本、预算及批准内容，再继续。虚线表示恢复时节点可能重跑中断之前的代码，不是从任意 Python 指令精确续跑。外部世界未随检查点冻结，因此已执行副作用需要幂等或操作查询，不能由恢复机制自动推断。
+
 ## 本课目标与前置
 
 理解 interrupt、Command(resume) 与节点重入，把批准绑定到具体预览。

@@ -9,6 +9,14 @@ checkDate: "2026-12-04"
 
 # FastAPI请求响应与依赖
 
+<MechanismDiagram id="python-fastapi-yield-dependency" title="FastAPI yield 依赖：资源清理时点取决于 scope 与版本" />
+
+**读图：** 依赖在 yield 前取得资源，提供值给 endpoint。支持显式 scope 的版本中，function scope 在处理函数返回后、响应发送前退出；request scope 可覆盖响应发送，适合仍需资源的流式过程。两条分支是不同配置，不会在一次请求同时执行；具体默认与历史行为需核对已安装版本。异常展开仍应清理并传播正确原因，后台任务需建立自己的资源，不能延用已结束请求的会话。
+
+<MechanismDiagram id="python-asgi-request-lifecycle" title="ASGI HTTP：scope、receive 和 send 连接应用与服务器" />
+
+**读图：** 服务器解析连接与 HTTP，为一次请求创建 scope 并调用 ASGI 应用；应用通过 receive 取得可能分块的正文事件，经路由、解析校验和依赖处理进入 endpoint，再用 send 发出响应开始与正文。右列断开是单独事件，长任务还要由应用传播取消并清理。箭头表示协议事件交接，不是一次 receive 就有完整 JSON；HTTP scope 通常是一条请求，不能把复用连接当共享用户上下文。
+
 > **来源说明**：本页整理自用户提供的本地资料「高级/04-Web开发.md」，原写作日期未记录；2026-12-04 仅为导入核对日期。正文保留原有作者口吻、署名、代码及技术图片链接，不代表本站原创。原文中的“本机”、Python 2.7 / 3.14.3、py 启动器及测试输出属于来源作者当时的环境记录；请先在自己的终端检查版本，再创建项目虚拟环境。文中代码与命令用于学习，不会在导入时执行。
 
 

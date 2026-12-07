@@ -5,6 +5,10 @@ description: 学习Reflect 与对象操作转发的协议、执行机制与项�
 
 # Reflect 与对象操作转发
 
+<MechanismDiagram id="es6-call-receiver-and-lexical-this" title="函数调用：动态接收者与词法this" />
+
+**读图：** 左列是普通方法由调用方式取得接收者，再由Reflect.apply显式转发；右列是箭头在定义时取得外层this，call与bind不能改写该来源。两列是对照，不是箭头从普通方法自动转换而来。rest收集参数只处理实参列表，不自动保留this和返回契约。
+
 ## 以函数形式表达内部操作
 
 Reflect 提供 get、set、has、ownKeys、defineProperty、apply、construct 等方法，使对象操作可以显式传参和返回结果。它不是装饰器元数据库 reflect-metadata，两者名称相似但层次不同。Nest 的元数据功能不能仅凭 Reflect 对象存在就工作。

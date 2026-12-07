@@ -5,6 +5,10 @@ description: 把类型安全 HTTP 客户端的原理、完整项目和失败验�
 
 # 类型安全 HTTP 客户端
 
+<MechanismDiagram id="browser-fetch-response-boundaries" title="Fetch：请求完成、HTTP状态与响应体" />
+
+**读图：** 左列按调用方真实等待的步骤展开：fetch 得到 Response 后仍需判断 HTTP 状态，再读取响应体并做结构校验。HTTP 404 通常不会让 fetch 自身拒绝；取消、网络失败和浏览器策略限制则可能使其拒绝。右列是跨源访问的浏览器边界，某些请求先进行预检，未通过时业务请求可能尚未发送；也可能请求已发出但响应不可读。因此 CORS 错误不能证明服务端没有产生副作用。
+
 项目 ApiClient 的 get 接收 `Parser<Value>`，而不是只有 `get<Value>`()。返回类型从解析器推断，实际 response.json 先保存为 unknown，再由解析器校验。这样 Article 类型来自验证代码，而不是调用者写一个泛型参数就被信任。
 
 ```ts

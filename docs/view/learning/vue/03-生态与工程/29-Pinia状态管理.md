@@ -12,6 +12,10 @@ sources:
 
 # Pinia：共享状态、Getter 与 Action
 
+<MechanismDiagram id="vue-pinia-instance-ownership" title="Pinia：共享状态属于哪一个实例" />
+
+**读图：** 左侧在应用或请求开始时创建 Pinia，组件和组件外的守卫显式进入相应实例，才能访问预期的一组 store。右侧每个 store 以 state 为源、getter派生、action编排变化；storeToRefs保留状态连接，不能用普通解构制造静态副本。SSR的不同请求应使用不同实例，模块单例跨用户共享会泄漏状态。异步action也没有自动事务，结果提交前仍要确认任务身份、主体和版本。
+
 ## 目标与前置
 
 用明确 store 管跨组件状态，理解解构、持久化和请求隔离。

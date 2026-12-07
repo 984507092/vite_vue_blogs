@@ -11,6 +11,10 @@ sources:
 
 # layout：共享外壳与导航状态
 
+<MechanismDiagram id="nextjs-nested-route-feedback" title="App Router：布局保留与等待错误边界" />
+
+**读图：** 左侧由路由段形成 layout 与 page 树，在适用的客户端导航中，共用布局可以保留状态，变化的子段被替换。右侧是该段内的等待与错误处理：loading为相应子树建立等待反馈，error处理其覆盖子树的未捕获渲染错误，但不能捕获同一段自身 layout 抛出的错误；真正缺失由 notFound 控制流进入适用的缺失界面。pending、业务校验失败和异常是不同状态，不能统一送给错误页。
+
 每个笔记页面都有顶部导航，如果复制到每个page里，修改和状态保留都难以管理。前置是App Router目录与React children。本课讲layout的共享外壳、嵌套与导航生命周期，并特别说明“布局检查过登录”为什么不能代替每次数据访问授权。
 
 ## 布局是路由树的一层

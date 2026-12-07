@@ -6,6 +6,14 @@ date: 2024.04.17
 
 # Vue3源码
 
+<MechanismDiagram id="vue-effect-branch-cleanup" title="响应式分支：正向依赖与反向清理" />
+
+**读图：** 左侧是副作用执行与读取：当前活动 effect 只订阅本轮实际访问的目标和键。右侧反向保存 effect 曾加入的依赖集合，重跑前清理旧关联，再依据新分支重建；stop 则切断订阅并按约定停止后续自动执行。嵌套 effect 必须恢复上一层活动上下文，异常也要走 finally。图对应教学实现的清理模型，当前 Vue 内部可能通过版本化链等结构维护同样目标，不能把某一种容器形状当作稳定公共 API。
+
+<MechanismDiagram id="javascript-proxy-reflect-receiver" title="Proxy 与 Reflect：把 receiver 传到底" />
+
+**读图：** 左列从代理属性访问进入 get/set trap，trap 可以观察操作，却仍要遵守对象不变量。横向箭头把操作转交 Reflect，并保留 receiver；当目标或原型上命中访问器时，getter/setter 的 this 才与原来的接收者保持关联。直接写 target[key] 可能使 getter 内部读取绕过代理。右列最后说明结果仍可能是失败或异常，Reflect 并不是忽略只读规则的后门。
+
 ## compiler-core
 
 vue3 编译的核心，字符串模板转AST，最后渲染成真是的代码块

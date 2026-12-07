@@ -5,6 +5,10 @@ description: 深入理解typeof 类型查询的推导规则、反例与工程应
 
 # typeof 类型查询
 
+<MechanismDiagram id="typescript-key-projection-mapping" title="键、索引访问与映射类型" />
+
+**读图：** 左列由对象类型得到合法键，再以某个键投影对应的值类型；泛型 K extends keyof T 能让两个位置共享同一个键选择。右列的映射类型遍历的是类型层的键集合，逐项生成属性描述，并可修改修饰符或重映射键名。箭头表示检查器计算，不会在运行时创建字段、删除私密数据或遍历接口；真正投影公开对象仍需要可执行代码。
+
 JavaScript 的 typeof 运算符在运行时返回字符串，TypeScript 类型位置的 typeof 查询一个变量或属性的静态类型。相同拼写作用于不同空间，不能把运行时的 typeof 返回值当成完整类型信息。
 
 ```ts

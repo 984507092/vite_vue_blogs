@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "environment": { "node": "v24.18.0", "dependencies": "none", "testConcurrency": 1 },
+  "course": { "lessons": 110, "addedLessons": 78, "stages": 12, "markdownPages": 123, "existingLessonUrlsPreserved": 32 },
+  "checks": [
+    { "command": "npm test", "passed": 18, "failed": 0, "exitCode": 0 },
+    { "command": "npm run check:lessons", "standaloneJavaScriptBlocks": 132, "projectImportBlocks": 3, "failed": 0, "exitCode": 0 },
+    { "command": "Scoped Markdown to Vue parsing and prose-only relative-link validation", "pages": 123, "relativeLinks": 782, "failed": 0, "exitCode": 0 },
+    { "command": "node --check scripts/principle-diagrams-es6-expanded.mjs and standalone graph validation", "diagrams": 25, "nodes": 159, "articleReferences": 103, "failed": 0, "exitCode": 0 }
+  ],
+  "visualAudit": { "path": ".design/visual-audit-es6.json", "pages": 123, "diagram": 100, "existingVisual": 4, "codeOrTable": 6, "index": 13 },
+  "primarySourceChecks": {
+    "checkedOn": "2026-12-07",
+    "uniqueOfficialPagesHttp200": 19,
+    "decoratorsReadmeStage": "2.7",
+    "decoratorMetadataReadmeStage": "3",
+    "pipelineOperatorReadmeStage": "2",
+    "partialApplicationReadmeStage": "1",
+    "arrayFromAsyncFinishedProposalEdition": "2026",
+    "simdJs": "Official repository says removed from active TC39 development; historical API is not a Node24 global"
+  },
+  "implementedLabs": ["Independent curry argument branches", "Descriptor-preserving traits with conflict rejection", "Generator runner with Promise adoption, rejection injection and step budget", "Shortest-policy zip with closing", "Strict uint16 packet parsing with nonzero view offsets", "Bounded asynchronous collection", "Legal and premature-initialization ESM cycle fixtures"],
+  "limits": [
+    "Generator step limits do not interrupt a single pending I/O operation or arbitrary blocking code",
+    "Async collection bounds result count, not an individual next call duration",
+    "Decorators are ordinary-function models; no proposal @ syntax transpiler or core-decorators package is installed",
+    "SIMD example is a scalar Float32 channel model, not native SIMD or WebAssembly performance evidence",
+    "Browser HTML and import-map examples are explicitly manual-browser scope and are not counted as Node execution acceptance",
+    "Inventory remains in memory with explicit JSON serialize/restore; public items Map is a method-contract boundary rather than enforced privacy",
+    "Shared site generator, diagram embedding and published ZIP rebuild are performed by the root task"
+  ]
+}

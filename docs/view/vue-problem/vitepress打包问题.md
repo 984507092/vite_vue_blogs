@@ -4,6 +4,10 @@ date: 2024-04-23
 
 # vitepress打包问题
 
+<MechanismDiagram id="engineering-render-times" title="SSR、SSG与水合：生成时点和接管边界" />
+
+**读图：** 左列在每次请求中建立独立状态并渲染HTML，右列在构建时枚举路由和固定数据生成文件。两边最终都可能发送已有内容与相同初始状态，浏览器使用匹配客户端代码水合并绑定事件。箭头表示数据与产物路径，不表示SSR/SSG自动持久化交互，也不表示静态页没有客户端代码。
+
 ::: warning
 在 vitepress 打包中不能使用死链接，否则会打包失败
 :::

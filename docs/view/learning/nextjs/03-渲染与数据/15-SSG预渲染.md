@@ -11,7 +11,7 @@ sources:
 
 <MechanismDiagram id="nextjs-render-timing" title="构建预渲染与按请求渲染" />
 
-**读图：**公开稳定内容可在构建时预渲染，产物交给后续请求复用；依赖当前Cookie的笔记按请求验证身份并读取。两条路径都可以包含Client交互与相应HTML/RSC输出，Server组件不等于永远SSR，静态页面也不等于没有JavaScript。数据缓存和路由输出复用是另外的层。
+**读图：** 公开稳定内容可在构建时预渲染，产物交给后续请求复用；依赖当前Cookie的笔记按请求验证身份并读取。两条路径都可以包含Client交互与相应HTML/RSC输出，Server组件不等于永远SSR，静态页面也不等于没有JavaScript。数据缓存和路由输出复用是另外的层。
 
 # SSG：构建时输出与动态参数
 

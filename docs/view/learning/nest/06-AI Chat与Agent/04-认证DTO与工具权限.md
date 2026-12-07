@@ -12,6 +12,10 @@ sources:
 
 # 认证、DTO 与工具权限
 
+<MechanismDiagram id="nest-resource-authorization" title="授权链：可信主体、动作策略与资源范围同时成立" />
+
+**读图：** 请求先验证凭证得到可信主体，再确认当前租户成员关系和动作策略；查询时继续把 owner 或 tenant 条件带入数据库。右列拒绝出口分别代表身份无效、动作禁止或资源不在授权范围。箭头表示授权证据的建立顺序，不把客户端 ownerId、角色头或猜到资源 ID 当证据。RBAC 给动作权限，ABAC 还可检查资源状态和关系，缓存与后台任务也必须保留同一范围。
+
 ## 本课目标
 
 前置是Guard与工具schema。AI应用有至少两套凭证：应用token识别调用自己服务的人，provider key授权服务器调用外部模型。它们的受众、权限与泄露后果不同。把provider key直接当浏览器登录token，会让用户绕过你的费用和工具边界。

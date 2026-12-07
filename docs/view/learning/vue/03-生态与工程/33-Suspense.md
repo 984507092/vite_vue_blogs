@@ -12,6 +12,10 @@ sources:
 
 # Suspense：异步依赖的等待边界
 
+<MechanismDiagram id="vue-async-component-suspense-boundary" title="Vue异步依赖：加载包装器与Suspense" />
+
+**读图：** 左列通过 defineAsyncComponent 的加载器在需要渲染时请求组件模块，其等待、超时和错误展示按该包装器及外层配置处理。右列的 Suspense 追踪所属子树支持的异步依赖，在等待期间呈现适用的fallback，依赖就绪后再切换实际内容。Suspense不是捕获任意Promise或任意网络请求的通用机制；普通挂载后请求不会因为外包一个边界就自动接入。它的公共状态和组合行为仍需按Vue版本核验，不提供自动权限、去重或取消。
+
 ## 目标与前置
 
 理解异步 setup 与 fallback，明确实验性 API 和错误处理范围。

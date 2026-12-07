@@ -12,6 +12,10 @@ sources:
 
 # LangGraph 状态图：节点、边与 Reducer
 
+<MechanismDiagram id="agent-langgraph-state-updates" title="状态图：节点返回更新，Reducer 定义合并规则" />
+
+**读图：** 已定义 schema 的状态进入图，节点 A、B 读取当前输入并返回部分更新；合流由各字段的 Reducer 决定覆盖、累加或其他规则，再经条件边选择后续节点或 END。箭头是图依赖与状态更新，不是每条边都发一次模型请求。并行节点写同一字段时必须有合适的合并契约，消息追加也要考虑重复和标识，不能把所有字段统一拼接。
+
 ## 本课目标与前置
 
 理解节点更新、条件路由与状态合并，并通过真实 LangGraph 对照控制机制。

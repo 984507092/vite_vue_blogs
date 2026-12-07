@@ -12,6 +12,10 @@ sources:
 
 # Service 与 Provider：业务对象与容器契约
 
+<MechanismDiagram id="nest-provider-resolution" title="Nest DI：符号、注册与模块可见性三层关系" />
+
+**读图：** 左列的消费者声明运行时 token，容器先在当前模块定位注册，再沿 imports 查找被 exports 公开的提供者。右列的类、值、工厂或别名用于创建或取得目标实例，实例再交给消费者。箭头表示依赖解析，不是 HTTP 请求顺序。接口类型运行时已被擦除，需要显式 token；重复注册类也可能得到另一份实例，不能用同名推导同身份。
+
 ## 两个词描述不同维度
 
 前置是类、构造函数与Controller。目标是分清Service描述业务职责，Provider描述容器如何提供一个依赖。名为NotesService的类通常承载笔记用例；把它注册为Provider后，Nest可以创建、注入并管理它。Provider还可以是值、工厂或别名，不是所有Provider都必须命名为Service，也不是文件名带service就自动进入容器。

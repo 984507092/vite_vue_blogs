@@ -2,18 +2,32 @@ export const learningDomains = [
   { id: 'frontend', title: '前端', description: '从语言、类型和浏览器开始，走到组件、源码、全栈框架与工程交付。', order: 'JavaScript → ES6 / Promise → TypeScript → Vue / React → Next.js → 工程化 / 微前端' },
   { id: 'backend', title: '后端', description: '掌握服务、数据与 AI 应用，把接口、知识库和 Agent 串成可运行的系统。', order: 'Node.js / Python → NestJS → Redis → AI → Agent' },
   { id: 'operations', title: '运维', description: '理解应用怎样运行、发布、监控和恢复，让本地项目走向可靠交付。', order: 'Linux 与网络 → Docker → Nginx → CI/CD → 可观测性与恢复' },
+  { id: 'fullstack', title: '全栈', description: '以技术、原理、架构和工程四种能力贯穿一条独立路线，从零基础走到完整系统。', order: '基础 → Web → 前后端 → 数据与并发 → 交付与观测 → 架构 → AI → 项目' },
 ]
 
 export const learningPaths = [
   {
+    id: 'fullstack', domain: 'fullstack', title: '全栈开发', directory: 'view/learning/fullstack',
+    description: '按阶段学习计算机、Web、Node.js / NestJS / Python 后端、数据库、交付、架构与 AI，另设核心机制专题说明。',
+    outcome: '能实现功能、解释原理、作出架构取舍，并完成需求、开发、测试、部署与维护闭环。', prerequisite: '可以从零开始，按阶段补齐前置知识',
+    navigationExtras: [
+      { title: '全栈 · Node.js 服务', stage: '04-后端服务开发/10-NodeJS服务' },
+      { title: '全栈 · NestJS 服务', stage: '04-后端服务开发/11-NestJS服务' },
+      { title: '全栈 · Python 服务', stage: '04-后端服务开发/12-Python服务' },
+      { title: '全栈 · 核心机制专题说明', stage: '12-专题说明' },
+    ],
+  },
+  {
     id: 'javascript', domain: 'frontend', title: 'JavaScript', directory: 'view/learning/javascript',
+    resources: [{ title: '现代 JavaScript 教程', url: 'https://zh.javascript.info/', kind: '学习教程' }],
     description: '从变量、函数和对象出发，逐个掌握闭包、原型、异步、浏览器与语言机制。',
     outcome: '能解释代码为何这样运行，并完成网络请求、状态管理和工具库项目。', prerequisite: '可以从零开始；浏览器实践需 HTML / CSS 基础',
   },
   {
-    id: 'es6', domain: 'frontend', title: 'ES6 · ES2015', directory: 'view/learning/es6',
-    description: '逐个学习 ES2015 的作用域、函数、对象、集合、迭代、代理与模块，明确后续语法的版本边界。',
-    outcome: '运行每个语言特性实验，完成基于模块与集合的库存项目，能解释语法背后的运行行为。', prerequisite: 'JavaScript 基本语法',
+    id: 'es6', domain: 'frontend', title: 'ES6 与现代 JavaScript', directory: 'view/learning/es6',
+    resources: [{ title: '阮一峰 ES6 入门', url: 'https://es6.ruanyifeng.com/', kind: '学习教程' }],
+    description: '从 ES2015 核心到字符串、正则、数值、数组、对象、函数、类、模块、函数式编程与提案，逐知识点解释机制和版本。',
+    outcome: '运行语言与库存实验，解释解构、迭代、装饰器、组合与二进制机制，区分正式标准、宿主实现与历史提案。', prerequisite: 'JavaScript 基本语法',
   },
   {
     id: 'promise', domain: 'frontend', title: 'Promise 与 Promise A+', directory: 'view/learning/promise',
@@ -28,6 +42,7 @@ export const learningPaths = [
   },
   {
     id: 'vue', domain: 'frontend', title: 'Vue', directory: 'view/learning/vue',
+    resources: [{ title: 'Vue 中文指南', url: 'https://cn.vuejs.org/guide/introduction.html', kind: '官方文档' }],
     description: '从模板、响应式和组件开始，深入路由、状态、源码、性能与完整项目。',
     outcome: '独立搭建 Vue 3 + TypeScript 应用，能排查更新、权限和工程问题。', prerequisite: 'JavaScript 基础；类型章节需 TypeScript',
   },
@@ -36,12 +51,14 @@ export const learningPaths = [
     domain: 'frontend',
     title: 'React',
     directory: 'view/learning/react',
+    resources: [{ title: 'React 中文 API 参考', url: 'https://zh-hans.react.dev/reference/react', kind: '官方文档' }],
     description: '从组件、状态与交互开始，完成应用，再沿着调度、Fiber 与 Hooks 阅读源码。',
     outcome: '完成 React 应用，读懂一次状态更新的源码链路。',
     prerequisite: 'JavaScript 与 HTML / CSS 基础',
   },
   {
     id: 'nextjs', domain: 'frontend', title: 'Next.js', directory: 'view/learning/nextjs',
+    resources: [{ title: 'Next.js Docs', url: 'https://nextjs.org/docs', kind: '官方文档' }],
     description: '从 App Router 与组件边界开始，理解服务端渲染、缓存、接口与全栈应用的执行机制。',
     outcome: '完成可运行的知识笔记应用，能解释请求、渲染、缓存失效和安全边界。', prerequisite: 'JavaScript、TypeScript 与 React 基础',
   },
@@ -55,6 +72,7 @@ export const learningPaths = [
     domain: 'backend',
     title: 'Python',
     directory: 'view/learning/python',
+    resources: [{ title: 'Python 中文文档', url: 'https://docs.python.org/zh-cn/3/', kind: '官方文档' }],
     description: '从第一段脚本到类型、并发、Web 与数据库，把基础串成可测试的 API 项目。',
     outcome: '独立编写脚本，完成可测试、可部署的 Python 服务。',
     prerequisite: '可以从零开始',
@@ -64,6 +82,7 @@ export const learningPaths = [
     domain: 'backend',
     title: 'Node.js',
     directory: 'view/learning/node',
+    resources: [{ title: 'Node.js 最新 API', url: 'https://nodejs.org/docs/latest/api/', kind: '官方文档' }],
     description: '从运行时、异步和 HTTP 走到流式接口、上下文管理、AI Chat 与 Agent 工具循环。',
     outcome: '完成笔记 API，并独立实现可测试的 AI Chat 与 Agent 服务。',
     prerequisite: 'JavaScript 基础',
@@ -75,6 +94,7 @@ export const learningPaths = [
     domain: 'backend',
     title: 'NestJS',
     directory: 'view/learning/nest',
+    resources: [{ title: 'NestJS 中文文档', url: 'https://docs.nestjs.cn/introduction/', kind: '中文社区文档' }],
     description: '从 TypeScript、依赖注入和路由开始，贯通鉴权、存储、测试与 AI Chat / Agent 模块。',
     outcome: '完成知识库 API，并用模块化方式交付 AI Chat 与 Agent 项目。',
     prerequisite: '先掌握 Node.js 与 TypeScript 基础',

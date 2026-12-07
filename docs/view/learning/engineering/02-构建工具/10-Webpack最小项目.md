@@ -12,6 +12,10 @@ sources:
 
 # Webpack最小项目：入口、规则与输出契约
 
+<MechanismDiagram id="engineering-webpack-lifecycle" title="Webpack：资源转换与编译生命周期" />
+
+**读图：** 左列描述一次构建从配置到输出，compiler创建本轮compilation，模块图构建后进入资源生成与写盘。右列给出两类扩展入口：Loader针对匹配资源转换内容，Plugin在钩子阶段观察或改变本轮结果。箭头是职责连接，不表示所有模块严格串行；完成时必须检查诊断并关闭资源，不能只看旧输出存在。
+
 ## 从可验收需求开始
 
 前置是Webpack编译链。需求只有三个：把两个模块合为Node可导入的ES模块，把文本占位符转换成字符串导出，再生成本轮资源报告。没有引入框架、开发服务或复杂模板，这样失败时能清楚定位构建机制。下载 [实验室](/learning/build-tool-lab.zip)，在独立目录执行安装，所有依赖由自己的lock固定。

@@ -5,6 +5,10 @@ date: 2024.05.07
 ---
 
 # TypeScript 详解
+
+<MechanismDiagram id="typescript-compile-runtime-boundary" title="TypeScript 检查与运行时解析的边界" />
+
+**读图：** 左列是项目构建与执行过程，类型检查建立静态约束，生成的 JavaScript 才进入运行环境；类型声明不会自动变成网络输入校验。右列从文件或接口的未知数据出发，经过真实解析器后才构造符合范围与字段规则的业务值。虚线连接数据接收，不表示检查器会在每次请求时重新执行。
 ## 一、TS基础概念
 ### 1.什么是TS
 a. 对比原理

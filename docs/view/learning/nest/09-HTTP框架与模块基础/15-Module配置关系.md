@@ -12,6 +12,10 @@ sources:
 
 # Module 配置关系：imports、controllers、providers、exports
 
+<MechanismDiagram id="nest-provider-resolution" title="Nest DI：符号、注册与模块可见性三层关系" />
+
+**读图：** 左列的消费者声明运行时 token，容器先在当前模块定位注册，再沿 imports 查找被 exports 公开的提供者。右列的类、值、工厂或别名用于创建或取得目标实例，实例再交给消费者。箭头表示依赖解析，不是 HTTP 请求顺序。接口类型运行时已被擦除，需要显式 token；重复注册类也可能得到另一份实例，不能用同名推导同身份。
+
 ## 四个名字回答四个问题
 
 前置是Controller、Service和Provider。目标是准确解释模块描述中四个数组的职责，并通过一个会失败的真实容器证明“导入模块不等于获得里面所有私有依赖”。Module是Nest组织功能与依赖可见性的单位，不是磁盘文件夹；把两个文件放在同一目录不会自动建立注入关系。

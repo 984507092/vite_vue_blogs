@@ -12,6 +12,10 @@ sources:
 
 # Middleware：请求进入处理链之前
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：** 沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 目标与前置
 
 前置是 Controller、Module、HTTP 状态和 Guard。目标是把请求到达业务方法前的公共工作放在正确位置，理解继续、结束与出错三条控制路径。中间件可以观察请求和响应，但能够读取请求并不代表已经知道当前用户是谁。先完成本课的请求标识实验，再设计认证相关逻辑。

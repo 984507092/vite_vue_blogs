@@ -11,6 +11,10 @@ sources:
 
 # Streaming：Suspense分段到达
 
+<MechanismDiagram id="react-suspense-retry-boundary" title="Suspense：挂起、边界反馈与重试" />
+
+**读图：** 左列是在受支持的数据或代码加载方案下渲染子树，尚未就绪时让最近合适的 Suspense 边界处理等待。右列区分首次 fallback 与过渡中可能保留已有界面的策略。图中错误边限定为客户端渲染或客户端重试仍失败时交给错误边界。流式服务器渲染中的某些子树错误可先输出最近 Suspense 的 fallback，客户端再尝试渲染；不能把服务器首次错误直接等同于最终错误页。普通 Effect 请求仍需自行管理 loading。
+
 一个页面只有推荐区域慢，是否必须整页等待？前置是Server组件与loading。Streaming让服务器分段发送可用UI，Suspense定义等待边界；本课用项目/lab观察真实输出，区分React边界、网络分块与浏览器可见时间。
 
 ## 边界决定能先显示什么

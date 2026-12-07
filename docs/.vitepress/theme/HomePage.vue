@@ -10,6 +10,7 @@ const featuredNotes = computed(() => {
   return paths.map((path) => data.articles.find((article) => article.url.includes(path))).filter(Boolean)
 })
 const topicLabels = {
+  fullstack: '技术、原理、架构与工程',
   javascript: '基础与原理',
   vue: '响应式与组件',
   react: 'Hooks 与状态',
@@ -36,7 +37,7 @@ const featuredUrl = '/view/blogs/vue/1.Ref.html'
       <div class="hero-copy">
         <p class="hero-intro"><span class="vpi-square-pen" aria-hidden="true"></span>鹤鸣的学习与思考</p>
         <h1 id="home-title">把学过的，<br>变成自己的。</h1>
-        <p class="hero-description">按前端、后端与运维整理学习和实践。<br class="desktop-break">让零散的知识生长成体系，从基础一步步走到项目。</p>
+        <p class="hero-description">按前端、后端、运维与全栈整理学习和实践。<br class="desktop-break">让零散的知识生长成体系，从基础一步步走到项目。</p>
         <div class="hero-actions">
           <a class="garden-button primary" :href="withBase(libraryUrl)">浏览知识库<span class="vpi-arrow-right" aria-hidden="true"></span></a>
           <a class="garden-button secondary" :href="withBase('/view/学习路线.html')">从零开始学</a>

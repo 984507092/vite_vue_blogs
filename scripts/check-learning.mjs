@@ -85,6 +85,11 @@ assert.equal(new Set(catalog.articles.map(article => article.url)).size, catalog
 for (const course of checkedCourses) {
   const courseDirectory = path.join(docsDirectory, course.directory)
   assert.ok(fs.existsSync(path.join(courseDirectory, 'index.md')), `${course.id}: route index missing`)
+  for (const resource of course.resources || []) {
+    assert.equal(new URL(resource.url).protocol, 'https:', `${course.id}: reference links must use HTTPS`)
+    assert.ok(resource.title && resource.kind, `${course.id}: reference link needs a readable title and source kind`)
+    assert.ok(fs.readFileSync(path.join(courseDirectory, 'index.md'), 'utf8').includes(resource.url), `${course.id}: reference link missing from course overview`)
+  }
   assert.ok(course.count > 0, `${course.id}: no lessons`)
   assert.ok(course.stages.length >= 3, `${course.id}: expected staged lessons`)
   if (course.foundationUrl) {
@@ -150,7 +155,7 @@ if (!requestedCourses.length) {
   checkSupplementalDirectory(docsDirectory)
 }
 
-assert.deepEqual(catalog.domains.map(domain => domain.id), ['frontend', 'backend', 'operations'])
+assert.deepEqual(catalog.domains.map(domain => domain.id), ['frontend', 'backend', 'operations', 'fullstack'])
 assert.equal(catalog.domains.reduce((total, domain) => total + domain.count, 0), catalog.articles.length)
 for (const article of catalog.articles) assert.ok(catalog.domains.some(domain => domain.id === article.domain), `${article.id}: domain missing`)
 for (const course of catalog.courses) assert.ok(catalog.domains.some(domain => domain.id === course.domain), `${course.id}: domain missing`)

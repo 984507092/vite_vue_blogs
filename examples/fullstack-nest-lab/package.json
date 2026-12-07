@@ -1,0 +1,27 @@
+{
+  "name": "fullstack-nest-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WorkspaceHub task API: NestJS 11, Node 24 and persistent SQLite",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "npm run build && npm start",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

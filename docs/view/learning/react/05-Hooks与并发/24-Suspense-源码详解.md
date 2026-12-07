@@ -9,6 +9,10 @@ checkDate: "2026-12-04"
 
 # Suspense 源码详解
 
+<MechanismDiagram id="react-suspense-retry-boundary" title="Suspense：挂起、边界反馈与重试" />
+
+**读图：** 左列是在受支持的数据或代码加载方案下渲染子树，尚未就绪时让最近合适的 Suspense 边界处理等待。右列区分首次 fallback 与过渡中可能保留已有界面的策略。图中错误边限定为客户端渲染或客户端重试仍失败时交给错误边界。流式服务器渲染中的某些子树错误可先输出最近 Suspense 的 fallback，客户端再尝试渲染；不能把服务器首次错误直接等同于最终错误页。普通 Effect 请求仍需自行管理 loading。
+
 > **来源说明**：本页整理自用户提供的本地资料「24. Suspense 源码详解.md」，原写作日期未记录；2026-12-04 仅为导入核对日期。正文保留原有作者口吻、署名、代码及技术图片链接，不代表本站原创。本系列主要讲解 React 18 的内部实现；React 19 的公共 API 与行为请以 [React 学习文档](https://react.dev/learn/) 和 [API 参考](https://react.dev/reference/react) 为准，内部函数、文件位置及调度细节可能已经变化。
 
 **阅读准备**：先完成[入门与组件](../01-入门与组件/index.md)及[知识清单项目](../02-项目实战/index.md)，再带着一个具体问题追踪源码。
@@ -18,6 +22,8 @@ Suspense 是 React 提供的组件，用于处理异步数据加载和代码分�
 Suspense 的核心实现基于异常捕获机制。当子组件需要等待某些异步操作时，会抛出一个 Promise，Suspense 捕获这个 Promise 并显示 fallback UI。等 Promise 完成后，Suspense 会重新渲染子组件，展示真实内容。这种设计巧妙地利用了 JavaScript 的异常处理机制，实现了控制流的转移，避免了复杂的状态管理。
 
 Suspense 的使用非常简单，只需要将异步组件包裹在 Suspense 中，并提供 fallback 属性指定加载时显示的 UI。下面是一个简单的使用示例：
+
+> **版本校注（2026-12-07）**：下例的 `use(promise)` 属于 React 19 的公开 API；本系列追踪的 React 18.2 稳定版不能直接照此运行。React 19 示例需从 `react` 显式导入 `use` 与 `Suspense`，并保持被读取 Promise 的身份稳定。若继续阅读 React 18.2 源码，可用该版本支持的 `lazy` 代码分割或兼容的数据框架观察挂起与重试，不要自行补一个同名 `use` 假装获得该 API。相关规则见 [React use 参考](https://react.dev/reference/react/use)。
 
 ```js
 // Test.js

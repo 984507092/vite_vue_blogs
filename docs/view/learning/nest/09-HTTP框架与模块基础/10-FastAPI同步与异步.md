@@ -13,6 +13,10 @@ sources:
 
 # FastAPI sync def 与 async def：调度与阻塞边界
 
+<MechanismDiagram id="python-asgi-request-lifecycle" title="ASGI HTTP：scope、receive 和 send 连接应用与服务器" />
+
+**读图：** 服务器解析连接与 HTTP，为一次请求创建 scope 并调用 ASGI 应用；应用通过 receive 取得可能分块的正文事件，经路由、解析校验和依赖处理进入 endpoint，再用 send 发出响应开始与正文。右列断开是单独事件，长任务还要由应用传播取消并清理。箭头表示协议事件交接，不是一次 receive 就有完整 JSON；HTTP scope 通常是一条请求，不能把复用连接当共享用户上下文。
+
 ## 要解释的是谁调用函数
 
 前置是 Python 函数、await 和 HTTP。目标不是记住“异步更快”，而是说明函数由 FastAPI 调度时，与在你自己的 async 函数里直接调用时，有什么区别。同步 def 路由由框架放到线程池执行，async def 路由在事件循环中执行；但一个普通辅助函数被你直接调用时，不会仅因为项目使用 FastAPI 就自动获得线程池。

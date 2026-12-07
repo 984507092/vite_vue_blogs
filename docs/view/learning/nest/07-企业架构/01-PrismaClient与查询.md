@@ -11,6 +11,10 @@ sources:
 
 # Prisma Client：从 Schema 生成到受权查询
 
+<MechanismDiagram id="nest-resource-authorization" title="授权链：可信主体、动作策略与资源范围同时成立" />
+
+**读图：** 请求先验证凭证得到可信主体，再确认当前租户成员关系和动作策略；查询时继续把 owner 或 tenant 条件带入数据库。右列拒绝出口分别代表身份无效、动作禁止或资源不在授权范围。箭头表示授权证据的建立顺序，不把客户端 ownerId、角色头或猜到资源 ID 当证据。RBAC 给动作权限，ABAC 还可检查资源状态和关系，缓存与后台任务也必须保留同一范围。
+
 ## 目标与前置
 
 前置SQLite、迁移和Nest provider。本课把原生SQL路线扩展为Prisma路线，理解声明模型、生成客户端、迁移和驱动适配器各自职责。ORM提供类型化查询与映射，不自动解决权限、事务边界或数据库性能。原知识库仍保留已验证node:sqlite实现，本课在下载包labs/prisma独立子项目练习，不改主项目依赖。

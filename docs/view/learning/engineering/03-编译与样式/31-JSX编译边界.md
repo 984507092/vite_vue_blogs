@@ -13,6 +13,10 @@ sources:
 
 # JSX编译边界：语法变换与运行时调用
 
+<MechanismDiagram id="engineering-ast-transform-boundaries" title="源码转换：AST、生成与独立检查" />
+
+**读图：** 左列按解析、访问转换、生成和运行组成语法处理链，Source Map把生成位置连接回源码。右列是独立检查路径：类型检查可以拒绝语法合法但类型错误的程序，运行时解析再验证外部未知输入。横向虚线表示同一项目需要额外检查，不表示Babel、SWC或Oxc默认替你运行完整TypeScript检查器。
+
 ## 尖括号不是浏览器原生执行语法
 
 前置是AST和TypeScript转换。JSX把界面描述写成语法结构，编译器再生成函数调用或相应runtime入口。浏览器直接执行普通JS通常不认识未转换JSX，因此需要构建处理。JSX不是HTML字符串拼接，也不自动创建DOM；生成调用由所选运行时解释，React与其他库可以有不同约定。

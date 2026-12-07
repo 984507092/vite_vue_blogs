@@ -11,6 +11,10 @@ sources:
 
 # 认识 Node.js：把 JavaScript 带到服务器
 
+<MechanismDiagram id="node-runtime" title="Node 主线程与异步工作的分工" />
+
+**读图：** 从入口沿左侧看：同步 JavaScript 必须先让出调用栈，宿主才有机会执行后续检查点和已就绪的回调。右侧表示文件等线程池工作或网络就绪通知，不表示把任意 JavaScript 回调丢进线程池。V8 负责执行语言，libuv 与操作系统负责不同 I/O 路径；主线程中长时间计算会推迟其他回调，即使服务已经使用异步 API。
+
 ## 这节课要完成什么
 
 前置只需要会写变量、函数和数组。本课结束时，你能在终端确认 Node 版本，解释为什么浏览器代码不能原样搬到服务器，并独立运行一个文件。整条路线固定 **Node 24 LTS + JavaScript ES modules**，TypeScript 留到 NestJS 路线。

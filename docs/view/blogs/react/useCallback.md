@@ -1,5 +1,9 @@
 # useCallback
 
+<MechanismDiagram id="react-memo-dependency-cache" title="memo与Hook缓存：身份、依赖和重新计算" />
+
+**读图：** 左列是 useMemo/useCallback 的依赖比较：React 按 Object.is 逐项比较本轮与前轮依赖，相同时可复用之前的值或函数身份，变化时重新计算或采用本轮函数。右列是 memo 组件的 props 比较，它与 Hook 缓存不是同一个缓存入口；组件自身状态和消费的 Context 仍能触发更新。遗漏依赖会让旧闭包被继续使用，增加缓存本身也有比较和保留成本。正确性不应依赖这些性能缓存永远不被丢弃。
+
 useCallback 用于优化性能，返回一个记忆化的回调函数，可以减少不必要的重新渲染，也就是说它是用于缓存组件内的函数，避免函数的重复创建。
 
 ## 为什么需要useCallback

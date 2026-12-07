@@ -11,6 +11,10 @@ sources:
 
 # 项目HTTP：会话、CRUD与跨用户验证
 
+<MechanismDiagram id="nextjs-action-security" title="Server Action的重新授权与变更" />
+
+**读图：** 每次Action先读取当前会话，再检查可信Origin、字段与资源归属；仓库在变更边界比较revision，成功提交后再失效和跳转。预期校验或冲突返回表单错误，保留用户输入；不能在catch里吞掉redirect控制流。pending和确认弹窗改善交互，但不能替代服务器拒绝。
+
 真实Next页面可用后，还需要直接HTTP验证协议，否则菜单没显示可能掩盖API越权。前置是Route Handler、会话和仓库。本课运行独立HTTP验收，明确每个请求的预期状态、数据关联和清理范围，不操作用户已有笔记。
 
 ## 脚本针对真实框架入口

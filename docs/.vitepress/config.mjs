@@ -9,7 +9,7 @@ export default defineConfig({
   lang: 'zh-CN',
   base: '/vite_vue_blogs/',
   title: '鹤鸣的数字花园',
-  description: '按前端、后端与运维整理学习和实践，每阶段、每知识点独立成文，从基础走到项目。',
+  description: '按前端、后端、运维与全栈整理学习和实践，每阶段、每知识点独立成文，从基础走到项目。',
   head: [['link', { rel: 'icon', href: '/vite_vue_blogs/logo.png' }]],
   lastUpdated: true,
   cacheDir: fileURLToPath(new URL('../../.design/vite-cache', import.meta.url)),

@@ -12,6 +12,10 @@ sources:
 
 # track：依赖收集与 Effect 清理
 
+<MechanismDiagram id="vue-effect-branch-cleanup" title="响应式分支：正向依赖与反向清理" />
+
+**读图：** 左侧是副作用执行与读取：当前活动 effect 只订阅本轮实际访问的目标和键。右侧反向保存 effect 曾加入的依赖集合，重跑前清理旧关联，再依据新分支重建；stop 则切断订阅并按约定停止后续自动执行。嵌套 effect 必须恢复上一层活动上下文，异常也要走 finally。图对应教学实现的清理模型，当前 Vue 内部可能通过版本化链等结构维护同样目标，不能把某一种容器形状当作稳定公共 API。
+
 ## 目标与前置
 
 建立 target-key-effect 关系，理解动态分支和嵌套副作用。

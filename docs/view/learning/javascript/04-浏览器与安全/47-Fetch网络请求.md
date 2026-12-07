@@ -11,6 +11,10 @@ sources:
 
 # Fetch：HTTP成功、响应体与跨域
 
+<MechanismDiagram id="browser-fetch-response-boundaries" title="Fetch：请求完成、HTTP状态与响应体" />
+
+**读图：** 左列按调用方真实等待的步骤展开：fetch 得到 Response 后仍需判断 HTTP 状态，再读取响应体并做结构校验。HTTP 404 通常不会让 fetch 自身拒绝；取消、网络失败和浏览器策略限制则可能使其拒绝。右列是跨源访问的浏览器边界，某些请求先进行预检，未通过时业务请求可能尚未发送；也可能请求已发出但响应不可读。因此 CORS 错误不能证明服务端没有产生副作用。
+
 fetch收到404为什么没有进入catch？网络请求有传输成功与HTTP业务状态两层，前置是Promise和JSON。本课讲Response、一次性响应体与跨域，后面手写封装会落实超时和大小限制。
 
 ## fetch返回什么

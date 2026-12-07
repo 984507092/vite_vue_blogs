@@ -5,6 +5,10 @@ description: 逐步理解rest 剩余参数，运行完整例子并分析反例�
 
 # rest 剩余参数
 
+<MechanismDiagram id="es6-call-receiver-and-lexical-this" title="函数调用：动态接收者与词法this" />
+
+**读图：** 左列是普通方法由调用方式取得接收者，再由Reflect.apply显式转发；右列是箭头在定义时取得外层this，call与bind不能改写该来源。两列是对照，不是箭头从普通方法自动转换而来。rest收集参数只处理实参列表，不自动保留this和返回契约。
+
 ## 收集调用时剩余的实参
 
 函数参数中的 ...values 把剩余实参收集成真正数组。它与 arguments 类数组不同，可以直接 map、filter 和 reduce，也只包含指定位置之后的参数。rest 必须位于参数列表最后；把它放在中间并期待解析器猜边界不符合语法。

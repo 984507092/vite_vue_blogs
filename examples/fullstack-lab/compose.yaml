@@ -1,0 +1,29 @@
+name: workspacehub-fullstack-lab
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: workspacehub
+      POSTGRES_PASSWORD: learning-only
+      POSTGRES_DB: workspacehub_lab
+    ports: ['127.0.0.1:55432:5432']
+    volumes: ['workspacehub_data:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U workspacehub -d workspacehub_lab']
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  api:
+    build: .
+    profiles: ['container-api']
+    environment:
+      DATABASE_URL: postgres://workspacehub:learning-only@db:5432/workspacehub_lab
+      DEMO_TOKEN_ALICE: ${DEMO_TOKEN_ALICE:?Set DEMO_TOKEN_ALICE in .env}
+      DEMO_TOKEN_BOB: ${DEMO_TOKEN_BOB:?Set DEMO_TOKEN_BOB in .env}
+      HOST: 0.0.0.0
+      BUILD_ID: ${BUILD_ID:-development}
+    ports: ['127.0.0.1:3100:3100']
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  workspacehub_data:

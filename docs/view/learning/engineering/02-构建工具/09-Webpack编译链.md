@@ -12,9 +12,13 @@ sources:
 
 <MechanismDiagram id="engineering-webpack-lifecycle" title="Webpack：资源转换与编译生命周期" />
 
-**读图：**左列描述一次构建从配置到输出，compiler创建本轮compilation，模块图构建后进入资源生成与写盘。右列给出两类扩展入口：Loader针对匹配资源转换内容，Plugin在钩子阶段观察或改变本轮结果。箭头是职责连接，不表示所有模块严格串行；完成时必须检查诊断并关闭资源，不能只看旧输出存在。
+**读图：** 左列描述一次构建从配置到输出，compiler创建本轮compilation，模块图构建后进入资源生成与写盘。右列给出两类扩展入口：Loader针对匹配资源转换内容，Plugin在钩子阶段观察或改变本轮结果。箭头是职责连接，不表示所有模块严格串行；完成时必须检查诊断并关闭资源，不能只看旧输出存在。
 
 # Webpack编译链：从入口到产物
+
+<MechanismDiagram id="engineering-plugin-completion-contract" title="插件钩子：一次构建与异步完成契约" />
+
+**读图：** 左列从长生命周期 Compiler 进入每轮 Compilation，插件要在正确生命周期登记和读取本轮资产，不能把上轮结果误当作新一轮状态。右列比较同步、callback与Promise钩子的完成方式：tapAsync必须正确调用完成回调，tapPromise必须交付会正确结算的Promise；异步任务不返回就可能让构建过早结束或永久等待。错误也要走该钩子的失败出口，不能只写日志并继续发布错误产物。
 
 ## 先建立完整路径
 

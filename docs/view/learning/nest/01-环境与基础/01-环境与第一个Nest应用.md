@@ -11,6 +11,10 @@ sources:
 
 # 环境与第一个 Nest 应用
 
+<MechanismDiagram id="nest-application-lifecycle" title="应用生命周期：初始化、接入、排空与资源释放" />
+
+**读图：** 左列从解析提供者、等待初始化到应用启动，再进入监听接入。右列由主动 close 或已启用的关停信号触发：先停止接收新工作并通知长任务，在预算内排空，再按依赖释放资源。箭头表示应满足的生命周期依赖，不把所有钩子误画成固定业务顺序；同模块内和跨模块钩子的精确顺序需依当前框架契约，业务仍须跟踪自己的任务。
+
 ## 目标、前置与版本
 
 先会JavaScript函数、模块、Promise和HTTP；未接触后端可先走Node路线。本课启动最小Nest应用，知道TypeScript要先编译，Controller处理路由，Module让框架发现组件。

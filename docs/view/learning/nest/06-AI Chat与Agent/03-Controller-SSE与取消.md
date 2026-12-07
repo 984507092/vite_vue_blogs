@@ -12,6 +12,10 @@ sources:
 
 # Controller SSE 与取消
 
+<MechanismDiagram id="backend-cancel-propagation" title="取消与流终态：信号必须到达实际工作" />
+
+**读图：** 左列展示客户端断开或总截止汇成一次取消，信号继续传给真实 fetch、流读取或协作任务。正常完成才进入成功提交；右列的取消与错误路径负责中止读取、移除监听和释放锁。箭头表示控制传播，不代表远程服务已回滚。已发送 HTTP 头后不能改写状态码；SSE 必须区分完成、错误、取消与无终态的 EOF。
+
 ## 目标、前置与框架选择
 
 前置是ChatService、Interceptor与Filter。本课实现POST SSE，而不是把Observable返回值随意交给普通JSON包装。Nest提供@Sse适合常见事件流；本例需要POST正文、应用Authorization和细致背压/取消，选择@Post配@Res手动控制响应。这个选择带来责任：必须正确end、处理中途异常与客户端断开。

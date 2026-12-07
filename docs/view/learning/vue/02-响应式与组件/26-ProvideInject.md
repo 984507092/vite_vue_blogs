@@ -12,6 +12,10 @@ sources:
 
 # provide 与 inject：依赖注入和所有权
 
+<MechanismDiagram id="vue-injection-component-tree" title="Vue注入：沿组件树找最近提供者" />
+
+**读图：** 左列在组件祖先链上按同一个键寻找最近提供者，内层 provide 会遮蔽外层同键服务；找不到时才按接口决定默认值或明确失败。右列对比 DOM 放置：Teleport 改变渲染节点的位置，却不把组件改挂到另一个提供者下。provide普通值不会自动变成响应式，提供ref或reactive才保留对应追踪关系；所有权可通过readonly读值和动作接口表达，不能把注入当作保密与授权边界。
+
 ## 目标与前置
 
 在深层组件传递受控依赖，避免无限 props 与隐式全局可写状态。

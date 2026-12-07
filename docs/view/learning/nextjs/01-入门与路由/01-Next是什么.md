@@ -11,6 +11,10 @@ sources:
 
 # Next.js是什么：React应用的运行框架
 
+<MechanismDiagram id="nextjs-rsc-hydration" title="Next 的服务器组件与客户端水合" />
+
+**读图：** 服务器执行 Server 组件并组织 RSC 输出，首次访问再生成初始 HTML。浏览器显示 HTML，加载 Client 组件代码后水合交互；Server 组件的数据访问源码不因此在浏览器重跑。后续软导航可获取新的 RSC 输出并复用共享布局。跨边界的 props 和渲染内容仍对用户可见，不能因为来源是服务器就发送秘密。
+
 一个React页面可以显示笔记，但URL如何映射页面、服务器怎样取得数据、HTML由谁生成、修改后如何刷新？这些问题属于应用框架，而不仅是组件库。前置是JavaScript模块和React组件。本课先建立运行地图，避免把Next.js理解为“React加几个路由方法”，也不要求已经会Node服务。
 
 ## React、框架与宿主各负责什么

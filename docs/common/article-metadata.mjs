@@ -2,8 +2,9 @@ import { findLearningPath, formatStageTitle, getLearningStage, getLearningStageR
 import { resolveLearningConcepts } from './learning-concepts.mjs';
 
 export const articleCategories = [
+  { id: 'fullstack', title: '全栈开发', description: '从零到项目，贯穿四种能力与 Node.js、NestJS、Python 后端路线，独立详解数据并发、系统设计与运维机制。' },
   { id: 'javascript', title: 'JavaScript 与浏览器', description: 'JavaScript、CSS、浏览器原理与设计模式，串起前端开发的基础知识。' },
-  { id: 'es6', title: 'ES6 · ES2015', description: '逐个掌握 ES2015 作用域、函数、集合、迭代、代理与模块特性。' },
+  { id: 'es6', title: 'ES6 与现代 JavaScript', description: '语言扩展、解构、对象方法、类与模块、装饰器、函数式和二进制，逐点讲清原理与标准状态。' },
   { id: 'promise', title: 'Promise 与 Promise A+', description: '异步结果、链式调用、组合并发、A+ 规范与完整手写实现。' },
   { id: 'typescript', title: 'TypeScript', description: '类型基础、接口、泛型与类型练习，在实践中理解类型系统。' },
   { id: 'vue', title: 'Vue', description: '组合式 API、响应式原理、源码与路由实践，建立完整的 Vue 知识体系。' },
@@ -221,7 +222,8 @@ export function findArticleCategory(sourcePath) {
 
 export function isListedArticle(sourcePath) {
   const articleId = normalizeArticleId(sourcePath);
-  return Boolean(findArticleCategory(articleId)) && !/(?:^|\/)(?:index|README)$/i.test(articleId) && !exampleArticleIds.has(articleId) && !duplicateArticleIds.has(articleId);
+  const legacyNodeRedirect = /^view\/learning\/fullstack\/04-后端服务开发\/(?:0[1-9]|10)-[^/]+$/.test(articleId);
+  return Boolean(findArticleCategory(articleId)) && !legacyNodeRedirect && !/(?:^|\/)(?:index|README)$/i.test(articleId) && !exampleArticleIds.has(articleId) && !duplicateArticleIds.has(articleId);
 }
 
 function plainText(value) {
