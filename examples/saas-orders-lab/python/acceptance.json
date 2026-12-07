@@ -13,13 +13,15 @@
   },
   "checks": [
     {"command": "uv sync --frozen --python 3.14", "exitCode": 0},
-    {"command": "uv run --frozen python -m pytest -q", "exitCode": 0, "passed": 25, "failed": 0, "seconds": 71.67, "transport": "real Uvicorn TCP on random loopback ports; no TestClient or ASGITransport", "newRegressionCoverage": ["Correct HMAC with UTF-16/UTF-32 header or payload rejected with 401 (four cases)", "Same payment with different events has one domain effect", "Payment cannot be reassigned across tenant, order or amount", "Second capture for one order rejected with 409; no multi-payment compensation implemented"]},
-    {"command": "uv run --frozen python -m compileall -q app tests", "exitCode": 0},
+    {"command": "uv run --frozen python -m pytest -q", "exitCode": 0, "passed": 40, "failed": 0, "seconds": 130.98, "transport": "real Uvicorn TCP on random loopback ports; no TestClient or ASGITransport", "coverage": ["Original 25 order, strict UTF-8 JWT, payment/capture, transaction and concurrency cases retained", "15 login cases cover public route, credential failure, schema, JSON/body limit, 600-second token and orders", "Independent random password salts; repeated init preserves hashes, membership and stock", "Missing local credential file does not silently reset existing hashes", "Five-failure window and two in-flight verifications bounded; controlled clock verifies recovery", "Unknown account, wrong nonempty password and inactive user have the same 401 response"]},
+    {"command": "uv run --frozen python -m compileall -q app lesson_login tests", "exitCode": 0},
     {"command": "uv lock --check", "exitCode": 0},
     {"scope": "Four offline Python lesson blocks (02..05) executed verbatim after the fixes in isolated project interpreter with UTF-8 stdin", "passed": 4, "failed": 0},
     {"scope": "Lesson 01 exact HTTP client block against isolated CLI-started factory server on 3522", "exitCode": 0},
-    {"scope": "Seven Markdown pages rendered and Vue SFC parsed", "parseErrors": 0, "localLinks": 28, "pendingRootArtifactsAtCheck": ["../index.md (root-owned course index)", "/learning/saas-orders-lab.zip (root-owned unified package)"]},
-    {"scope": "Three diagram definitions syntax, grid, edge and document targets", "passed": true}
+    {"scope": "Eight Markdown pages rendered and Vue SFC compiled; local link targets checked", "parseErrors": 0, "localLinks": 36, "missingLocalTargets": 0},
+    {"scope": "Three diagram definitions syntax, grid, edge and document targets", "passed": true},
+    {"command": "node --check client.mjs", "exitCode": 0},
+    {"scope": "First login HTTP failure test run before implementation", "observedFailure": "404/404 instead of required credential-failure 401/401", "exitCode": 1, "expectedRedPhase": true}
   ],
   "liveCliAcceptance": {
     "isolatedTemporaryState": true,
@@ -43,8 +45,42 @@
     "temporaryStateRemoved": true,
     "counts": {"payment_events": 5, "payment_captures": 2, "audit_events": 6, "outbox": 6}
   },
+  "loginAcceptance": {
+    "port": 3522,
+    "verificationScriptExitCode": 0,
+    "isolatedTemporaryState": true,
+    "minimalEntry": {
+      "entry": "lesson_login.main:create_app --factory",
+      "loginHttpStatus": 200,
+      "incorrectNonemptyPasswordHttpStatus": 401,
+      "invalidBodyHttpStatus": 422,
+      "ordersHttpStatus": 404,
+      "serverExitCodeAfterWindowsCtrlBreak": 3,
+      "stderrCharacters": 0
+    },
+    "fullEntry": {
+      "entry": "app.main:from_environment --factory",
+      "powershell7LoginHttpStatus": 200,
+      "expiresIn": 600,
+      "initialOrderCount": 0,
+      "createOrderHttpStatus": 201,
+      "incorrectNonemptyPasswordHttpStatus": 401,
+      "incorrectPasswordCode": "INVALID_CREDENTIALS",
+      "node24ClientExitCode": 0,
+      "node24LoginHttpStatus": 200,
+      "node24OrdersHttpStatus": 200,
+      "node24ObservedOrderCount": 1,
+      "passwordAndTokenNotPrinted": true,
+      "serverExitCodeAfterWindowsCtrlBreak": 3,
+      "stderrCharacters": 0
+    },
+    "portReleased": true,
+    "temporaryStateRemoved": true,
+    "scope": "Local account/password verification and token-to-orders on real loopback HTTP; no browser CORS, public TLS or real IdP acceptance"
+  },
   "evidenceBoundaries": [
-    "Fixture HS256 tokens implement signature and temporal checks; no real IdP or OIDC/JWKS login was integrated.",
+    "Local salted-scrypt password login issues 600-second fixture HS256 tokens; no registration, password recovery, real IdP or OIDC/JWKS login was integrated.",
+    "Login failure and concurrency limits are bounded per application process, not distributed anti-abuse policy; restarts and multiple workers have separate budgets.",
     "SQLite BEGIN IMMEDIATE and conditional updates verified; no PostgreSQL row-lock or production load test.",
     "Outbox records are committed but not published; no real Redis, MQ, payment or refund network integration.",
     "The fixture supports a single capture per order, with independent event/payment identities; another real capture returns 409, and multi-payment accounting or compensation is not implemented.",

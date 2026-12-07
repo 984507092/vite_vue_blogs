@@ -1,0 +1,41 @@
+const base='view/learning/backend-business/';
+export const loginDiagrams = [
+  {
+    id:'login-route-dispatch',
+    title:'写一条接口：地址、路由、处理函数与响应',
+    description:'方法和路径决定执行哪个函数；函数内部才处理登录业务。',
+    reading:'左上客户端把POST、路径、JSON正文发送到监听端口。路由用方法与最终路径匹配handler，随后校验正文、调用Service并返回HTTP响应。右列解释框架前缀怎样组成最终URL，以及为什么地址栏GET不会进入POST处理函数。路由注册不是密码验证，启动端口也不是接口路径。',
+    notes:['文档4186与API的3520/3521/3522是不同服务，不能混用。','Node原生手动判断；Nest Controller加方法路径；FastAPI Router需include。'],
+    nodes:[
+      {id:'client',column:0,row:0,label:'客户端发送请求',detail:'POST + URL + JSON账号密码'},
+      {id:'server',column:0,row:1,label:'监听端口的HTTP服务',detail:'Node3520 / Nest3521 / Py3522'},
+      {id:'route',column:0,row:2,label:'匹配方法与最终路径',detail:'POST /api/v1/auth/login'},
+      {id:'prefix',column:1,row:1,label:'前缀 + 方法路径',detail:'/api/v1/auth + /login'},
+      {id:'wrong',column:1,row:2,label:'GET或不同路径',detail:'不能执行这条POST处理器',tone:'warn'},
+      {id:'handler',column:0,row:3,label:'handler解析与校验',detail:'从body取username/password'},
+      {id:'service',column:0,row:4,label:'Service验证登录',detail:'查账号、验密码后签Token'},
+      {id:'response',column:0,row:5,label:'返回HTTP响应',detail:'200 + JSON 或明确错误码'},
+    ],
+    edges:[{from:'client',to:'server'},{from:'server',to:'route'},{from:'prefix',to:'route',label:'组成URL'},{from:'route',to:'wrong',label:'不匹配',dashed:true},{from:'route',to:'handler'},{from:'handler',to:'service'},{from:'service',to:'response'}],
+    docs:[base+'01-业务与接口设计/00-第一个接口与路由入门.md'],
+  },
+  {
+    id:'login-credentials-flow',
+    title:'login接口：账号密码到可调用API的Token',
+    description:'登录本身是公共入口；拿到Token后才访问受保护订单。',
+    reading:'先精确匹配公共POST登录路由，不要求已有Bearer或租户头。输入通过字段、正文和资源预算后，服务端读取本机账号散列，以scrypt校验密码；未知账号与错误密码统一401，成功才签发600秒Token。客户端下一次调用订单时加Bearer与租户选择，成员关系和操作权限仍由后端检查。密码散列不随响应返回，Token也不证明任意租户资格。',
+    notes:['教学账号由本机初始化生成，未配置时不启用通用默认密码。','本图不表示已实现注册、刷新Token、SSO或完整生产账号管理。'],
+    nodes:[
+      {id:'login',column:0,row:0,label:'POST /api/v1/auth/login',detail:'JSON：username与password'},
+      {id:'input',column:0,row:1,label:'公共路由与输入门禁',detail:'精确方法路径、大小、限流'},
+      {id:'stored',column:1,row:1,label:'服务端本机账号存储',detail:'随机salt + scrypt散列'},
+      {id:'verify',column:0,row:2,label:'Service查询并验证密码',detail:'不信客户端role或userId'},
+      {id:'denied',column:1,row:2,label:'未知账号 / 错密码',detail:'相同401；不返回账号细节',tone:'warn'},
+      {id:'token',column:0,row:3,label:'签发600秒accessToken',detail:'200 data：Bearer与用户id'},
+      {id:'next',column:0,row:4,label:'客户端发送下一次请求',detail:'Bearer Token + X-Tenant-Id'},
+      {id:'orders',column:0,row:5,label:'受保护订单接口',detail:'验Token、成员、权限与归属'},
+    ],
+    edges:[{from:'login',to:'input'},{from:'input',to:'verify'},{from:'stored',to:'verify',label:'读取散列'},{from:'verify',to:'denied',label:'失败',dashed:true},{from:'verify',to:'token',label:'验证成功'},{from:'token',to:'next'},{from:'next',to:'orders'}],
+    docs:[base+'02-Node接口实战/00-从零编写login接口.md',base+'03-NestJS接口实战/00-从零编写login接口.md',base+'04-Python接口实战/00-从零编写login接口.md'],
+  },
+];

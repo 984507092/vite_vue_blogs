@@ -2,7 +2,7 @@
 
 使用 Vue 3 与 VitePress 搭建的个人知识库，按计算机基础、前端、后端、运维与独立全栈路线组织学习和实践。学习路线采用“方向 → 技术课程 → 阶段文件夹 → 独立知识点文件”，从基础逐步走到项目。
 
-新增[企业后端与 SaaS 订单](docs/view/learning/backend-business/index.md)：45个独立知识点、9个阶段，以Node / NestJS / Python接口贯通全局Token、SSO、角色/菜单/功能权限、多租户、数据库、订单状态、事务锁、Redis缓存与MQ。三栈源码在 `examples/saas-orders-lab`，发布下载包为 `docs/public/learning/saas-orders-lab.zip`；本地已运行能力与外部集成步骤在课程及验收记录中分别说明。
+新增[企业后端与 SaaS 订单](docs/view/learning/backend-business/index.md)：49个独立知识点、9个阶段，从[第一个login接口与路由](docs/view/learning/backend-business/01-业务与接口设计/00-第一个接口与路由入门.md)开始，以Node / NestJS / Python接口贯通全局Token、SSO、角色/菜单/功能权限、多租户、数据库、订单状态、事务锁、Redis缓存与MQ。三栈源码在 `examples/saas-orders-lab`，发布下载包为 `docs/public/learning/saas-orders-lab.zip`；本地已运行能力与外部集成步骤在课程及验收记录中分别说明。
 
 ## 本地开发
 

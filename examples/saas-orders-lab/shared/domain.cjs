@@ -5,11 +5,13 @@ const path = require('node:path');
 const { fail } = require('./errors.cjs');
 const { assertPermission, principalFromMembership } = require('./auth.cjs');
 const { object, createInput, idempotencyKey, listInput } = require('./validation.cjs');
+const { hashPassword } = require('./password.cjs');
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 function createDomain(file, options = {}) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec(`PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
+    CREATE TABLE IF NOT EXISTS credentials (username TEXT PRIMARY KEY, subject TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, password_hash TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS memberships (subject TEXT NOT NULL, tenant_id TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('buyer','warehouse')), active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)), PRIMARY KEY(subject,tenant_id));
     CREATE TABLE IF NOT EXISTS products (tenant_id TEXT NOT NULL, sku TEXT NOT NULL, price INTEGER NOT NULL CHECK(price>0), stock INTEGER NOT NULL CHECK(stock>=0), PRIMARY KEY(tenant_id,sku));
     CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, owner TEXT NOT NULL, status TEXT NOT NULL, payment_status TEXT NOT NULL, version INTEGER NOT NULL, total INTEGER NOT NULL, items TEXT NOT NULL, created_at TEXT NOT NULL);
@@ -38,6 +40,17 @@ function createDomain(file, options = {}) {
     if (!member) fail(403, 'TENANT_FORBIDDEN', 'Select an allowed X-Tenant-Id');
     return principalFromMembership(sub, tenantId, member.role);
   }
+  function seedCredentials(password) {
+    if (typeof password !== 'string' || password.length < 16 || password.length > 128) throw new Error('LEARNING_LOGIN_PASSWORD must have 16..128 characters; run npm run setup-login locally');
+    const entries = ['buyer-a', 'buyer-b', 'warehouse-a'].filter(username => !getCredential(username)).map(username => ({ username, ...hashPassword(password) }));
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const entry of entries) db.prepare('INSERT OR IGNORE INTO credentials VALUES (?,?,?,?)').run(entry.username, entry.username, entry.salt, entry.passwordHash);
+      db.exec('COMMIT');
+    } catch (error) { db.exec('ROLLBACK'); throw error; }
+  }
+  // Internal credential repository methods: never return these rows from HTTP.
+  function getCredential(username) { return db.prepare('SELECT username,subject,salt,password_hash FROM credentials WHERE username=?').get(username); }
   function authorize(principal, permission) { return assertPermission(resolvePrincipal(principal?.sub, principal?.tenantId), permission); }
   // Trusted administration/test hook; never exposed by either HTTP controller.
   function setMembership(sub, tenantId, active) {
@@ -153,6 +166,6 @@ function createDomain(file, options = {}) {
       audit: db.prepare('SELECT * FROM audit WHERE tenant_id=? ORDER BY id').all(tenant),
       outbox: db.prepare('SELECT * FROM outbox WHERE tenant_id=? ORDER BY rowid').all(tenant) };
   }
-  return { create, createWithOutcome, get, list, command, applyPayment, resolvePrincipal, setMembership, inspect, close: () => db.close() };
+  return { create, createWithOutcome, get, list, command, applyPayment, resolvePrincipal, setMembership, seedCredentials, getCredential, inspect, close: () => db.close() };
 }
 module.exports = { createDomain };

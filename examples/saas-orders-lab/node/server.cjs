@@ -5,8 +5,10 @@ const { verifyBearer, assertPermission, secretValue } = require('../shared/auth.
 const { fail, publicError } = require('../shared/errors.cjs');
 const { commandInput } = require('../shared/validation.cjs');
 const { readJson, BODY_LIMIT } = require('../shared/body.cjs');
-function createServer({ domain, secret, logger = () => {} }) {
+const { createLoginService } = require('../shared/login.cjs');
+function createServer({ domain, secret, learningLoginPassword, logger = () => {} }) {
   secretValue(secret);
+  const loginService = createLoginService({ domain, secret, learningLoginPassword });
   const routes = [
     { method: 'GET', path: /^\/api\/v1\/orders$/, permission: 'orders:read', run: (p, match, url) => domain.list(p, Object.fromEntries(url.searchParams)) },
     { method: 'POST', path: /^\/api\/v1\/orders$/, permission: 'orders:create', body: true, creation: true, run: (p, match, url, body, req) => domain.createWithOutcome(p, body, req.headers['idempotency-key']) },
@@ -24,6 +26,12 @@ function createServer({ domain, secret, logger = () => {} }) {
     try {
       const url = new URL(request.url, 'http://localhost');
       if (request.method === 'GET' && url.pathname === '/health') { send(200, { data: { status: 'ok', implementation: 'node' } }); return; }
+      // Exact public exception: login verifies its own username/password.
+      if (request.method === 'POST' && url.pathname === '/api/v1/auth/login') {
+        const body = await readJson(request);
+        const data = await loginService.login(body, request.socket.remoteAddress);
+        send(200, { data }); return;
+      }
       const principal = domain.resolvePrincipal(verifyBearer(request.headers.authorization, secret), request.headers['x-tenant-id']);
       let matched;
       for (const route of routes) { const match = url.pathname.match(route.path); if (route.method === request.method && match) { matched = { route, match }; break; } }
@@ -45,7 +53,7 @@ function createServer({ domain, secret, logger = () => {} }) {
 if (require.main === module) {
   const secret = secretValue(process.env.TOKEN_SECRET);
   const domain = createDomain(process.env.ORDERS_DB || '.data/orders.sqlite');
-  const server = createServer({ domain, secret, logger: record => console.log(JSON.stringify(record)) });
+  const server = createServer({ domain, secret, learningLoginPassword: process.env.LEARNING_LOGIN_PASSWORD, logger: record => console.log(JSON.stringify(record)) });
   server.listen(Number(process.env.NODE_PORT || 3520), '127.0.0.1', () => console.log('Node orders API listening on http://127.0.0.1:' + server.address().port));
   let stopping = false;
   function stop() { if (stopping) return; stopping = true; server.close(() => { domain.close(); process.exitCode = 0; }); const deadline = setTimeout(() => { server.closeAllConnections(); }, 5000); deadline.unref(); }

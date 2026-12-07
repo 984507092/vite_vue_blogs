@@ -12,29 +12,33 @@
     "defaultTest": {
       "command": "npm test",
       "strictCompilation": "passed",
-      "passed": 25,
+      "passed": 40,
       "failed": 0,
       "auth": 3,
       "domain": 10,
       "nodeHttp": 6,
       "nestHttp": 6,
+      "loginHttpAndPersistence": 12,
+      "minimalLoginHttp": 1,
+      "setupLogin": 1,
+      "routeFirstHttp": 1,
       "concurrency": "serial test runner; one targeted test opens three independent SQLite Worker connections"
     },
     "lessons": {
       "command": "npm run check:lessons",
       "executedJavaScriptBlocks": 10,
-      "exactCompiledOrTestedSourceExcerpts": 10,
+      "exactCompiledOrTestedSourceExcerpts": 18,
       "passed": true
     },
     "cli": {
       "command": "npm run smoke:cli",
       "passed": true,
       "implementations": ["node", "nest"],
-      "coverage": ["actual child-process startup", "setup does not overwrite existing env", "token issuer CLI", "create and replay through HTTP", "trusted payment adapter", "warehouse ship", "buyer receive", "payment CLI duplicate callback", "HTTP 200 original snapshot after payment"]
+      "coverage": ["actual child-process startup", "setup does not overwrite existing env", "password login client gets Bearer and reads orders", "token issuer CLI", "create and replay through HTTP", "trusted payment adapter", "warehouse ship", "buyer receive", "payment CLI duplicate callback", "HTTP 200 original snapshot after payment"]
     },
     "documentation": {
-      "markdownVuePages": 12,
-      "localLinks": 61,
+      "markdownVuePages": 14,
+      "localLinks": 78,
       "diagramDefinitions": 4,
       "diagramStructureAndTargetFiles": "passed",
       "proseHanCharactersExcludingCodeAndFrontmatter": {
@@ -44,6 +48,11 @@
     }
   },
   "regressions": [
+    "POST login is public without Bearer/tenant; password validation is required before token issuance; returned token can read protected orders",
+    "unknown username and wrong password share 401; strict login whitelist is 422; missing configuration is 503; bounded failures/concurrency return 429",
+    "credential rows contain separate random salts and scrypt hashes; existing credentials remain unchanged across restart/config changes",
+    "setup creates random local login password; setup-login only appends missing setting, preserves old env and never prints the password",
+    "complete minimal Node login entry and actual Node24 client are verified over real HTTP",
     "missing/expired/tampered Bearer; wrong algorithm/issuer/audience/subject type; correctly signed malformed UTF-8 claims",
     "SQLite membership revocation overrides old token and old principal; forged role cannot gain warehouse permission",
     "tenant/owner scope on lists, reads and commands; route permissions differ from business state conflicts",

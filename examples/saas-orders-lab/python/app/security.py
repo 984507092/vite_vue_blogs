@@ -39,7 +39,7 @@ def _object(pairs):
 
 def issue_token(subject: str, secret: bytes, *, now: int | None = None, ttl: int = 900,
                 audience: str = AUDIENCE) -> str:
-    """Trusted local fixture issuer. No public login/issuance endpoint exists."""
+    """Local fixture issuer used by the trusted CLI and password-verified login."""
     if len(secret) < 32 or not re.fullmatch(r"[a-z0-9-]{1,64}", subject):
         raise ValueError("invalid signing configuration or subject")
     issued = int(time.time()) if now is None else now

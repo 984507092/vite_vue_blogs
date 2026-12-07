@@ -2,15 +2,15 @@
   "date": "2026-12-07",
   "scope": "docs/**/*.md excluding .vitepress, public and node_modules",
   "method": "Full-text inventory and per-file teaching decisions, followed by targeted mechanism authoring and review; a structural record is not a claim of exhaustive technical proof.",
-  "totalPages": 1376,
+  "totalPages": 1380,
   "counts": {
-    "diagram": 721,
+    "diagram": 725,
     "index": 174,
     "existing-visual": 179,
     "code-or-table": 302
   },
-  "diagrams": 279,
-  "embeddedPages": 889,
+  "diagrams": 281,
+  "embeddedPages": 893,
   "files": [
     {
       "path": "guide/compiler-and-runtime.md",
@@ -2244,6 +2244,17 @@
       "title": "AI 从零到知识库应用：40个独立知识点"
     },
     {
+      "path": "view/learning/backend-business/01-业务与接口设计/00-第一个接口与路由入门.md",
+      "decision": "diagram",
+      "reason": "第一次写接口需要把客户端URL、方法路径分发、handler、Service及响应连成可见过程，配合三栈路由代码和参数表解释。",
+      "diagramIds": [
+        "login-route-dispatch"
+      ],
+      "imageTargets": [],
+      "sha256": "b745259503a131a5f411e565864f54d587c69166884ed8565f3d5b3b669d6a29",
+      "title": "第一个接口与路由：从login请求开始"
+    },
+    {
       "path": "view/learning/backend-business/01-业务与接口设计/01-订单业务边界与领域模型.md",
       "decision": "diagram",
       "reason": "该页涉及执行顺序、数据关系或故障竞态，需要机制图配合SQL与实例解释。",
@@ -2262,7 +2273,7 @@
         "saas-request-boundaries"
       ],
       "imageTargets": [],
-      "sha256": "80620880ac51f6a1c8e7e26ae3ca3f4069d526b9bc8912b5d80336c6c0836434",
+      "sha256": "3d93b1b841334289c599e104fa7b619463f8553b35409e16de85d7035842032c",
       "title": "HTTP接口与路由契约"
     },
     {
@@ -2282,8 +2293,19 @@
       "reason": "阶段顺序以课程链接和验收入口表达，机制在各知识点正文旁说明。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "36bd58ce9868315460a7609d6386ae97c70e732ab751976c4cee776ebc967571",
+      "sha256": "ea588b43e72206d6117c075b0e4fc329bccdfe68f3e28b1ec9c5991309d771a0",
       "title": "业务与接口设计：学习顺序"
+    },
+    {
+      "path": "view/learning/backend-business/02-Node接口实战/00-从零编写login接口.md",
+      "decision": "diagram",
+      "reason": "完整最小原生HTTP路由与共享凭证服务均已逐行核对并通过真实HTTP运行；用凭证流图串起POST、有限JSON、scrypt、token及受保护订单，图不替代完整文件和操作步骤。",
+      "diagramIds": [
+        "login-credentials-flow"
+      ],
+      "imageTargets": [],
+      "sha256": "2031860413f7e2b43446beae5cad5cff4bc6fab6b408244302b2b8ab26085267",
+      "title": "Node：从零编写login接口，第一次把POST请求接起来"
     },
     {
       "path": "view/learning/backend-business/02-Node接口实战/01-原生HTTP路由与协议.md",
@@ -2315,7 +2337,7 @@
         "saas-http-request-boundaries"
       ],
       "imageTargets": [],
-      "sha256": "241acad6268c1c45978e19ceab7a5235202b48c12b72f1266a3a072ff705ac69",
+      "sha256": "1a4bac386cbaf5092f7a60b4b585517ca5ed61ce86d3c3101ae578ec3cf1cc81",
       "title": "全局 Bearer 与租户上下文：先验证身份再选择工作空间"
     },
     {
@@ -2346,8 +2368,19 @@
       "reason": "阶段索引按学习顺序指向五个独立主题，机制图放在正文避免入口重复。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "d0ce8a08dd66739cf5b48469c8894b71c482e9b88955daf47c733b1f745321d4",
+      "sha256": "df2c418445d27ce4e005fb3a9d96b2a3c85a297ee21391fb638c37945b200c93",
       "title": "Node接口实战：从HTTP到订单事务"
+    },
+    {
+      "path": "view/learning/backend-business/03-NestJS接口实战/00-从零编写login接口.md",
+      "decision": "diagram",
+      "reason": "完整Auth DTO/Service/Controller与Module注册片段已编译和运行；凭证流图说明公共登录例外仍需验证密码，随后Bearer请求继续走成员关系和订单授权。",
+      "diagramIds": [
+        "login-credentials-flow"
+      ],
+      "imageTargets": [],
+      "sha256": "63d948300a55cd1a04db7fc7cbb1ae8081723969689416e0c9b31a48b2778ed5",
+      "title": "NestJS：从零编写login接口，把路由连到Service"
     },
     {
       "path": "view/learning/backend-business/03-NestJS接口实战/01-Module与DI共享领域.md",
@@ -2357,7 +2390,7 @@
         "saas-nest-dependency-ownership"
       ],
       "imageTargets": [],
-      "sha256": "870ada8be7da31cd60a604487cc5ba80749e1e991594e50f7e6cca0475253c0d",
+      "sha256": "4d821c884ef52ebd058f851c9a78053f9f6e797db94adf73ab638dfce654ec0e",
       "title": "Module 与 DI：把同一个订单领域接到 NestJS"
     },
     {
@@ -2379,7 +2412,7 @@
         "saas-http-request-boundaries"
       ],
       "imageTargets": [],
-      "sha256": "b314505404b354100429b32c50ecf084750cd7ad0d48acbf129848f89133a948",
+      "sha256": "8e2b541a8ae5a5c690429765a6c40d1d9183a9e74a2d151280dccc42798cc114",
       "title": "全局 Guard 与路由权限：把认证、能力和数据范围串起来"
     },
     {
@@ -2410,8 +2443,19 @@
       "reason": "阶段索引按学习顺序指向五个独立主题，机制图放在正文避免入口重复。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "0bdda45330b1f361d0aec5f456614a49365ad4f0446fe09caabf4db8a15168a2",
+      "sha256": "502b94c5a68c8c35527c39322151348c446a94319964ba76b11ff8130b4b6eed",
       "title": "NestJS接口实战：把框架能力接到同一订单领域"
+    },
+    {
+      "path": "view/learning/backend-business/04-Python接口实战/00-从零编写login接口.md",
+      "decision": "diagram",
+      "reason": "需要明确JSON字段校验、查账号与scrypt验证、成功签发600秒token，以及后续Bearer订单授权是不同关口。统一图辅助解释身份建立；完整main.py、路径计算表、两种客户端和真实TCP失败测试承担逐文件操作，图不替代可运行代码。",
+      "diagramIds": [
+        "login-credentials-flow"
+      ],
+      "imageTargets": [],
+      "sha256": "114eddd0a8e6ae3633e5687dc0ecdf540251d7eda67fa23c8d65a7486ae30f98",
+      "title": "Python：从零编写login接口与注册路由"
     },
     {
       "path": "view/learning/backend-business/04-Python接口实战/01-APIRouter路由与请求校验.md",
@@ -2421,7 +2465,7 @@
         "saas-python-dependency-scope"
       ],
       "imageTargets": [],
-      "sha256": "851a377f1516c23458c900bddf29ff1304ac75cd4e494bc76683b39720189d80",
+      "sha256": "ab968a73b0b8fd7f9f0f7a3defbe5fb00bd1ca92df5af20189258f378ec936e8",
       "title": "APIRouter路由与订单请求校验"
     },
     {
@@ -2432,7 +2476,7 @@
         "saas-python-dependency-scope"
       ],
       "imageTargets": [],
-      "sha256": "2e7d6bc917a85a6f2b8ff11e3a191a98d7b7cbf5ed5e6fe0a3466cee2be4fc7e",
+      "sha256": "452de4290a06d6bdd13779debc89a5bf1423f9148d06631b8996cc60fee471dc",
       "title": "全局Bearer与Depends公共例外"
     },
     {
@@ -2443,7 +2487,7 @@
         "saas-python-dependency-scope"
       ],
       "imageTargets": [],
-      "sha256": "114c017dfb8e6683c6d775ad3648235245add8f52804c39b9979c403347bd1ab",
+      "sha256": "f30f2cfe6dd9f3be114dad9d402768d2ac0b0dff1f80dcf0a4bab7a1fd2a76e3",
       "title": "租户成员与RBAC资源权限"
     },
     {
@@ -2485,7 +2529,7 @@
       "reason": "六个独立点按输入、身份、范围、事务、状态与证据建立先修导航；不在目录用系统图冒充已接通外部服务。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "465b3e7cc049dcd652d5f5efd9d46e6b63c3757fec81d48b75ae44b7926707f8",
+      "sha256": "3cf033df1035b6edebad7709fe60c940ea36111a9474d6a51d6fa87dbe932632",
       "title": "Python SaaS订单接口实战"
     },
     {
@@ -2496,7 +2540,7 @@
         "saas-auth-token-trust-chain"
       ],
       "imageTargets": [],
-      "sha256": "a1d0de466b9467804a0109b27f6b289d527327fc6b3bfe71e6ccfce857978fde",
+      "sha256": "881c12d0bdff665fb21e3d69776e9aca6eebe347952c875285b472a3d57afeb4",
       "title": "认证与会话 Token 生命周期：登录、续期、过期与撤销"
     },
     {
@@ -2796,7 +2840,7 @@
         "saas-order-state-machine"
       ],
       "imageTargets": [],
-      "sha256": "00ea01f6c745d6be429a3a94d3e213987240bb03009b8ba8c51611e7b7dba184",
+      "sha256": "df1666a8b2c9661f9bf72ca204e659e53b8d3a5f9f489a60fa0295249102d9ea",
       "title": "项目运行与三栈验收"
     },
     {
@@ -2825,7 +2869,7 @@
       "reason": "总路线以阶段入口和具体课程链接为主，不用重复所有机制图。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "1f9905076f16f8f96203de72de390b9fe2df439e3968111488b9f43dc4694870",
+      "sha256": "85dc4f1a498a9aa4a8c962ce216b9e7553de955fc9845431ca29442d1cb32646",
       "title": "企业后端与 SaaS 订单：从接口到完整业务"
     },
     {
@@ -9206,7 +9250,7 @@
       "reason": "NestJS 从0到1：知识库、AI与企业架构承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "28013f53f327595d5247ce37ebcd3b701bc59ce7509465618ac78261af977a1e",
+      "sha256": "1e6fbb7e10159f289adae68d1389f00c4ad0fd8373da4e7c784177e520eca099",
       "title": "NestJS 从0到1：知识库、AI与企业架构"
     },
     {
@@ -10407,7 +10451,7 @@
       "reason": "Node.js 从0到1：运行时、API、AI Chat与Agent承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "11a0538337ff5a99c29c02323871f9b6609a8a2df77b19f91542cefd38a6c22d",
+      "sha256": "67ca9b970c57e115f97feabd856181e3de74fc6ce7085f3faa88605373f47a9f",
       "title": "Node.js 从0到1：运行时、API、AI Chat与Agent"
     },
     {
@@ -11868,7 +11912,7 @@
       "reason": "Python 从零到项目承担路线或阶段入口导航；保留课程链接与范围说明，不以总览图替代独立机制课。",
       "diagramIds": [],
       "imageTargets": [],
-      "sha256": "d397f74a6eb912f2bde3d377f558bf10f8ee8a8a327d4ede1cf4d12312143459",
+      "sha256": "629353c8108977e5c840a15b4c2b0a497b99adcc12144c10f5413ba107157ca6",
       "title": "Python 从零到项目"
     },
     {
@@ -15225,10 +15269,12 @@
         "saas-http-request-boundaries",
         "saas-nest-dependency-ownership",
         "saas-create-snapshot-transaction",
-        "saas-http-transaction-error-boundary"
+        "saas-http-transaction-error-boundary",
+        "login-route-dispatch",
+        "login-credentials-flow"
       ],
       "imageTargets": [],
-      "sha256": "94e8c93e87aaaa2096ea9f8ef9579e2a98e355c1d57135f9e5761d4dd377b917",
+      "sha256": "15a8f8f4c37a90a7eb21ef7264a828558e9fbdf69e7f94dc1ca0540beaa7efe4",
       "title": "原理图谱"
     },
     {

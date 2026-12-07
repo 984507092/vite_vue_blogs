@@ -6,6 +6,7 @@
   "engines": { "node": ">=24 <25" },
   "scripts": {
     "setup": "node scripts/init-env.cjs",
+    "setup-login": "node scripts/setup-login.cjs",
     "build": "tsc -p tsconfig.json",
     "start:node": "node --env-file-if-exists=.env node/server.cjs",
     "start:nest": "node --env-file-if-exists=.env dist/main.js",

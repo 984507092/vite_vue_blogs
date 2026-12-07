@@ -1,6 +1,6 @@
 ---
 title: "NestJS接口实战：把框架能力接到同一订单领域"
-description: "五课贯通Module、DI、DTO、全局Guard、Service事务和真实HTTP验收。"
+description: "先写第一个login路由，再贯通Module、DI、DTO、全局Guard、Service事务和真实HTTP验收。"
 track: "backend-business"
 stage: "03-NestJS接口实战"
 order: 0
@@ -12,10 +12,11 @@ sources:
 
 # NestJS接口实战：把框架能力接到同一订单领域
 
-本阶段把框架名词落实到一条订单请求。Module声明对象图，DI提供共享领域和密钥，Guard验证身份/工作空间/能力，Pipe验证DTO，Controller翻译HTTP，Service调用事务领域，Filter输出稳定错误。业务不变量沿用Node阶段，换框架不重新定义谁能发货、库存何时释放。
+第一次写Nest接口先读[从零编写login接口](./00-从零编写login接口.md)：按文件写DTO、AuthService与AuthController，计算完整POST路径，注册Module并公开登录例外，用PowerShell或本机Node fetch拿token读订单。随后五课把框架名词落实到订单请求：Guard验证身份/工作空间/能力，Pipe验证DTO，Controller翻译HTTP，Service调用事务领域，Filter输出稳定错误。
 
 [下载SaaS订单完整实验包](/learning/saas-orders-lab.zip)。基线Node24、TS5.9.3、Nest11.2.12。包根目录执行 `npm ci --ignore-scripts`、`npm run setup`、`npm run build`、`npm test`，再 `npm run start:nest`；默认3521，Node默认3520。两套入口可共享同一SQLite文件，独立数据实验则使用不同ORDERS_DB。
 
+0. [NestJS：从零编写login接口](./00-从零编写login接口.md)
 1. [Module 与 DI](./01-Module与DI共享领域.md)
 2. [DTO 与全局验证](./02-DTO与全局验证.md)
 3. [全局 Guard 与路由权限](./03-全局Guard与路由权限.md)

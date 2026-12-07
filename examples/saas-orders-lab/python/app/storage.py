@@ -7,6 +7,9 @@ import sqlite3
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS tenants(id TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, active INTEGER NOT NULL CHECK(active IN (0,1)));
+CREATE TABLE IF NOT EXISTS login_credentials(
+  user_id TEXT PRIMARY KEY REFERENCES users(id), username TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS memberships(
   tenant_id TEXT NOT NULL REFERENCES tenants(id), user_id TEXT NOT NULL REFERENCES users(id),
   role TEXT NOT NULL CHECK(role IN ('buyer','warehouse')), PRIMARY KEY(tenant_id,user_id));

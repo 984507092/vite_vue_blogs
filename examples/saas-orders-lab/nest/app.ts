@@ -5,14 +5,18 @@ import { IsArray, ArrayMinSize, ArrayMaxSize, IsInt, Min, Max, IsString, Matches
 import { Type } from 'class-transformer';
 import type { Request, Response } from 'express';
 import { randomUUID } from 'node:crypto';
+import { AuthController, AuthService, LOGIN } from './auth';
 const { verifyBearer, assertPermission, secretValue } = require('../shared/auth.cjs');
 const { AppError, publicError, fail } = require('../shared/errors.cjs');
 const { createDomain } = require('../shared/domain.cjs');
 const { readJson } = require('../shared/body.cjs');
+const { createLoginService } = require('../shared/login.cjs');
 type Principal = { sub: string; tenantId: string; role: string; permissions: string[] };
 type ScopedRequest = Request & { principal: Principal };
 type Domain = {
   resolvePrincipal(sub: string, tenantId: unknown): Principal;
+  seedCredentials(password: string): void;
+  getCredential(username: string): unknown;
   create(principal: Principal, body: unknown, key: unknown): unknown;
   createWithOutcome(principal: Principal, body: unknown, key: unknown): { order: unknown; replayed: boolean };
   list(principal: Principal, query: unknown): unknown;
@@ -20,7 +24,7 @@ type Domain = {
   command(principal: Principal, id: string, action: string, version: number): unknown;
   close(): void;
 };
-export type ApplicationOptions = { domain: Domain; secret: string; logger?: (record: { requestId: string; method: string; status: number; durationMs: number }) => void };
+export type ApplicationOptions = { domain: Domain; secret: string; learningLoginPassword?: string; logger?: (record: { requestId: string; method: string; status: number; durationMs: number }) => void };
 const DOMAIN = 'ORDERS_DOMAIN', SECRET = 'TOKEN_SECRET', PUBLIC = 'public', PERMISSION = 'permission';
 const Public = () => SetMetadata(PUBLIC, true);
 const Permission = (value: string) => SetMetadata(PERMISSION, value);
@@ -114,7 +118,9 @@ class ApiFilter implements ExceptionFilter {
 class AppModule {}
 export async function createApplication(options: ApplicationOptions) {
   secretValue(options.secret);
-  const module = { module: AppModule, controllers: [OrdersController, HealthController], providers: [
+  const loginCore = createLoginService(options);
+  const module = { module: AppModule, controllers: [OrdersController, HealthController, AuthController], providers: [
+    { provide: LOGIN, useValue: loginCore }, AuthService,
     { provide: DOMAIN, useValue: options.domain }, { provide: SECRET, useValue: options.secret }, OrdersService,
     { provide: APP_GUARD, useClass: AuthenticationGuard }, { provide: APP_GUARD, useClass: PermissionGuard }, { provide: APP_GUARD, useClass: JsonBodyGuard }
   ] };

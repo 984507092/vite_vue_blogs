@@ -5,6 +5,7 @@ import os
 import secrets
 
 from .main import locations
+from .login import demo_password_location, initialize_credentials
 from .security import issue_token
 from .service import OrderService
 from .storage import Store
@@ -34,8 +35,9 @@ def main():
         else:
             with os.fdopen(fd, "wb") as output:
                 output.write(secrets.token_bytes(32))
-        Store(filename)
-        print("Initialized fixture database and local signing key; existing data preserved")
+        store = Store(filename)
+        initialize_credentials(store, demo_password_location(store))
+        print("Initialized local fixture database, signing key and login file; existing data and credentials preserved")
     elif args.command == "token":
         if not 1 <= args.ttl <= 3600:
             parser.error("--ttl must be 1..3600 seconds")

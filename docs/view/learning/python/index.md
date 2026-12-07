@@ -9,6 +9,8 @@ checkDate: "2026-12-04"
 
 # Python 从零到项目
 
+> 第一次写接口，先跟着做：[从零写login与注册路由](../backend-business/04-Python接口实战/00-从零编写login接口.md)。按文件创建、请求参数、处理函数、运行和测试步骤，完成真实账号密码登录，再带Token访问订单。
+
 > 业务实战补充：[企业后端与 SaaS 订单](../backend-business/index.md)把接口与路由、全局 Token、SSO、角色/菜单/功能权限、租户数据库、订单状态机、事务锁、Redis 和消息队列串成一套课程，提供 Node / NestJS / Python 可运行参考与流程图。
 
 > 官方文档：[Python 中文文档](https://docs.python.org/zh-cn/3/)。入口指向当前稳定版中文文档，实验仍需核对各课使用的 Python 版本及第三方依赖版本。

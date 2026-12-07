@@ -20,7 +20,7 @@ sources:
 
 ## 全局意味着所有受保护入口共享验证门
 
-Node入口只有精确的 `GET /health` 在认证前返回。其他路径先执行 `verifyBearer`，再调用领域的 `resolvePrincipal` 查询SQLite membership并生成租户上下文；路由处理器无法各自忘记验证。公共路径例外应非常少且显式，不能用“路径包含health”这类宽泛条件。认证失败返回401，已登录但选择了无membership的租户返回403，两个状态反映不同的补救动作。
+Node入口精确的 `GET /health` 与 `POST /api/v1/auth/login` 是公共例外；login会改为验证用户名密码，详见[第一个login接口](./00-从零编写login接口.md)。其余受保护请求先执行 `verifyBearer`，再调用领域的 `resolvePrincipal` 查询SQLite membership并生成租户上下文。不能用“路径包含auth/health”这类宽泛条件豁免整片路径。认证失败返回401，已登录但选择了无membership的租户返回403，两个状态反映不同的补救动作。
 
 Bearer的含义是持有者可使用，令牌不应出现在URL查询字符串、异常堆栈或请求日志。项目只在本机回环地址运行，正式传输应使用HTTPS。签名保证内容被指定密钥认可，不为正文加密；任何拿到token的人都能解码看到claims，所以其中不应携带密码或敏感业务正文。客户端也不能通过“解码后看见sub”证明token有效。
 
@@ -59,7 +59,7 @@ domain.close();
 
 ## 从本地issuer迁移到生产登录
 
-本地 `scripts/token.cjs` 只能由掌握签名密钥的开发者运行，没有给普通客户端开放颁发接口。生产通常由受信IdP发行access token，API固定允许的算法、issuer、audience和JWKS来源；密钥轮换、撤销、时钟、错误回退都要有明确策略。OIDC授权码与PKCE登录还需state、nonce和回调校验；这些不是把HS256密钥换成URL就能完成。ID token的受众可能是前端客户端，不能自然当成当前API的access token。
+本地 `scripts/token.cjs` 是掌握签名密钥的开发者工具；普通学习客户端应调用login，只有SQLite中的salt+scrypt密码验证成功后才签发token，不接受任意username直接领票。生产通常由受信IdP发行access token，API固定允许的算法、issuer、audience和JWKS来源；密钥轮换、撤销、时钟、错误回退都要有明确策略。OIDC授权码与PKCE登录还需state、nonce和回调校验；这些不是把HS256密钥换成URL就能完成。ID token的受众可能是前端客户端，不能自然当成当前API的access token。
 
 在本机遇到401，先看token是否由同一.env密钥签发、是否超过10分钟、请求是否带了完整Bearer前缀。不要为了快速恢复关闭签名或只decode。遇到403先核对tenant选择器与membership，再检查路由权限；不要自动切到某个“默认大租户”。缺失tenant也会拒绝，避免无意访问与用户预期不同的工作空间。
 

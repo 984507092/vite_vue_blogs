@@ -1,6 +1,6 @@
 ---
 title: "Node接口实战：从HTTP到订单事务"
-description: "五课贯通原生HTTP、输入、认证、权限、共享SQLite和真实验收。"
+description: "先写第一个login接口，再贯通原生HTTP、输入、认证、权限、共享SQLite和真实验收。"
 track: "backend-business"
 stage: "02-Node接口实战"
 order: 0
@@ -12,10 +12,11 @@ sources:
 
 # Node接口实战：从HTTP到订单事务
 
-本阶段不是另写一套脱离业务的路由演示。五课围绕同一个SaaS订单：认证用户选择工作空间，买家创建并预占库存，受信支付适配器确认资金，仓管发货，买家收货。每次调用都要穿过协议、身份、权限、资源和状态边界。
+第一次写接口先读[从零编写login接口](./00-从零编写login接口.md)：从文件位置、完整路由、读取JSON、查账号与验密码，到发送POST获得token，再带Bearer读取订单。地址栏GET和文档4186端口不能代替调用后端POST。随后五课围绕同一个SaaS订单：认证用户选择工作空间，买家创建并预占库存，受信支付适配器确认资金，仓管发货，买家收货。
 
 [下载完整SaaS订单实验包](/learning/saas-orders-lab.zip)。基线Node24，默认Node端口3520、Nest端口3521；两个入口复用SQLite领域模块，能够共享本机文件数据库。解压后在根目录依次运行 `npm ci --ignore-scripts`、`npm run setup`、`npm run build`、`npm test`，再 `npm run start:node`。README给出完整请求步骤。源码路径使用包内相对位置说明，本站不把仓库examples路径当网页链接。
 
+0. [Node：从零编写login接口](./00-从零编写login接口.md)
 1. [原生 HTTP 路由](./01-原生HTTP路由与协议.md)
 2. [输入校验与幂等键](./02-输入校验与幂等键.md)
 3. [全局 Bearer 与租户上下文](./03-全局Bearer与租户上下文.md)

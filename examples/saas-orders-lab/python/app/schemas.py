@@ -1,6 +1,12 @@
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+class LoginInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    username: str = Field(min_length=1, max_length=64, pattern=r"^[a-z][a-z0-9-]*$")
+    password: str = Field(min_length=1, max_length=128)
+
+
 class ItemInput(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     skuId: str = Field(min_length=1, max_length=64, pattern=r"^[a-z0-9-]+$")

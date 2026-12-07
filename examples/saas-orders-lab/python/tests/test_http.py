@@ -42,7 +42,7 @@ def lab(tmp_path):
         time.sleep(0.01)
     url = f"http://127.0.0.1:{port}"
     with httpx.Client(base_url=url, timeout=8, trust_env=False) as client:
-        yield {"client": client, "url": url, "store": store, "service": service, "secret": secret}
+        yield {"client": client, "url": url, "store": store, "service": service, "secret": secret, "app": app}
     server.should_exit = True
     thread.join(timeout=8)
     listener.close()

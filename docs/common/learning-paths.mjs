@@ -110,8 +110,8 @@ export const learningPaths = [
   },
   {
     id: 'backend-business', domain: 'backend', title: '企业后端与 SaaS 订单', directory: 'view/learning/backend-business',
-    description: '以多租户订单贯通 Node、NestJS、Python 接口、全局鉴权、SSO、权限、数据库、缓存、队列和状态机。',
-    outcome: '运行三栈订单 API，解释租户隔离、并发库存、幂等、发货收货、退款补偿与故障恢复。', prerequisite: '任一后端语言基础、HTTP 与 SQL 入门',
+    description: '先逐文件写出login与路由，再以多租户订单贯通 Node、NestJS、Python 接口、鉴权、权限、数据、缓存与消息。',
+    outcome: '从账号密码登录到订单 API，能写路由、接参数、返回响应，并解释租户、事务、状态与故障恢复。', prerequisite: '任一后端语言基础；接口入门可先跟着login实战完成',
   },
   {
     id: 'redis', domain: 'backend', title: 'Redis', directory: 'view/learning/redis',

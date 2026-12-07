@@ -1,5 +1,9 @@
 export const learningConcepts = {
   'backend-business': [
+    { title: '第一个接口', pattern: /^第一个接口与路由/ },
+    { title: 'Node 登录接口', pattern: /^Node.*从零编写login接口/ },
+    { title: 'NestJS 登录接口', pattern: /^NestJS.*从零编写login接口/ },
+    { title: 'Python 登录接口', pattern: /^Python.*从零编写login接口/ },
     { title: '接口与路由', pattern: /^HTTP接口与路由契约/ },
     { title: '全局 Token', pattern: /^全局JWT验证与撤销/ },
     { title: '单点登录', pattern: /^OIDC单点登录[：:]/ },

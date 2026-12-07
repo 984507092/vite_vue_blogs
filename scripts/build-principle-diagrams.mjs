@@ -20,6 +20,7 @@ import { saasBusinessDiagrams } from './principle-diagrams-saas-business.mjs'
 import { saasAuthDiagrams } from './principle-diagrams-saas-auth.mjs'
 import { saasPythonDiagrams } from './principle-diagrams-saas-python.mjs'
 import { saasHttpDiagrams } from './principle-diagrams-saas-http.mjs'
+import { loginDiagrams } from './principle-diagrams-login.mjs'
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url))
 export const diagramGroups = [
@@ -41,6 +42,7 @@ export const diagramGroups = [
   ['SaaS 认证、单点登录与权限图解', saasAuthDiagrams],
   ['Python SaaS 接口与事务图解', saasPythonDiagrams],
   ['Node 与 NestJS SaaS 接口图解', saasHttpDiagrams],
+  ['第一个接口与登录流程', loginDiagrams],
 ]
 export const diagrams = diagramGroups.flatMap(([, group]) => group)
 extendFullstackDocuments(diagrams)

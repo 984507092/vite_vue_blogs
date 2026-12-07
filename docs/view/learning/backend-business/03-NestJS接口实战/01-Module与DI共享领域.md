@@ -75,7 +75,8 @@ value provider适合本例现成连接；工厂provider适合先读取配置再�
 
 ```ts
 // source: nest/app.ts
-  const module = { module: AppModule, controllers: [OrdersController, HealthController], providers: [
+  const module = { module: AppModule, controllers: [OrdersController, HealthController, AuthController], providers: [
+    { provide: LOGIN, useValue: loginCore }, AuthService,
     { provide: DOMAIN, useValue: options.domain }, { provide: SECRET, useValue: options.secret }, OrdersService,
     { provide: APP_GUARD, useClass: AuthenticationGuard }, { provide: APP_GUARD, useClass: PermissionGuard }, { provide: APP_GUARD, useClass: JsonBodyGuard }
   ] };

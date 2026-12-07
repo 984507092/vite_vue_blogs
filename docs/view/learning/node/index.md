@@ -12,6 +12,8 @@ sources:
 
 # Node.js 从0到1：运行时、API、AI Chat与Agent
 
+> 第一次写接口，先跟着做：[从零写login与注册路由](../backend-business/02-Node接口实战/00-从零编写login接口.md)。按文件创建、请求参数、处理函数、运行和测试步骤，完成真实账号密码登录，再带Token访问订单。
+
 > 业务实战补充：[企业后端与 SaaS 订单](../backend-business/index.md)把接口与路由、全局 Token、SSO、角色/菜单/功能权限、租户数据库、订单状态机、事务锁、Redis 和消息队列串成一套课程，提供 Node / NestJS / Python 可运行参考与流程图。
 
 > 官方文档：[Node.js 最新版 API](https://nodejs.org/docs/latest/api/)。该入口随最新版更新；运行课程示例时，以各项目锁定的 Node 版本及对应版本文档为准。

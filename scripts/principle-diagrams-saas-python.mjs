@@ -4,11 +4,11 @@ export const saasPythonDiagrams = [
     id: 'saas-python-dependency-scope',
     title: 'FastAPI依赖：身份、租户选择、动作与资源查询',
     description: 'X-Tenant-Id只选择范围，成员和角色每次由服务端存储验证。',
-    reading: '左列从已注册业务路由的共同Bearer依赖开始，验签与声明得到可信sub，再把租户选择器和sub交给成员/权限依赖；受限SQL最后同时限定tenant与必要的buyer。右列的health是精确公共例外，错误分支在不同关口拒绝。箭头是请求中授权证据的建立，不是把HTTP头转成可信成员；同一请求依赖结果可缓存，写Service仍在事务中再次检查授权。正文尺寸等网络门禁可先于这条业务链拒绝。',
+    reading: '左列从已注册业务路由的共同Bearer依赖开始，验签与声明得到可信sub，再把租户选择器和sub交给成员/权限依赖；受限SQL最后同时限定tenant与必要的buyer。右列精确公开GET health与POST login；login自行验证密码建立身份，订单错误分支在不同关口拒绝。箭头是请求中授权证据的建立，不是把HTTP头转成可信成员；同一请求依赖结果可缓存，写Service仍在事务中再次检查授权。正文尺寸等网络门禁可先于这条业务链拒绝。',
     notes: ['401表示凭证不足，403表示成员或动作禁止，受限查询不存在统一404。', 'fixture HS256验证不等于真实OIDC IdP；角色不从客户端头部读取。'],
     nodes: [
       { id: 'entry', column: 0, row: 0, label: '已注册路由进入依赖图', detail: '全局Depends应用于业务入口' },
-      { id: 'public', column: 1, row: 0, label: 'GET /health公共例外', detail: '精确方法与路径白名单' },
+      { id: 'public', column: 1, row: 0, label: 'GET health / POST login', detail: '精确方法路径；login需验密码' },
       { id: 'jwt', column: 0, row: 1, label: 'Bearer验签和声明校验', detail: 'HS256 / issuer / audience / exp' },
       { id: 'membership', column: 0, row: 2, label: 'sub + 租户选择器', detail: '查active用户及membership' },
       { id: 'permission', column: 0, row: 3, label: '按数据库角色检查动作', detail: '买家和仓管权限不同' },

@@ -2,6 +2,8 @@
 
 日期：2026-12-07。工作区 `D:\study\dev-study\vue\vite_vue_blogs`。本次只做本地课程、例程和站点验收，未提交、推送或部署。
 
+本文件保留订单课程首轮45课/23图的历史验收。后续新增login HTTP接口、4篇入门与2图的当前结果另见 `login-first-api-acceptance.md`，当前源码、测试数量与下载包应以新记录为准。
+
 ## 交付范围
 
 - `docs/view/learning/backend-business`：45篇独立知识点、9阶段、10个索引，共55 Markdown。

@@ -12,13 +12,14 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from .errors import DomainError
-from .schemas import Command, CreateOrder
+from .login import LoginService
+from .schemas import Command, CreateOrder, LoginInput
 from .security import verify_token
 from .service import Actor, OrderService
 from .storage import Store
 
 bearer = HTTPBearer(auto_error=False)
-PUBLIC = {("GET", "/health")}
+PUBLIC = {("GET", "/health"), ("POST", "/api/v1/auth/login")}
 
 
 class BodyLimitMiddleware:
@@ -86,16 +87,17 @@ def permission(name: str):
 def create_app(*, store: Store, secret: bytes) -> FastAPI:
     if len(secret) < 32:
         raise ValueError("Fixture signing secret must contain at least 32 bytes")
-    # /health is the only unauthenticated route. Interactive docs are disabled here.
+    # Only exact method/path entries in PUBLIC bypass Bearer verification.
     app = FastAPI(title="SaaS Orders Python Lab", docs_url=None, redoc_url=None,
                   openapi_url=None, dependencies=[Depends(authenticate)])
     app.state.secret = secret
     app.state.service = OrderService(store)
+    app.state.login_service = LoginService(store, secret)
     app.add_middleware(BodyLimitMiddleware)
 
     @app.exception_handler(DomainError)
     async def domain_error(_request, error):
-        headers = {"WWW-Authenticate": "Bearer"} if error.status == 401 else None
+        headers = {"WWW-Authenticate": "Bearer"} if error.status == 401 else ({"Retry-After": "60"} if error.status == 429 else None)
         return JSONResponse({"error": {"code": error.code, "message": error.message}}, status_code=error.status, headers=headers)
 
     @app.exception_handler(RequestValidationError)
@@ -115,6 +117,16 @@ def create_app(*, store: Store, secret: bytes) -> FastAPI:
     def health():
         return {"status": "ok", "service": "saas-orders-python"}
 
+    auth_router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
+
+    @auth_router.post("/login")
+    def login(payload: LoginInput, request: Request):
+        content_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        if content_type != "application/json":
+            raise DomainError(422, "VALIDATION", "Request fields or headers are invalid")
+        return {"data": request.app.state.login_service.login(payload.username, payload.password)}
+
+    app.include_router(auth_router)
     router = APIRouter(prefix="/api/v1/orders", tags=["orders"])
 
     @router.post("")
