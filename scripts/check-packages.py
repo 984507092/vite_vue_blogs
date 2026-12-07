@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 project_directory = Path(__file__).resolve().parent.parent
 public_directory = project_directory / "docs" / "public" / "learning"
-excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs"}
+excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs", ".next", ".turbo", ".nx", ".cache", ".data", ".validation"}
 allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
 allowed_names = {"Dockerfile", ".gitignore", ".dockerignore", ".env.example"}
 failures = []

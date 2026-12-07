@@ -34,6 +34,8 @@ pnpm docs:preview
 | `typescript/` | 前端：类型、泛型、类型运算、工程与类型安全项目 |
 | `vue/` | 前端：Vue 3、生态、原理与后台、表单、工作流项目 |
 | `react/` | 组件与交互、项目实践，以及用户原有的 26 篇 React 源码笔记 |
+| `nextjs/` | 前端与全栈：App Router、服务端组件、SSR/SSG、缓存、接口、授权与知识笔记项目 |
+| `engineering/` | 前端工程化：模块、AST、构建与编译器、样式、测试、Monorepo、优化、SSR/SSG、iframe 与 qiankun 微前端 |
 | `python/` | 原有 Python 基础、进阶、高级与项目实战资料，按知识点整理 |
 | `node/` | 运行时、异步、HTTP、流与背压、笔记服务、AI Chat 与 Agent 项目 |
 | `node/09-数据与IO基础/` | I/O、同步异步、阻塞、并发线程、基础数据处理、数值精度、文件与 HTTP 读写 |
@@ -52,6 +54,7 @@ pnpm docs:preview
 | --- | --- |
 | 前端基础 | JavaScript、CSS、浏览器、设计模式；来自 `problem/` 与 `learningNotes/` |
 | Vue | 组合式 API、源码与问题排查；来自 `blogs/vue/` 与 `vue-problem/` |
+| Vue 编译与样式 | `script setup`、编译宏、scoped 与 CSS v-bind；来自 `blogs/script/` 与 `blogs/style/`，统一归入 Vue 补充笔记 |
 | React | React 与 Hooks；来自 `blogs/react/` |
 | TypeScript | 类型基础与类型练习；合并 `blogs/typescript/` 与 `typescript-problem/` |
 | 工程化 | webpack、Vite、VitePress、Babel 与环境配置 |
@@ -88,6 +91,8 @@ date: 2026-12-04
 ## 内容检查
 
 课程与运行结果见 `learning-acceptance.md`；Node/Nest 基础扩充、独立 Promise/A+ 与 ES6 的本轮结果见 `backend-foundations-acceptance.md`。
+
+原理图、全局与监听补课，以及工程化、微前端、Next.js 的追加结果见 `principles-engineering-acceptance.md`。
 
 原理图嵌入对应知识点正文，另有 `docs/view/原理图谱.md` 汇总。SVG 保存在 `docs/public/principles/`，使用本地字体与静态资源；窄屏支持图内滚动和打开完整图。图的节点、箭头、边界和文字解读在 `scripts/principle-diagrams-frontend.mjs`、`scripts/principle-diagrams-backend.mjs` 维护，`node scripts/build-principle-diagrams.mjs --write` 重建，`--check` 验证图与源定义、正文引用一致。图示服务于具体机制，不代替正文与可执行实验。
 

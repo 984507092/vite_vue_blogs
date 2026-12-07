@@ -1,0 +1,9 @@
+{
+  "name": "@eng/host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build --config vite.config.mjs" },
+  "dependencies": { "@eng/domain": "workspace:*", "@eng/contracts": "workspace:*", "qiankun": "2.10.16" },
+  "devDependencies": { "vite": "6.4.1" }
+}

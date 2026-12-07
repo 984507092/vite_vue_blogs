@@ -12,6 +12,10 @@ sources:
 
 # reactive：代理对象与状态所有权
 
+<MechanismDiagram id="vue-reactive-dependency-flow" title="Vue 响应式：读取依赖与写入通知" />
+
+**读图：**左列描述副作用执行期间的读取：通过代理访问属性，track 把当前副作用关联到对应目标与键。右列从代理写入开始，只有写入成功并符合变化语义才通知相关依赖，随后由调度策略安排执行。虚线返回重读过程，分支变化时依赖也要维护；trigger 不是直接修改 DOM 的同义词。
+
 ## 目标与前置
 
 理解 reactive 的对象限制、解构问题与整体替换策略。

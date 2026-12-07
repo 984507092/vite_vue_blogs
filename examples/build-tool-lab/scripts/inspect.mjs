@@ -1,0 +1,12 @@
+import { transformSync, parseSync } from '@babel/core';
+import postcss from 'postcss';
+import { transform } from 'lightningcss';
+import replaceLabel from '../plugins/replace-label.mjs';
+import brandPlugin from '../plugins/postcss-brand.mjs';
+const ast = parseSync('const total = left + right;', { configFile: false });
+console.log('AST:', ast.program.body[0].type);
+console.log('Babel:', transformSync('export const label = "__COURSE__";', { plugins: [replaceLabel], configFile: false }).code);
+const css = await postcss([brandPlugin()]).process('.card { color: course-brand; }', { from: 'input.css', to: 'output.css', map: { inline: false } });
+console.log('PostCSS:', css.css);
+const result = transform({ filename: 'input.css', code: Buffer.from(css.css), minify: true });
+console.log('Lightning:', result.code.toString());

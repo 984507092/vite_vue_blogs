@@ -33,7 +33,7 @@ export const backendDiagrams = [
   },
   {
     id: 'nest-request-pipeline', title: 'Nest 请求增强器的执行位置', description: '展示正常返回与一个 Guard 拒绝分支；具体作用域顺序见正文。',
-    reading: '沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 让增强器进入 DI，useGlobal* 直接传实例需自行管理构造依赖。',
+    reading: '沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。',
     notes: ['未画出所有异常边；Pipe、Handler 等抛出的未处理异常也可能由匹配 Filter 处理。', '全局 / 控制器 / 路由作用域与拦截器返回顺序、Filter 匹配优先级请结合各课。'],
     nodes: [{ id: 'middleware', column: 0, row: 0, label: 'Middleware', detail: '请求进入预处理链' }, { id: 'guard', column: 0, row: 1, label: 'Guard', detail: '判断是否允许继续' }, { id: 'before', column: 0, row: 2, label: 'Interceptor 进入', detail: '包住后续处理' }, { id: 'pipe', column: 0, row: 3, label: 'Pipe', detail: '参数转换与校验' }, { id: 'handler', column: 0, row: 4, label: 'Controller / Service', detail: '业务处理与返回值' }, { id: 'after', column: 1, row: 4, label: 'Interceptor 返回', detail: '处理结果或错误/完成' }, { id: 'response', column: 1, row: 3, label: 'HTTP 正常响应', detail: '由适配器写出' }, { id: 'filter', column: 1, row: 1, label: '匹配的 Exception Filter', detail: '处理尚未处理的异常', tone: 'warn' }, { id: 'errorResponse', column: 1, row: 0, label: 'HTTP 错误响应', detail: '不重新执行业务 Handler', tone: 'warn' }],
     edges: [{ from: 'middleware', to: 'guard' }, { from: 'guard', to: 'before' }, { from: 'before', to: 'pipe' }, { from: 'pipe', to: 'handler' }, { from: 'handler', to: 'after', label: '结果' }, { from: 'after', to: 'response' }, { from: 'guard', to: 'filter', label: '拒绝/抛错' }, { from: 'filter', to: 'errorResponse' }],
@@ -57,10 +57,10 @@ export const backendDiagrams = [
   },
   {
     id: 'python-asyncio', title: 'asyncio 的协作式调度', description: '协程让出控制权后，事件循环才能推进其他已就绪任务。',
-    reading: '调用 async 函数先得到协程对象，创建 Task 后才由事件循环安排运行。运行中的协程在真正等待尚未完成的 awaitable 时让出控制权，其他就绪任务才能推进；若等待对象已经完成，不应假定每次 await 都必然切换任务。I/O 就绪使任务重新可运行，取消通过异常进入协程，让 finally 执行清理。同步阻塞调用或长计算仍会卡住同一个事件循环。',
+    reading: '调用 async 函数先得到协程对象，它可被当前 Task 直接 await，也可包装为新的 Task 调度。运行中的协程在真正等待尚未完成的 awaitable 时让出控制权，若有其他就绪任务它们才有机会推进；若等待对象已经完成，不应假定每次 await 都必然切换任务。I/O 就绪可恢复原任务，并不要求期间存在其他 Task。取消以异常形式进入协程，同步长计算仍可阻塞事件循环。',
     notes: ['asyncio 任务并发不等于 Python 代码在多个 CPU 核上并行。', '线程、进程与 to_thread 是另外的执行选择，需按负载和库约束区分。'],
-    nodes: [{ id: 'coroutine', column: 0, row: 0, label: 'async 函数调用', detail: '得到协程对象' }, { id: 'task', column: 0, row: 1, label: '创建并调度 Task', detail: '事件循环推进协程' }, { id: 'await', column: 0, row: 2, label: '等待未完成的 awaitable', detail: '让出当前任务控制权' }, { id: 'resume', column: 0, row: 3, label: '恢复或注入取消异常', detail: '继续执行并清理资源' }, { id: 'other', column: 1, row: 2, label: '其他就绪任务', detail: '只有调度机会才能执行' }, { id: 'ready', column: 1, row: 3, label: 'I/O 就绪 / 取消请求', detail: '通知任务可继续' }],
-    edges: [{ from: 'coroutine', to: 'task' }, { from: 'task', to: 'await' }, { from: 'await', to: 'other', label: '让出' }, { from: 'other', to: 'ready', dashed: true }, { from: 'ready', to: 'resume', label: '通知' }],
+    nodes: [{ id: 'coroutine', column: 0, row: 0, label: 'async 函数调用', detail: '得到协程对象' }, { id: 'task', column: 0, row: 1, label: '直接 await 或包装 Task', detail: '在相应 Task 内推进协程' }, { id: 'await', column: 0, row: 2, label: '等待未完成的 awaitable', detail: '让出当前任务控制权' }, { id: 'resume', column: 0, row: 3, label: '恢复或注入取消异常', detail: '继续执行并清理资源' }, { id: 'other', column: 1, row: 2, label: '其他就绪任务（可选）', detail: '有任务就绪才会推进' }, { id: 'ready', column: 1, row: 3, label: 'I/O 就绪 / 取消请求', detail: '通知原任务可继续' }],
+    edges: [{ from: 'coroutine', to: 'task' }, { from: 'task', to: 'await' }, { from: 'await', to: 'other', label: '调度机会', dashed: true }, { from: 'await', to: 'ready', label: '等待完成' }, { from: 'ready', to: 'resume', label: '通知' }],
     docs: ['view/learning/python/03-高级/02-异步编程.md', 'view/learning/agent/01-Agent基础/11-Python事件循环.md'],
   },
   {
@@ -84,7 +84,7 @@ export const backendDiagrams = [
     reading: '从目标和预算出发，宿主组装上下文交给模型；模型可回答或建议工具调用。调用进入执行环境前必须经过参数、权限、预算和确认策略检查，只有合法动作才真正执行。观察结果写回可追踪状态后，再决定继续下一轮、重规划或停止。图中回路不是无限循环许可，异常恢复也不能自动扩大权限；模型建议与操作系统权限属于不同层。',
     notes: ['工具结果和检索内容是数据，不能自动变成更高优先级指令。', '完成、失败、取消和预算耗尽都应有明确终态与可观察记录。'],
     nodes: [{ id: 'goal', column: 0, row: 0, label: '目标、权限与预算', detail: '由宿主保存控制状态' }, { id: 'context', column: 0, row: 1, label: '上下文 → 模型建议', detail: '回答或提出工具调用' }, { id: 'gate', column: 0, row: 2, label: '校验与执行策略', detail: '参数 / 权限 / 预算 / 确认' }, { id: 'tool', column: 0, row: 3, label: '受控工具执行', detail: '限额、截止和资源清理' }, { id: 'observation', column: 1, row: 3, label: '观察结果与状态更新', detail: '保留来源和错误归属' }, { id: 'next', column: 1, row: 2, label: '继续 / 重规划 / 停止', detail: '按验收与剩余预算决定' }, { id: 'final', column: 1, row: 1, label: '终态与交付结果', detail: '完成 / 失败 / 取消' }],
-    edges: [{ from: 'goal', to: 'context' }, { from: 'context', to: 'gate' }, { from: 'gate', to: 'tool' }, { from: 'tool', to: 'observation', label: '结果' }, { from: 'observation', to: 'next' }, { from: 'next', to: 'context', label: '下一轮', dashed: true }, { from: 'next', to: 'final', label: '停止' }],
+    edges: [{ from: 'goal', to: 'context' }, { from: 'context', to: 'gate', label: '工具建议' }, { from: 'context', to: 'final', label: '最终回答' }, { from: 'gate', to: 'tool', label: '通过' }, { from: 'gate', to: 'next', label: '拒绝/预算耗尽', dashed: true }, { from: 'tool', to: 'observation', label: '结果' }, { from: 'observation', to: 'next' }, { from: 'next', to: 'context', label: '下一轮', dashed: true }, { from: 'next', to: 'final', label: '停止' }],
     docs: ['view/learning/agent/02-执行系统/12-Harness宿主执行外壳.md', 'view/learning/agent/02-执行系统/14-状态机.md'],
   },
   {

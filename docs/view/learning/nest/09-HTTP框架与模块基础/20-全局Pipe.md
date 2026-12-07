@@ -12,6 +12,10 @@ sources:
 
 # 全局Pipe：useGlobalPipes与APP_PIPE
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：**沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 学习目标
 
 前置是DTO、Pipe、Provider与模块。本课让一项标题输入政策应用到相关HTTP参数，同时保留DI。目标是能解释useGlobalPipes与APP_PIPE分别在哪里绑定、谁创建实例，以及为什么不能说“启动文件里的全局Pipe永远不能注入”。两种方式都能工作，关键在实例是否真正由容器创建。
@@ -70,6 +74,8 @@ for (const mode of ['module', 'imperative']) {
 预期两模式合法输入都清洗为clean，超长返回400，处理器计数不增加。响应外层由全局Interceptor包装，因此测试读取data；不能把这个外层误认为Pipe自己写了HTTP响应。
 
 ## 范围、取舍与故障
+
+输入清洗也应是明确契约。删除空白可能适合标题，却不适合密码或签名原文；全局注册不应成为对所有文本无差别trim的理由。规则跟随目标DTO而不是猜测字段名字，才能保持各接口的业务含义。
 
 使用APP_PIPE使注册随模块测试和依赖图一起管理，适合需要服务、配置的规则。启动绑定便于看清应用选项，但应保留容器实例来源。混合应用的HTTP、WebSocket和微服务入口存在配置继承差异，不能从本HTTP实验断言所有传输都已应用同一Pipe；需要按实际入口验证。
 

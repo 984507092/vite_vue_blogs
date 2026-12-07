@@ -1,0 +1,8 @@
+{
+  "name": "@eng/contracts",
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/index.js" } },
+  "scripts": { "verify": "node verify.mjs" }
+}

@@ -159,7 +159,7 @@ function tryResolveCompiler(root) {
 
 在 `resolveCompiler` 函数中调用了 `tryResolveCompiler` 函数，在 `tryResolveCompiler` 函数中判断当前项目是否是 Vue3.x 版本，然后将 `vue/compiler-sfc` 包返回。**所以经过初始化后 `options.value.compiler` 的值就是 Vue 的底层库 `vue/compiler-sfc`，记住这个后面会用**。
 
-然后点击 Continue(F5) 放掉断点，在浏览器中打开对应的页面，比如：[http://localhost:5173/](http://localhost:5173/)。此时 Vite 将会编译这个页面要用到的所有文件，就会走到 `transform` 钩子函数断点中了。
+然后点击 Continue(F5) 放掉断点，在浏览器中打开对应的页面，比如：`http://localhost:5173/`。此时 Vite 将会编译这个页面要用到的所有文件，就会走到 `transform` 钩子函数断点中了。
 
 
 经过 debug 我们发现解析 `App.vue` 文件时 `transform` 函数实际就是执行了 `transformMain` 函数，至于 `transformStyle` 函数后面讲解析 Style 的时候会讲：

@@ -18,6 +18,7 @@ const checkedCourses = catalog.courses.filter(course => !requestedCourses.length
 for (const courseId of requestedCourses) assert.ok(catalog.courses.some(course => course.id === courseId), `Unknown course: ${courseId}`)
 const failures = []
 let localLinks = 0
+let mechanismDiagrams = 0
 
 function checkLocalTarget(target, sourceFile) {
   if (!target || target.startsWith('#') || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return
@@ -44,12 +45,31 @@ function checkTokens(tokens, sourceFile) {
         failures.push(`${path.relative(projectDirectory, sourceFile)}: unparsed Markdown link ${match[1]}; wrap destinations containing spaces in <...>`)
       }
     }
-    if (token.type === 'link_open') checkLocalTarget(token.attrGet('href'), sourceFile)
+    if (token.type === 'link_open') {
+      const target = token.attrGet('href')
+      if (/^(?:[a-z][a-z\d+.-]*:)?\/\/localhost:/i.test(target || '')) {
+        const pathname = new URL(target, 'http://localhost').pathname
+        if (!path.posix.extname(pathname) || /\.(?:html|md)$/i.test(pathname)) {
+          failures.push(`${path.relative(projectDirectory, sourceFile)}: localhost example rendered as a page link ${target}; use inline code for teaching addresses`)
+        }
+      }
+      checkLocalTarget(target, sourceFile)
+    }
     if (token.type === 'image') checkLocalTarget(token.attrGet('src'), sourceFile)
     if (token.type === 'html_inline' || token.type === 'html_block') {
-      for (const match of token.content.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) checkLocalTarget(match[1], sourceFile)
+      const renderedHtml = token.content.replace(/<!--[\s\S]*?-->/g, '')
+      for (const match of renderedHtml.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) checkLocalTarget(match[1], sourceFile)
     }
     if (token.children) checkTokens(token.children, sourceFile)
+  }
+}
+
+function checkDiagramAssets(source, sourceFile) {
+  const prose = source.replace(/^\s*```[^\r\n]*\r?\n[\s\S]*?^\s*```\s*$/gm, '')
+  for (const match of prose.matchAll(/<MechanismDiagram\s+[^>]*id="([a-z][a-z0-9-]+)"[^>]*\/>/g)) {
+    const diagramPath = path.join(docsDirectory, 'public/principles', `${match[1]}.svg`)
+    if (!fs.existsSync(diagramPath)) failures.push(`${path.relative(projectDirectory, sourceFile)}: missing diagram ${match[1]}`)
+    mechanismDiagrams += 1
   }
 }
 
@@ -94,6 +114,7 @@ for (const course of checkedCourses) {
       if (entry.isDirectory()) walk(filename)
       else if (entry.isFile() && entry.name.endsWith('.md')) {
         const source = fs.readFileSync(filename, 'utf8')
+        checkDiagramAssets(source, filename)
         checkTokens(markdown.parse(source, {}), filename)
         const html = markdown.render(source, { path: filename, relativePath: path.relative(docsDirectory, filename), frontmatter: {}, sfcBlocks: { scripts: [], styles: [], customBlocks: [] } })
         const result = parseVue(`<template>${html}</template>`, { filename })
@@ -102,6 +123,31 @@ for (const course of checkedCourses) {
     }
   }
   walk(courseDirectory)
+}
+
+const atlasFile = path.join(docsDirectory, 'view/原理图谱.md')
+if (fs.existsSync(atlasFile)) {
+  const source = fs.readFileSync(atlasFile, 'utf8')
+  checkTokens(markdown.parse(source, {}), atlasFile)
+  checkDiagramAssets(source, atlasFile)
+  const html = markdown.render(source, { path: atlasFile, relativePath: 'view/原理图谱.md', frontmatter: {}, sfcBlocks: { scripts: [], styles: [], customBlocks: [] } })
+  for (const error of parseVue(`<template>${html}</template>`, { filename: atlasFile }).errors) failures.push(`view/原理图谱.md: ${String(error)}`)
+}
+
+if (!requestedCourses.length) {
+  const checkedRoots = checkedCourses.map(course => path.join(docsDirectory, course.directory) + path.sep)
+  function checkSupplementalDirectory(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.isDirectory() && ['.vitepress', 'public', 'node_modules'].includes(entry.name)) continue
+      const filename = path.join(directory, entry.name)
+      if (entry.isDirectory()) {
+        if (!checkedRoots.some(root => filename + path.sep === root)) checkSupplementalDirectory(filename)
+      } else if (entry.isFile() && entry.name.endsWith('.md') && filename !== atlasFile) {
+        checkTokens(markdown.parse(fs.readFileSync(filename, 'utf8'), {}), filename)
+      }
+    }
+  }
+  checkSupplementalDirectory(docsDirectory)
 }
 
 assert.deepEqual(catalog.domains.map(domain => domain.id), ['frontend', 'backend', 'operations'])
@@ -113,6 +159,7 @@ assert.deepEqual(failures, [], `Invalid course links or phase directories:\n${fa
 console.log(JSON.stringify({
   totalArticles: catalog.articles.length,
   checkedLocalLinks: localLinks,
+  checkedMechanismDiagrams: mechanismDiagrams,
   courses: checkedCourses.map(course => ({ id: course.id, lessons: course.count, stages: course.stages.length })),
   result: 'passed',
 }, null, 2))

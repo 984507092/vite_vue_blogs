@@ -1,6 +1,6 @@
 ---
 title: "NestJS 从0到1：知识库、AI与企业架构"
-description: "69个独立知识点，HTTP框架、模块基础、可运行实验、完整项目与失败验收。"
+description: "77个独立知识点，HTTP框架、模块、全局请求组件、监听事件与完整项目。"
 track: "NestJS"
 stage: "路线总览"
 order: 0
@@ -12,7 +12,7 @@ sources:
 
 # NestJS 从0到1：知识库、AI与企业架构
 
-本后端路线共有 **69个独立知识点、九个阶段**，每个知识点一个编号文件，索引不计课程。先讲机制和执行过程，再运行代码，观察正常与失败，最后练习验收。前置JavaScript、Promise和HTTP；基础不足先完成[Node路线](../node/index.md)。
+本后端路线共有 **77个独立知识点、九个阶段**，每个知识点一个编号文件，索引不计课程。先讲机制和执行过程，再运行代码，观察正常与失败，最后练习验收。前置JavaScript、Promise和HTTP；基础不足先完成[Node路线](../node/index.md)。
 
 第一次接触服务框架，可先读[HTTP框架与模块基础](./09-HTTP框架与模块基础/index.md)：从[Express](./09-HTTP框架与模块基础/01-Express是什么.md)、[Fastify](./09-HTTP框架与模块基础/05-Fastify是什么.md)到Nest的[Controller](./09-HTTP框架与模块基础/13-Controller控制器.md)、[Service](./09-HTTP框架与模块基础/14-Service与Provider.md)和[Module四种配置](./09-HTTP框架与模块基础/15-Module配置关系.md)。[Python FastAPI](./09-HTTP框架与模块基础/08-FastAPI是什么.md)单独对照，不与Node的Fastify混用。原有路径保留，完成环境准备后先读这个基础阶段，再进入请求生命周期与核心能力。
 
@@ -24,7 +24,7 @@ sources:
 
 - [知识库API](/learning/nest-knowledge-api.zip)：SQLite迁移/审计事务、scrypt/JWT、归属CRUD/分页、Swagger，11项测试；labs另含Prisma、真实WebSocket/调度和对象存储签名实验。
 - [Nest AI Chat与Agent](/learning/nest-ai-chat-agent.zip)：DI模型服务、DTO/Guard、POST SSE与客户端、取消/超时/工具权限，严格编译加16项测试。
-- [HTTP框架与模块基础实验](/learning/http-frameworks-lab.zip)：Express5、Fastify、Nest两种真实适配器、模块与反射；独立Node锁文件与Python子项目，18课均有可运行观察代码。
+- [HTTP框架与模块基础实验](/learning/http-frameworks-lab.zip)：Express5、Fastify、Nest两种真实适配器、模块与反射、全局组件、端口监听和事件；独立Node锁文件与Python子项目，26课均有可运行观察代码。
 
 解压进入package.json所在目录：
 
@@ -71,6 +71,14 @@ npm test
 - [FeatureModule 与共享模块](./09-HTTP框架与模块基础/16-FeatureModule与共享模块.md)
 - [同步异步 Provider 与服务读写](./09-HTTP框架与模块基础/17-同步异步Provider与读写.md)
 - [装饰器工厂与自定义元数据](./09-HTTP框架与模块基础/18-装饰器工厂与元数据.md)
+- [@Global模块：导入、导出与实例边界](./09-HTTP框架与模块基础/19-Global全局模块.md)
+- [全局Pipe：useGlobalPipes与APP_PIPE](./09-HTTP框架与模块基础/20-全局Pipe.md)
+- [全局Guard：useGlobalGuards与APP_GUARD](./09-HTTP框架与模块基础/21-全局Guard.md)
+- [全局Filter：useGlobalFilters与APP_FILTER](./09-HTTP框架与模块基础/22-全局Filter.md)
+- [全局Interceptor：useGlobalInterceptors与APP_INTERCEPTOR](./09-HTTP框架与模块基础/23-全局Interceptor.md)
+- [监听与关闭：app.listen、HTTP Server与优雅退出](./09-HTTP框架与模块基础/24-监听与优雅退出.md)
+- [事件发布与监听：EventEmitter与@OnEvent](./09-HTTP框架与模块基础/25-事件发布与监听.md)
+- [异步事件：emitAsync、错误与关停边界](./09-HTTP框架与模块基础/26-异步事件与关停.md)
 
 ### 08-请求与生命周期
 

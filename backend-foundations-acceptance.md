@@ -1,5 +1,7 @@
 # Node、Nest、Promise 与 ES6 基础扩充验收
 
+后续批注与工程化、Next.js、原理图追加结果见 [最新验收](./principles-engineering-acceptance.md)，本文件保留首次基础扩充快照。
+
 验收日期：2026-12-04。本记录接续 `learning-acceptance.md` 的首次课程验收，保留此前结果作为历史，以下数量和范围对应本轮最终源文件。
 
 ## 本轮交付

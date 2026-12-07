@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-04",
+  "environment": {
+    "node": "v24.18.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "typescript": "5.9.3",
+    "bundler": "Turbopack",
+    "cacheComponents": false,
+    "pageGenerationWorkers": 1
+  },
+  "sha256": {
+    "package-lock.json": "EFEF7099ADD8E25F91740A16326625D9AD474D18C031C95F8D3C2B424908F962",
+    "next.config.ts": "0D2EBEF3BD4AE2F372ACB283B44817246E9D544503A23760AE20B7C055657607",
+    "src/core/repository.ts": "5236BAF2EE47CA30930939B81D162B993D123BFB1DFCF4D68AE043CA8515D3EF",
+    "src/core/session.ts": "0F2AE7CC29827BD05C3B2FD0B4DAA460B4E6765C9788F4FC3E80C513C5D85036",
+    "src/core/api.ts": "E4D2E20FC2B1CAEE88A3FD2C907C9A91C8B449B57709C4307822DB83F0F9292F",
+    "app/actions.ts": "01DBF30D4F70D05CDD5679459FB0BC66950D5F971473A63C3A1585A0E60585F4",
+    "src/core/validation.ts": "A58C6C8B9C8DC9779D40E3F331739510C78F8B74F6932CE07484112A7B2CEB0D",
+    "src/core/http.ts": "B41B541E5096BC55256D7618CA0B19C0C27AFCC06565CE5276C924A3D1EAAA17",
+    "app/components/NoteForm.tsx": "8D8B5DBF4AC6649B676AA82004BA48F58379325726AE0652A1430047F4F632A8"
+  },
+  "checks": [
+    { "command": "npm ci --ignore-scripts --no-audit --no-fund", "exitCode": 0, "scope": "Independent locked dependencies" },
+    { "command": "npm test", "exitCode": 0, "passed": 9, "failed": 0, "scope": "Core and Request service contracts including Chinese UTF-8 boundary and persisted-file write budget" },
+    { "command": "npm run typecheck", "exitCode": 0, "scope": "Strict application TypeScript; dependency declarations use skipLibCheck" },
+    { "command": "npm run build", "exitCode": 0, "scope": "Default Turbopack production build; one page worker; no dynamic filesystem tracing warning in final build" },
+    { "command": "npm run dev", "observed": "Ready on loopback port 3600", "scope": "Actual Turbopack development server" },
+    { "command": "npm start", "observed": "Ready on loopback port 3600", "scope": "Final production build server" },
+    { "command": "npm run test:http", "exitCode": 0, "modes": ["development", "production"], "scope": "Real Next login cookies, validation, CRUD, revision conflict, cross-user rejection and SSR content; final production also accepts 4000 Chinese characters and rejects 4001 Chinese characters at the business limit and oversized transport" }
+  ],
+  "browserObservedByParent": {
+    "mode": "development",
+    "passed": [
+      "Alice login",
+      "Create note",
+      "Edit revision 1 to 2",
+      "Refresh retains content",
+      "Server Suspense content completes on /lab",
+      "Client counter changes 0 to 1",
+      "No console errors in observed flow"
+    ],
+    "delete": "Confirmation dialog opened and canceled; browser deletion was not executed",
+    "httpDeletion": "Independently verified by real HTTP script",
+    "productionRegressions": [
+      "Seven tags return a business error while title, tags and body remain intact",
+      "4000 common Chinese characters (12000 UTF-8 bytes) submit through Server Action and create a detail page",
+      "Suspense fallback arrives before the completed server fragment",
+      "Client counter changes 0 to 1",
+      "No console errors in the observed production flow"
+    ]
+  },
+  "documentation": {
+    "lessons": 36,
+    "stageIndexes": 6,
+    "rootIndexes": 1,
+    "pages": 43,
+    "chineseProseAfterRemovingFrontmatterAndCode": 39238,
+    "meanChineseProse": 1090,
+    "minimumChineseProse": 971,
+    "localLinksChecked": 255,
+    "officialSourceUrlsHttp200": 35,
+    "codeBlocksSyntaxChecked": 24,
+    "standaloneNodeBlocksExecuted": 4,
+    "principleDiagramSpecifications": 4,
+    "markdownAndVueTemplateCompilation": "passed"
+  },
+  "limits": [
+    "Single-process file persistence; no multi-process lock or distributed transaction",
+    "Local teaching login only; no production account lifecycle, rate limiting or immediate per-token revocation",
+    "Private data is text; no rich HTML importer, sharing, collaboration or AI features",
+    "Only default Turbopack mode was executed; Webpack alternatives are documented scripts",
+    "Build and local browser checks are not public deployment, load or security audit evidence",
+    "Generated .next, local .data and actual environment secrets must not be packaged",
+    "Repository readFile loads the file before its 8 MiB validation; this is not a hard memory bound against externally replaced oversized files",
+    "Business note body is bounded to 12000 UTF-8 bytes; JSON transport is 32 KiB and Server Action transport 64 KiB"
+  ]
+}

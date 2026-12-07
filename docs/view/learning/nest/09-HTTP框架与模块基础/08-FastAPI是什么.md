@@ -37,6 +37,8 @@ uv run --frozen uvicorn app:app --host 127.0.0.1 --port 3546
 
 最后一条仅在需要手动访问时启动，结束用 Ctrl+C。包内 app.py 是完整实现，含工厂、生命周期、模型和示例路由。最小独立版本可以写成下面这样，它说明应用对象与路由声明的基本关系。
 
+监听由Uvicorn进程负责，FastAPI的app是被服务器调用的ASGI应用，不能写Express式app.listen。host与port指定服务器绑定，监听成功后仍要发请求验证路由与依赖；关闭服务器也不自动撤回已提交外部工作。Node侧的监听、错误与关闭对照见[监听与优雅退出](./24-监听与优雅退出.md)，两种语言的API分别使用，不能因服务都叫app就混用。
+
 ```python
 from fastapi import FastAPI
 app = FastAPI()

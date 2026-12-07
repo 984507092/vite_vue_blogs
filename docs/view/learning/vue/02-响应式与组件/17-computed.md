@@ -12,6 +12,10 @@ sources:
 
 # computed：派生状态、缓存与纯计算
 
+<MechanismDiagram id="vue-computed-cache-invalidation" title="computed：按依赖缓存与按需重新求值" />
+
+**读图：**左列展示首次读取时运行纯 getter、收集依赖并保存结果。右列展示后续流程：源依赖变化使缓存可能需要更新，再次读取时判断能否复用；需要更新才回到 getter，否则返回缓存。虚线是重新计算的条件分支，不表示每次源变化都立即执行 getter。DOM 更新和异步请求属于另一层生命周期。
+
 ## 目标与前置
 
 用依赖驱动计算值，避免重复状态和有副作用的 getter。

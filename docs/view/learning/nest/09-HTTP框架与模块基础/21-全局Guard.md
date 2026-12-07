@@ -12,6 +12,10 @@ sources:
 
 # 全局Guard：useGlobalGuards与APP_GUARD
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：**沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 目标与前置
 
 前置是Guard、Reflector与自定义元数据。目标是让默认路由受保护，仅显式公开的入口放行，并区分“未认证”和“认证后无权限”。全局Guard不是把角色字符串写进每个请求就算鉴权；身份必须来自服务端能够验证的证据，权限还要由实际策略判断。

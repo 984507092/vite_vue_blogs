@@ -1,0 +1,9 @@
+{
+  "name": "@eng/domain",
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": ["./src/register.js"],
+  "exports": { ".": { "types": "./src/index.d.ts", "import": "./src/index.js" }, "./register": "./src/register.js" },
+  "dependencies": { "@eng/contracts": "workspace:*" },
+  "scripts": { "verify": "node verify.mjs" }
+}

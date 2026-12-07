@@ -1,0 +1,4 @@
+:root { color: #203c32; background: #f6faf5; font-family: system-ui, sans-serif; }
+main { max-width: 44rem; margin: 4rem auto; padding: 1.5rem; }
+button { color: inherit; padding: .5rem .8rem; border: 1px solid #71937a; background: white; }
+button:hover { background: #e7f2e5; }

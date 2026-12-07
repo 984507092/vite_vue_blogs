@@ -29,7 +29,7 @@ console.log(localName);
 在子组件中我们将`name`给解构出来了并且赋值给了`localName`，讲道理解构出来的`localName`应该是个常量会丢失响应式的，其实不会丢失。
 
 我们在浏览器中来看一下编译后的子组件代码，很简单，直接在network中过滤子组件的名称即可，如下图：
-![network](../images/script/definePropsDestructure/network.webp){data-zoomable}
+![network](../../../images/script/definePropsDestructure/network.webp){data-zoomable}
 
 从上面可以看到原本的`console.log(localName)`经过编译后就变成了`console.log(__props.name)`，这样当然就不会丢失响应式了。
 
@@ -46,7 +46,7 @@ console.log(localName);
 </script>
 ```
 在上面的例子中我们不是直接解构`defineProps`的返回值，而是将返回值赋值给`props`对象，然后再去解构`props`对象拿到`localName`。
-![network2](../images/script/definePropsDestructure/network2.webp){data-zoomable}
+![network2](../../../images/script/definePropsDestructure/network2.webp){data-zoomable}
 
 从上图中可以看到这种写法使用解构的`localName`时，就不会在编译阶段将其替换为`__props.name`，这样的话`localName`就确实是一个普通的常量了，当然会丢失响应式。
 
@@ -55,7 +55,7 @@ console.log(localName);
 既然这个是在编译时将`localName`处理成`__props.name`，那我们当然是在编译时debug了。
 
 还是一样的套路，我们在vscode中启动一个`debug`终端。
-![debug-terminal](../images/common/debug-terminal.webp){data-zoomable}
+![debug-terminal](../../../images/common/debug-terminal.webp){data-zoomable}
 
 在之前的 [通过debug搞清楚.vue文件怎么变成.js文件](https://mp.weixin.qq.com/s/0QfalimbwontX3UhSHMZng)文章中我们已经知道了`vue`文件中的`<script>`模块实际是由`vue/compiler-sfc`包的`compileScript`函数处理的。
 
@@ -63,7 +63,7 @@ console.log(localName);
 
 找到`compileScript`函数就可以给他打一个断点了。
 # compileScript函数
-在`debug`终端上面执行`yarn dev`后在浏览器中打开对应的页面，比如： [http://localhost:5173/ ](http://localhost:5173/ ) 。此时断点就会走到`compileScript`函数中。
+在`debug`终端上面执行`yarn dev`后在浏览器中打开对应的页面，比如： `http://localhost:5173/` 。此时断点就会走到`compileScript`函数中。
 
 在我们这个场景中简化后的`compileScript`函数代码如下：
 ```javascript
@@ -104,7 +104,7 @@ function compileScript(sfc, options) {
 - `ctx`上下文对象：这个`ctx`对象贯穿了整个script模块的处理过程，他是根据vue文件的源代码初始化出来的。在`compileScript`函数中处理script模块中的内容，实际就是对`ctx`对象进行操作。最终`ctx.s.toString()`就是返回script模块经过编译后返回的js代码。
 
 搞清楚了入参`sfc`对象和`ctx`上下文对象，我们接着来看`ctx.scriptSetupAst`。从名字我想你也能猜到，他就是script模块中的代码对应的AST抽象语法树。如下图：
-![scriptSetupAst](../images/script/definePropsDestructure/scriptSetupAst.webp){data-zoomable}
+![scriptSetupAst](../../../images/script/definePropsDestructure/scriptSetupAst.webp){data-zoomable}
 
 从上图中可以看到`body`属性是一个数组，分别对应的是源代码中的两行代码。
 
@@ -206,7 +206,7 @@ function processPropsDestructure(ctx, declId) {
 答案是解构的时候我们可以解构一个对象的多个属性，用于定义多个变量。
 
 `prop`属性如下图：
-![prop](../images/script/definePropsDestructure/prop.webp){data-zoomable}
+![prop](../../../images/script/definePropsDestructure/prop.webp){data-zoomable}
 
 从上图可以看到`prop`中有两个属性很显眼，分别是`key`和`value`。
 
@@ -256,7 +256,7 @@ function processPropsDestructure(ctx, declId) {
 key对应的value也是一个对象，这个对象中有两个字段。其中的`local`属性是解构props后要赋给的变量名称。`default`属性是props的默认值。
 
 在debug终端来看看此时的`ctx.propsDestructuredBindings`对象是什么样的，如下图：
-![propsDestructuredBindings](../images/script/definePropsDestructure/propsDestructuredBindings.webp){data-zoomable}
+![propsDestructuredBindings](../../../images/script/definePropsDestructure/propsDestructuredBindings.webp){data-zoomable}
 
 从上图中就有看到此时里面已经存了一个`name`属性，表示`props`中的`name`需要解构，解构出来的变量名为`localName`，并且默认值为`undefined`。
 
@@ -346,13 +346,13 @@ function transformDestructuredProps(ctx) {
 由于在我们这个demo中只有两行代码，分别是解构props和`console.log`。没有其他的函数，所以这里的作用域只有一个。也就是说`rootScope`始终等于`currentScope`。
 
 所以这里执行`rootScope[local] = true`后，`currentScope`对象中的`localName`属性也会被赋值true。如下图：
-![currentScope](../images/script/definePropsDestructure/currentScope.webp){data-zoomable}
+![currentScope](../../../images/script/definePropsDestructure/currentScope.webp){data-zoomable}
 
 
 接着就是执行`propsLocalToPublicMap[local] = key`，这里的`local`存的是解构props后赋值给子组件中的变量名称，`key`为解构了哪个props。经过这行代码的处理后我们就形成了一个映射，后续根据这个映射就能轻松的将script模块中使用解构后的`localName`的地方替换为`__props.name`。
 
 `propsLocalToPublicMap`对象如下图：
-![propsLocalToPublicMap](../images/script/definePropsDestructure/propsLocalToPublicMap.webp){data-zoomable}
+![propsLocalToPublicMap](../../../images/script/definePropsDestructure/propsLocalToPublicMap.webp){data-zoomable}
 
 
 经过这个for循环的处理后，我们已经知道了有哪些变量其实是经过props解构来的，以及这些解构得到的变量和props的映射关系。
@@ -382,7 +382,7 @@ walk(ast, {
 我们源代码中的`console.log(localName)`中的`localName`就是一个变量名，当递归遍历AST抽象语法树遍历到这里的`localName`对应的节点时就会满足外层的if条件。
 
 在debug终端来看看此时满足外层if条件的node节点，如下图：
-![node](../images/script/definePropsDestructure/node.webp){data-zoomable}
+![node](../../../images/script/definePropsDestructure/node.webp){data-zoomable}
 
 从上面的代码可以看到此时的node节点中对应的变量名为`localName`。其中`start`和`end`分别表示`localName`变量的开始位置和结束位置。
 
@@ -410,7 +410,7 @@ function rewriteId(id: Identifier) {
 第三个参数是由`genPropsAccessExp`函数返回的，执行这个函数时传入的是`propsLocalToPublicMap[id.name]`。
 
 前面讲过了`propsLocalToPublicMap`存的是props名称和解构到本地的变量名称的映射关系，`id.name`是解构到本地的变量名称。如下图：
-![overwrite](../images/script/definePropsDestructure/overwrite.webp){data-zoomable}
+![overwrite](../../../images/script/definePropsDestructure/overwrite.webp){data-zoomable}
 
 所以`propsLocalToPublicMap[id.name]`的执行结果就是`name`，也就是名为`name`的props。
 
@@ -439,12 +439,12 @@ console.log(firstName);
 执行完`genPropsAccessExp`函数后回到`ctx.s.overwrite`方法的地方，此时我们已经知道了第三个参数的值为`__props.name`。这个方法的执行会将`localName`重写为`__props.name`
 
 在`ctx.s.overwrite`方法执行之前我们来看看此时的script模块中的js代码是什么样的，如下图：
-![before](../images/script/definePropsDestructure/before.webp){data-zoomable}
+![before](../../../images/script/definePropsDestructure/before.webp){data-zoomable}
 
 从上图中可以看到此时的代码中`console.log`里面还是`localName`。
 
 执行完`ctx.s.overwrite`方法后，我们来看看此时是什么样的，如下图：
-![after](../images/script/definePropsDestructure/after.webp){data-zoomable}
+![after](../../../images/script/definePropsDestructure/after.webp){data-zoomable}
 
 从上图中可以看到此时的代码中`console.log`里面已经变成了`__props.name`。
 

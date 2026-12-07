@@ -1,0 +1,43 @@
+{
+  "checkDate": "2026-12-04",
+  "course": "工程化后半",
+  "lessonCount": 31,
+  "stages": { "04-测试与质量": 4, "05-Monorepo": 6, "06-构建优化": 8, "07-SSR与SSG": 3, "08-微前端": 10 },
+  "versions": { "node": "24.18.0", "pnpm": "12.11.2", "typescript": "5.9.3", "vite": "6.4.1", "vitest": "3.2.4", "vue": "3.5.47", "webpack": "5.113.0", "webpackCli": "7.3.1", "qiankun": "2.10.16", "nx": "24.1.1", "turbo": "2.11.13" },
+  "validation": {
+    "typecheck": "passed",
+    "vitest": { "files": 6, "tests": 11, "passed": 11, "maxWorkers": 1 },
+    "coverage": { "scope": "packages/domain/src and packages/contracts/src only", "statements": 100, "branches": 100, "functions": 100, "lines": 100 },
+    "serialBuilds": ["Vite host", "Webpack UMD child", "Vite Vue client", "Vue SSG"],
+    "hostRawJavaScriptBytes": 140348,
+    "hostRawJavaScriptBudget": 700000,
+    "treeShakingMarkerRemoved": true,
+    "sideEffectRegistrationPreserved": true,
+    "dynamicChunkPresent": true,
+    "packageBoundaries": "passed",
+    "frozenInstall": "passed",
+    "workspaceLinksInsideProject": true,
+    "toolLinksInsideProject": true,
+    "lessonMarkdownPages": 36,
+    "lessonLocalLinks": 171,
+    "lessonProseHan": { "minimum": 905, "mean": 985, "maximum": 1133 },
+    "principleDiagramData": 6,
+    "nx": { "task": "domain:verify", "firstCacheHits": "0/1", "secondCacheHits": "1/1", "remoteCache": false, "daemon": false },
+    "turbo": { "tasks": ["@eng/contracts:verify", "@eng/domain:verify"], "firstCacheHits": "0/2", "secondCacheHits": "2/2", "remoteCache": false },
+    "httpResources": 6,
+    "httpResourceStatuses": "all 200",
+    "browser": {
+      "executedBy": "root agent",
+      "taskAddToggleAndLazyReport": true,
+      "realQiankunMountTaskUpdateUnmountRemount": true,
+      "iframeReadyTitleStatusRemove": true,
+      "ssrAndSsgHydrationCounterZeroToOne": true,
+      "errorLogs": 0,
+      "browserProvesAllTimersReleased": false,
+      "controlledUnitTimerCleanup": true
+    },
+    "fullSiteBuildExecutedByThisAgent": false
+  },
+  "scope": { "environment": "loopback teaching", "persistence": false, "productionAuthentication": false, "reliableMessageQueue": false, "moduleFederationRuntime": false, "registryPublishExecuted": false },
+  "warnings": ["official registry platform binary downloads were slow", "glob and whatwg-encoding transitive deprecations retained", "pnpm storage used a same-drive content store because cross-drive hardlink was unavailable"]
+}

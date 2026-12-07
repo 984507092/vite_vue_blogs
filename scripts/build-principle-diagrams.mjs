@@ -4,9 +4,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { backendDiagrams } from './principle-diagrams-backend.mjs'
 import { frontendDiagrams } from './principle-diagrams-frontend.mjs'
+import { extraDiagrams } from './principle-diagrams-extra.mjs'
+import { buildDiagrams } from './principle-diagrams-build.mjs'
+import { advancedEngineeringDiagrams } from './principle-diagrams-engineering-advanced.mjs'
+import { nextjsDiagrams } from './principle-diagrams-nextjs.mjs'
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url))
-export const diagrams = [...frontendDiagrams, ...backendDiagrams]
+export const diagrams = [...frontendDiagrams, ...backendDiagrams, ...extraDiagrams, ...buildDiagrams, ...advancedEngineeringDiagrams, ...nextjsDiagrams]
 const diagramDirectory = path.join(projectDirectory, 'docs/public/principles')
 const nodeWidth = 350
 const nodeHeight = 104
@@ -62,7 +66,7 @@ function edgeMarkup(edge, nodes) {
     const middleX = 480 + (edge.offset || 0)
     points = [[sourceX + (toRight ? nodeWidth : 0), sourceY + nodeHeight / 2], [middleX, sourceY + nodeHeight / 2], [middleX, targetY + nodeHeight / 2], [targetX + (toRight ? -4 : nodeWidth + 4), targetY + nodeHeight / 2]]
     labelX = middleX + 10
-    labelY = (sourceY + targetY) / 2 + nodeHeight / 2
+    labelY = (sourceY + targetY) / 2 + nodeHeight / 2 + (edge.labelOffset || 0)
   } else {
     const outsideX = source.column === 0 ? 35 : 925
     const sideX = sourceX + (source.column === 0 ? 0 : nodeWidth)
@@ -70,6 +74,7 @@ function edgeMarkup(edge, nodes) {
     labelX = outsideX + (source.column === 0 ? 8 : -8)
     labelY = (sourceY + targetY) / 2 + nodeHeight / 2
   }
+  if (edge.labelPosition) [labelX, labelY] = edge.labelPosition
   const route = points.map((point, index) => `${index ? 'L' : 'M'} ${point[0]} ${point[1]}`).join(' ')
   return `<g><path d="${route}" class="edge${edge.dashed ? ' dashed' : ''}" marker-end="url(#arrow)"/>${edge.label ? `<text class="edge-label" x="${labelX}" y="${labelY}" text-anchor="${source.row === target.row ? 'middle' : 'start'}">${escapeXml(edge.label)}</text>` : ''}</g>`
 }
@@ -95,7 +100,42 @@ export function renderDiagram(diagram) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="${height}" viewBox="0 0 960 ${height}" role="img" aria-labelledby="diagram-title diagram-description"><title id="diagram-title">${escapeXml(diagram.title)}</title><desc id="diagram-description">${escapeXml(diagram.description)} ${escapeXml(diagram.reading)}</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 Z" fill="#456b5a"/></marker></defs><style>text{font-family:'Microsoft YaHei','PingFang SC',sans-serif;fill:#263c31}.title{font-size:25px;font-weight:600}.subtitle{font-size:15px;fill:#50685a}.label{font-size:19px;font-weight:600;text-anchor:middle}.detail{font-size:14px;text-anchor:middle;fill:#50685a}.node{fill:#edf4ed;stroke:#93b09a;stroke-width:1.5}.warn{fill:#fff3e7;stroke:#c5a071}.edge{fill:none;stroke:#456b5a;stroke-width:2}.dashed{stroke-dasharray:7 5}.edge-label{font-size:13px;paint-order:stroke;stroke:#f8fbf8;stroke-width:5;stroke-linejoin:round}.note{font-size:15px;fill:#50685a}</style><rect width="960" height="${height}" fill="#f8fbf8"/><text class="title" x="70" y="42">${escapeXml(diagram.title)}</text><text class="subtitle" x="70" y="73">${escapeXml(diagram.description)}</text>${diagram.edges.map(edge => edgeMarkup(edge, nodes)).join('')}${diagram.nodes.map(nodeMarkup).join('')}${notes}</svg>\n`
 }
 
-if (process.argv.includes('--patch-docs')) {
+function filePatch(filename, updated) {
+  if (!fs.existsSync(filename)) return `*** Add File: ${filename}\n${updated.split(/\r?\n/).map(line => `+${line}`).join('\n')}\n`
+  const originalLines = fs.readFileSync(filename, 'utf8').split(/\r?\n/)
+  const updatedLines = updated.split(/\r?\n/)
+  if (originalLines.join('\n') === updatedLines.join('\n')) return ''
+  let prefix = 0
+  while (prefix < originalLines.length && originalLines[prefix] === updatedLines[prefix]) prefix += 1
+  let suffix = 0
+  while (suffix < originalLines.length - prefix && originalLines[originalLines.length - suffix - 1] === updatedLines[updatedLines.length - suffix - 1]) suffix += 1
+  const removed = originalLines.slice(prefix, originalLines.length - suffix).map(line => `-${line}`)
+  const added = updatedLines.slice(prefix, updatedLines.length - suffix).map(line => `+${line}`)
+  const context = prefix ? ` ${originalLines[prefix - 1]}\n` : ''
+  return `*** Update File: ${filename}\n@@\n${context}${[...removed, ...added].join('\n')}\n`
+}
+
+if (process.argv.includes('--patch-atlas')) {
+  const sections = [
+    ['前端原理', frontendDiagrams],
+    ['后端、AI 与运维原理', backendDiagrams],
+    ['异步、引擎与装饰器补充', extraDiagrams],
+    ['构建、编译与热更新原理', buildDiagrams],
+    ['工程协作、优化与微前端原理', advancedEngineeringDiagrams],
+    ['Next.js 全栈渲染与数据原理', nextjsDiagrams],
+  ]
+  const content = ['---', 'title: 原理图谱', 'description: 从执行过程、状态和数据流理解前后端机制，回到独立知识点运行验证。', '---', '', '# 原理图谱', '', '先看图中的输入、执行者、状态变化与失败出口，再进入对应文章运行代码。实线表示当前图的主要关系，虚线表示条件路径或跨边界通知；每张图的说明会限定箭头含义。图是简化模型，不能代替正文中的版本、权限和资源清理边界。', '', '[完整学习路线](./学习路线.md)', '']
+  for (const [title, group] of sections) {
+    content.push(`## ${title}`, '')
+    for (const diagram of group) {
+      const links = diagram.docs.map((document, index) => `[知识点 ${index + 1}](${encodeURI(`/${document}`)})`).join(' · ')
+      content.push(`### ${diagram.title}`, '', `<MechanismDiagram id="${diagram.id}" title="${diagram.title}" />`, '', diagram.reading, '', links, '')
+    }
+  }
+  const filename = path.join(projectDirectory, 'docs/view/原理图谱.md')
+  const patch = filePatch(filename, content.join('\n'))
+  process.stdout.write(patch ? `*** Begin Patch\n${patch}*** End Patch\n` : '')
+} else if (process.argv.includes('--patch-docs')) {
   const requestedId = process.argv[process.argv.indexOf('--patch-docs') + 1]
   const chosenDiagrams = diagrams.filter(diagram => !requestedId || diagram.id === requestedId)
   assert.ok(chosenDiagrams.length, 'Unknown diagram id')
@@ -104,22 +144,23 @@ if (process.argv.includes('--patch-docs')) {
     for (const document of diagram.docs) {
       const filename = path.join(projectDirectory, 'docs', document)
       const original = fs.readFileSync(filename, 'utf8')
-      if (original.includes(`id="${diagram.id}"`)) continue
       const current = changes.get(filename) || original
+      if (current.includes(`id="${diagram.id}"`)) {
+        const componentPosition = current.indexOf(`id="${diagram.id}"`)
+        const readingPosition = current.indexOf('**读图：**', componentPosition)
+        assert.ok(readingPosition >= 0, `${document}: diagram reading required`)
+        const readingEnd = current.indexOf('\n', readingPosition)
+        const updated = current.slice(0, readingPosition) + `**读图：**${diagram.reading}` + current.slice(readingEnd < 0 ? current.length : readingEnd)
+        if (updated !== current) changes.set(filename, updated)
+        continue
+      }
       const heading = current.match(/^# .+$/m)?.[0]
       assert.ok(heading, `${document}: H1 required`)
       const block = `\n\n<MechanismDiagram id="${diagram.id}" title="${diagram.title}" />\n\n**读图：**${diagram.reading}`
       changes.set(filename, current.replace(heading, heading + block))
     }
   }
-  const patches = [...changes].map(([filename, updated]) => {
-    const originalLines = fs.readFileSync(filename, 'utf8').split(/\r?\n/)
-    const updatedLines = updated.split(/\r?\n/)
-    const headingIndex = originalLines.findIndex(line => /^# /u.test(line))
-    const addedCount = updatedLines.length - originalLines.length
-    const addedLines = updatedLines.slice(headingIndex + 1, headingIndex + 1 + addedCount)
-    return `*** Update File: ${filename}\n@@\n ${originalLines[headingIndex]}\n${addedLines.map(line => `+${line}`).join('\n')}\n`
-  })
+  const patches = [...changes].map(([filename, updated]) => filePatch(filename, updated))
   process.stdout.write(patches.length ? `*** Begin Patch\n${patches.join('')}*** End Patch\n` : '')
 } else if (process.argv.includes('--check')) {
   const seenIds = new Set()
@@ -127,7 +168,11 @@ if (process.argv.includes('--patch-docs')) {
     assert.ok(!seenIds.has(diagram.id), `Duplicate diagram ${diagram.id}`)
     seenIds.add(diagram.id)
     assert.equal(fs.readFileSync(path.join(diagramDirectory, `${diagram.id}.svg`), 'utf8'), renderDiagram(diagram), `${diagram.id}: regenerate SVG`)
-    for (const document of diagram.docs) assert.ok(fs.readFileSync(path.join(projectDirectory, 'docs', document), 'utf8').includes(`id="${diagram.id}"`), `${diagram.id}: not embedded in ${document}`)
+    for (const document of diagram.docs) {
+      const source = fs.readFileSync(path.join(projectDirectory, 'docs', document), 'utf8')
+      assert.ok(source.includes(`id="${diagram.id}"`), `${diagram.id}: not embedded in ${document}`)
+      assert.ok(source.includes(`**读图：**${diagram.reading}`), `${diagram.id}: reading out of sync in ${document}`)
+    }
   }
   console.log(JSON.stringify({ diagrams: diagrams.length, embeddedReferences: diagrams.reduce((total, diagram) => total + diagram.docs.length, 0), result: 'passed' }))
 } else if (process.argv.includes('--write')) {

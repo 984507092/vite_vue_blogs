@@ -9,6 +9,10 @@ sources:
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any
 ---
 
+<MechanismDiagram id="promise-combinators" title="四种 Promise 组合器怎样选择终态" />
+
+**读图：**四格是对同一组异步结果的不同组合契约。all 等全部成功，任一拒绝就拒绝；allSettled 等全部终态并记录每项状态；race 接受首个结算，不论成功或拒绝；any 接受首个成功，全部拒绝时产生 AggregateError。数组输出或聚合错误原因按输入顺序关联，不能按完成先后误配业务。组合器接收已有结果时，不会替你限制任务启动或取消其他在途工作。
+
 # Promise.any：首个成功与AggregateError
 
 多个只读镜像中，只要一个返回有效结果就继续，而早到的失败不应抢走成功机会，这适合 Promise.any。前置是 race 与拒绝原因。本课独立说明首个成功、全失败聚合和结果顺序，避免把 any 当成“忽略所有错误”。

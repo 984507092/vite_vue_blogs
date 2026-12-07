@@ -2,11 +2,13 @@
   "checkDate": "2026-12-04",
   "course": "NestJS HTTP框架与模块基础",
   "directory": "docs/view/learning/nest/09-HTTP框架与模块基础",
-  "lessonCount": 18,
+  "lessonCount": 26,
   "versions": {
     "node": "24.18.0",
     "typescript": "5.9.3",
     "nest": "12.6.3",
+    "nestEventEmitter": "12.0.3",
+    "eventemitter2": "6.4.9",
     "express": "5.3.0",
     "fastify": "5.12.8",
     "python": "3.12.13",
@@ -18,10 +20,15 @@
   "locks": ["package-lock.json", "python/uv.lock"],
   "validation": {
     "nodeStrictCompilation": true,
-    "nodeTests": 10,
+    "nodeTests": 30,
     "nodeTestsExecuted": true,
-    "nodeLessonScripts": 15,
+    "nodeLessonScripts": 23,
     "nodeLessonScriptsExecuted": true,
+    "newNodeTests": { "globalComponents": 10, "listeningAndClose": 5, "eventsAndShutdown": 5 },
+    "newLessonMarkdownPagesChecked": 12,
+    "newLessonLocalLinksChecked": 179,
+    "newLessonProseHan": { "minimum": 949, "mean": 991, "maximum": 1042 },
+    "eventDependenciesVerifiedAgainstOfficialNpmRegistry": true,
     "pythonTests": 4,
     "pythonTestsExecuted": true,
     "pythonLessonScripts": 3,
@@ -34,7 +41,8 @@
   },
   "scope": {
     "storage": "per-application memory, no restart persistence",
-    "authentication": "not implemented; metadata label guard is an execution-order demonstration",
+    "authentication": "base metadata-label guard only demonstrates order; new global guard verifies random per-application teaching credentials and roles, without login, expiry or revocation",
+    "events": "real in-process Nest EventEmitter2 subscriptions, Promise errors and owned cooperative shutdown; no persistence, retries or distributed guarantees",
     "externalServices": "none",
     "liveModels": "none"
   }

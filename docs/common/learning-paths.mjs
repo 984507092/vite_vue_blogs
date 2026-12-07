@@ -1,5 +1,5 @@
 export const learningDomains = [
-  { id: 'frontend', title: '前端', description: '从语言、类型和浏览器开始，走到组件、源码与完整应用。', order: 'JavaScript → ES6 / Promise 专题 → TypeScript → Vue / React → 工程化与项目' },
+  { id: 'frontend', title: '前端', description: '从语言、类型和浏览器开始，走到组件、源码、全栈框架与工程交付。', order: 'JavaScript → ES6 / Promise → TypeScript → Vue / React → Next.js → 工程化 / 微前端' },
   { id: 'backend', title: '后端', description: '掌握服务、数据与 AI 应用，把接口、知识库和 Agent 串成可运行的系统。', order: 'Node.js / Python → NestJS → Redis → AI → Agent' },
   { id: 'operations', title: '运维', description: '理解应用怎样运行、发布、监控和恢复，让本地项目走向可靠交付。', order: 'Linux 与网络 → Docker → Nginx → CI/CD → 可观测性与恢复' },
 ]
@@ -39,6 +39,16 @@ export const learningPaths = [
     description: '从组件、状态与交互开始，完成应用，再沿着调度、Fiber 与 Hooks 阅读源码。',
     outcome: '完成 React 应用，读懂一次状态更新的源码链路。',
     prerequisite: 'JavaScript 与 HTML / CSS 基础',
+  },
+  {
+    id: 'nextjs', domain: 'frontend', title: 'Next.js', directory: 'view/learning/nextjs',
+    description: '从 App Router 与组件边界开始，理解服务端渲染、缓存、接口与全栈应用的执行机制。',
+    outcome: '完成可运行的知识笔记应用，能解释请求、渲染、缓存失效和安全边界。', prerequisite: 'JavaScript、TypeScript 与 React 基础',
+  },
+  {
+    id: 'engineering', domain: 'frontend', title: '前端工程化', directory: 'view/learning/engineering',
+    description: '从模块、AST 和构建器到编译、测试、Monorepo、优化、SSR/SSG 与微前端，串起开发和交付。',
+    outcome: '理解工具背后的依赖图与转换机制，完成多包项目、构建分析和微前端接入实验。', prerequisite: 'JavaScript、Node.js 与一个前端框架基础',
   },
   {
     id: 'python',

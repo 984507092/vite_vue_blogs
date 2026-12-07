@@ -8,7 +8,8 @@ export const articleCategories = [
   { id: 'typescript', title: 'TypeScript', description: '类型基础、接口、泛型与类型练习，在实践中理解类型系统。' },
   { id: 'vue', title: 'Vue', description: '组合式 API、响应式原理、源码与路由实践，建立完整的 Vue 知识体系。' },
   { id: 'react', title: 'React', description: '从组件与项目实战，到 Scheduler、Fiber 和 Hooks 源码的完整学习路线。' },
-  { id: 'engineering', title: '工程化', description: '构建工具、环境配置与站点维护，让开发流程更顺手。' },
+  { id: 'nextjs', title: 'Next.js', description: 'App Router、服务端组件、渲染缓存与全栈项目，理解 React 应用的服务端执行。' },
+  { id: 'engineering', title: '前端工程化', description: '模块、构建器、编译、测试、Monorepo、性能优化与微前端机制。' },
   { id: 'node', title: 'Node.js', description: '运行时、异步、网络与工程化，逐步实现 API、AI Chat 和 Agent。' },
   { id: 'nest', title: 'NestJS', description: '模块、依赖注入、路由与鉴权，贯通知识库、流式聊天和 Agent 项目。' },
   { id: 'python', title: 'Python', description: '从语法基础到并发、Web、数据库和完整项目实战。' },
@@ -27,6 +28,8 @@ export const articleSources = [
     { pattern: /^(?:uniapp|emoji|微前端)/i, categoryId: 'practice' }
   ] },
   { directory: 'view/blogs/vue', categoryId: 'vue' },
+  { directory: 'view/blogs/script', categoryId: 'vue' },
+  { directory: 'view/blogs/style', categoryId: 'vue' },
   { directory: 'view/blogs/react', categoryId: 'react' },
   { directory: 'view/blogs/typescript', categoryId: 'typescript' },
   { directory: 'view/blogs/webpack', categoryId: 'engineering' },
@@ -50,6 +53,18 @@ export const exampleArticleIds = new Set([
 export const duplicateArticleIds = new Set(['view/blogs/react/2.useState', 'view/blogs/react/3.useReducer']);
 
 const articleOverrides = {
+  'view/blogs/script/what-setup': { title: 'script setup：从编译到组件初始化' },
+  'view/blogs/script/what-macros': { title: 'Vue 编译宏：语法处理与运行时边界' },
+  'view/blogs/script/setup-vars': { title: 'setup 变量：绑定收集与模板可见性' },
+  'view/blogs/script/setup-component': { title: 'setup 组件：导入、注册与模板解析' },
+  'view/blogs/script/defineProps': { title: 'defineProps：属性声明的编译过程' },
+  'view/blogs/script/definePropsDestructure': { title: '响应式 props 解构：绑定与改写' },
+  'view/blogs/script/defineEmits': { title: 'defineEmits：事件声明的编译过程' },
+  'view/blogs/script/defineExpose': { title: 'defineExpose：组件公开实例的形成' },
+  'view/blogs/script/defineModel': { title: 'defineModel：模型声明与双向绑定编译' },
+  'view/blogs/style/scoped-style': { title: 'scoped 样式：选择器与作用域标记编译' },
+  'view/blogs/style/scoped-template': { title: 'scoped 模板：作用域标记与节点生成' },
+  'view/blogs/style/v-bind-style': { title: 'CSS v-bind：组件状态与样式变量' },
   'view/learningNotes/1.函数防抖和节流': { title: '函数防抖与节流' },
   'view/learningNotes/14.设计模式': {
     title: '发布订阅与单例模式',

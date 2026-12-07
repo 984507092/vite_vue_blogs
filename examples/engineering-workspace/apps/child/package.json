@@ -1,0 +1,9 @@
+{
+  "name": "@eng/child",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "webpack --config webpack.config.cjs" },
+  "dependencies": { "@eng/domain": "workspace:*", "@eng/contracts": "workspace:*" },
+  "devDependencies": { "webpack": "5.113.0", "webpack-cli": "7.3.1" }
+}

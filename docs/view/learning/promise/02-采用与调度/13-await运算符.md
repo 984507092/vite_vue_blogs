@@ -12,6 +12,10 @@ sources:
 
 # await运算符：暂停范围与依赖顺序
 
+<MechanismDiagram id="async-await-suspend-resume" title="async与await：返回接口、暂停与恢复" />
+
+**读图：**调用 async 建立新的原生 Promise，并立即运行到等待点之前的代码。await 先求表达式再采用输入，暂停当前执行并让调用者继续；成功后恢复为表达式值，拒绝后在等待点抛出并进入相应 catch 或向外传播。后续代码与清理决定外层结果，虚线表达结果归属，不表示回到函数开头重跑。
+
 ## 学习目标与前置
 
 前置是 [async 函数的返回契约](./13-async与await.md)、[采用结果](./09-resolve同化.md) 与 [微任务](./12-微任务检查点.md)。本课独立回答三个问题：await 在等待谁、暂停了谁、拒绝从哪里继续传播。async 与函数体内 await 属于 ES2017；模块顶层 await 属于 ES2022，不能因为现代 `.mjs` 能执行，就把顶层形式也标成 ES2017。下面均放在显式 async 函数内，入口用 catch 管理失败。

@@ -1,0 +1,13 @@
+{
+  "name": "domain",
+  "sourceRoot": "packages/domain/src",
+  "targets": {
+    "verify": {
+      "executor": "nx:run-commands",
+      "options": { "command": "node verify.mjs", "cwd": "packages/domain" },
+      "cache": true,
+      "inputs": ["{projectRoot}/src/**/*", "{projectRoot}/verify.mjs", "{workspaceRoot}/packages/contracts/src/**/*", "{workspaceRoot}/pnpm-lock.yaml"],
+      "outputs": []
+    }
+  }
+}

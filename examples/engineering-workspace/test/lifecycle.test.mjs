@@ -1,0 +1,33 @@
+import { afterEach, expect, it, vi } from 'vitest'
+import { JSDOM } from 'jsdom'
+import { createLifecycle } from '../apps/child/src/lifecycle.js'
+afterEach(() => vi.restoreAllMocks())
+it('mounts, updates and removes owned DOM, timer and hash listener', async () => {
+  const dom = new JSDOM('<div id="child-root"></div>', { url: 'http://127.0.0.1:3570/#child' })
+  const timers = new Set()
+  const remove = vi.spyOn(dom.window, 'removeEventListener')
+  const lifecycle = createLifecycle({ document: dom.window.document, window: dom.window, setInterval: callback => { timers.add(callback); return callback }, clearInterval: callback => timers.delete(callback) })
+  await lifecycle.mount({ title: 'first' })
+  expect(dom.window.document.querySelector('h3').textContent).toBe('first')
+  expect(timers.size).toBe(1)
+  await expect(lifecycle.mount()).rejects.toThrow('already_mounted')
+  dom.window.document.querySelector('button').click()
+  expect(dom.window.document.querySelector('p').textContent).toContain('子任务 1')
+  await lifecycle.update({ title: 'changed' })
+  expect(dom.window.document.querySelector('h3').textContent).toBe('changed')
+  await lifecycle.unmount()
+  expect(timers.size).toBe(0)
+  expect(remove).toHaveBeenCalledWith('hashchange', expect.any(Function))
+  expect(dom.window.document.querySelector('#child-root').childNodes.length).toBe(0)
+  await lifecycle.mount({ title: 'again' })
+  expect(timers.size).toBe(1)
+  await lifecycle.unmount()
+  await expect(lifecycle.update()).rejects.toThrow('not_mounted')
+  dom.window.close()
+})
+it('fails when the expected mount container is absent', async () => {
+  const dom = new JSDOM('<main></main>')
+  const lifecycle = createLifecycle({ document: dom.window.document, window: dom.window })
+  await expect(lifecycle.mount()).rejects.toThrow('child_root_missing')
+  dom.window.close()
+})

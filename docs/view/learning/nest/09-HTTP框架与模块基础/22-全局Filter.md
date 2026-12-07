@@ -12,6 +12,10 @@ sources:
 
 # 全局Filter：useGlobalFilters与APP_FILTER
 
+<MechanismDiagram id="nest-request-pipeline" title="Nest 请求增强器的执行位置" />
+
+**读图：**沿左侧读请求进入顺序：Middleware 先运行，Guard 决定能否继续，Interceptor 包住后续处理，Pipe 转换或校验参数，然后才到 Handler。正常结果沿右侧经过 Interceptor 返回；Guard 提前拒绝时不会进入后面的拦截器和业务方法。未处理异常可交给匹配的 Filter，Filter 不会让失败请求自动回到 Handler 继续执行。APP_* 可由容器注入依赖，useGlobal* 也能绑定 app.get 取出的实例；手工 new 才需自行提供构造依赖。
+
 ## 目标、前置与异常归属
 
 前置是HTTP状态、Guard与异常过滤器。目标是把请求处理链抛出的异常映射成稳定公开响应，同时保留正确失败状态，不泄露内部细节。Filter不是万能try/catch，它工作在对应请求异常边界内。独立定时器、未等待Promise和事件监听的失败不必然回到这个HTTP请求，不能因为配置了全局Filter就不再管理后台错误。
@@ -75,6 +79,8 @@ for (const mode of ['module', 'imperative']) {
 两模式都应该500，正文包含本应用id且不含private_failure_detail。其他测试还验证Guard的401/403与Pipe的400通过该异常层形成受控响应。applicationId只用来关联实验容器，不代替生产请求追踪id；真实诊断需要每次请求自己的关联值，并以脱敏日志保存内部原因。
 
 ## 已经开始响应怎么办
+
+错误结构中的应用标识只用于定位当前容器，不能把它当用户可用的身份令牌。真实请求还需要独立关联值，避免并发故障全部混在同一个日志记录里；公开响应与内部诊断各自保留必要证据。
 
 如果响应头已发送，不能再重新设置500与一份完整JSON。例子结束已有响应，但不声称这是所有流式协议的通用恢复；SSE或文件传输需要客户端识别提前结束、业务完成标记与重试范围。捕获异常不等于撤回已发送字节，也不等于回滚数据库或外部副作用。
 

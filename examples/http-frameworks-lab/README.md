@@ -15,7 +15,13 @@ npm start
 
 默认 Express `127.0.0.1:3545`。PowerShell 可设置 `$env:FRAMEWORK='fastify'`、`nest-express` 或 `nest-fastify`，再 `npm start`；清理变量用 `Remove-Item Env:FRAMEWORK`。`PORT` 可改端口。结束使用 Ctrl+C。Nest 路由有 `/api` 前缀，原生框架路由没有。实验的 POST 不代表同一个共享生产数据服务：Express/Fastify 返回教学固定项，Nest 服务在单进程内存存储，重启丢失。
 
-`npm test` 先 strict 编译，再运行 10 个真实 HTTP/DI 测试。`npm run lessons` 顺序运行 15 个 Node 课例，每个创建随机环回服务并关闭。`src/nest-app.ts` 是完整 DI、模块、DTO、异步 factory 和元数据实现，课例没有用手工 new 冒充 Nest 容器。
+`npm test` 先 strict 编译，再串行运行 30 个测试（原10项基础，加全局组件10项、监听5项、事件5项）。`npm run lessons` 顺序运行 23 个 Node 课例；HTTP课例创建随机环回服务并关闭，事件课例使用真实Nest应用上下文。`src/nest-app.ts` 是完整 DI、模块、DTO、异步 factory 和元数据实现，课例没有用手工 new 冒充 Nest 容器。
+
+新增事件依赖仅 `@nestjs/event-emitter` 12.0.3 与其 `eventemitter2` 6.4.9，peer范围已核对支持Nest12。全局组件示例在 `src/global-app.ts`，通过 `createGlobalApp('module')` 与 `createGlobalApp('imperative')` 对比APP_*绑定和useGlobal*取得容器实例；运行方式分别是 `node lessons/lesson-19.mjs` 至 `lesson-23.mjs`。教学凭据由每个应用随机生成，只供测试从容器取值，无公开登录/密钥端点，不等于完整身份系统。
+
+`src/listening.ts` 显式等待Express listening/error、验证端口冲突并按宽限关闭HTTP连接；`lesson-24.mjs`还验证Nest关闭后端口重用。`npm start`实际启动入口已复用该监听方法；信号处理只关闭本进程拥有的应用。强制HTTP连接关闭不停止任意业务计算，不包括升级WebSocket，宽限计时也不是实时硬中断。
+
+`src/event-app.ts` 使用真实 `@OnEvent`。应用就绪后才能发布，emit只返回是否匹配监听，不等待异步完成；emitAsync观察监听Promise，但默认suppressErrors:true可能把失败抑制为undefined。失败传播示例显式false，事件工作拥有人负责协作取消和清理。它不是可靠消息队列，重启丢状态、重复事件不自动去重，移除监听不打断已启动函数。
 
 ## Python 环境与运行
 
@@ -37,7 +43,9 @@ TestClient 执行真实 ASGI 应用与 Pydantic，但不经过 TCP、Uvicorn 或
 - `src/express-app.ts`：路由、JSON 字节上限、中间件、Express5 Promise 错误与回调 next(error)。
 - `src/fastify-app.ts`：schema、hook、序列化与错误响应。
 - `src/nest-app.ts`：ExpressAdapter / FastifyAdapter、Controller、Service、Module、共享提供者、异步提供者、反射元数据。
-- `lessons/`：15 个完整独立观察脚本与只负责启动关闭的 support。
+- `src/global-app.ts`：@Global可见性、APP_PIPE/GUARD/FILTER/INTERCEPTOR与useGlobal*、服务端教学凭据和参数政策。
+- `src/listening.ts`：Express listening/error/close、活动连接宽限与释放；`src/event-app.ts`：订阅就绪、事件Promise和协作关停。
+- `lessons/`：23 个完整独立观察脚本与只负责启动关闭的 support。
 - `python/`：FastAPI app、4 个测试和3课脚本；每次工厂创建独立内存数据。
 
-课程在 `docs/view/learning/nest/09-HTTP框架与模块基础/`，站点读者通过下载包运行。课程讲解机制，不提供登录、数据库、持久化、生产压测或云部署声明。不要把类型标注、序列化 schema、元数据 label 或请求标识当成用户授权。
+课程在 `docs/view/learning/nest/09-HTTP框架与模块基础/`，共26课，站点读者通过下载包运行。课程讲解机制，不提供完整登录、数据库、持久化、生产压测或云部署声明。不要把类型标注、序列化 schema、元数据 label 或请求标识当成用户授权；新增Guard明确验证应用生成的教学凭据，未将用户角色头部直接当身份。

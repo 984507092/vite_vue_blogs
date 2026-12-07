@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-04",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "versions": {
+    "@babel/core": "8.1.5",
+    "@babel/types": "8.1.5",
+    "@farmfe/core": "2.0.1",
+    "@rspack/core": "2.3.6",
+    "@swc/wasm": "1.16.22",
+    "esbuild": "0.28.2",
+    "lightningcss": "1.33.0",
+    "oxc-parser": "0.161.0",
+    "oxc-transform": "0.161.0",
+    "postcss": "8.5.34",
+    "rolldown": "1.4.0",
+    "rollup": "4.70.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "webpack": "5.113.0"
+  },
+  "scope": {
+    "lessons": 32,
+    "stageIndexes": 3,
+    "pages": 35,
+    "sourceChineseDepth": {
+      "minimum": 933,
+      "median": 1032,
+      "average": 1038,
+      "maximum": 1240
+    }
+  },
+  "checks": [
+    {
+      "command": "npm run build",
+      "scope": "Final complete serial run: webpack, vite, rollup, rspack, esbuild, rolldown and farm all built successfully after installation recovery",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build",
+      "scope": "Historical first attempt: Webpack/Vite/Rollup succeeded; first Rspack load found missing optional binding",
+      "exitCode": 1
+    },
+    {
+      "command": "npm install --include=optional --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org",
+      "scope": "Recovered the appropriate Rspack Windows binding without system permission changes",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build:rspack / build:esbuild / build:rolldown / build:farm",
+      "scope": "Executed sequentially; all four actual compilers succeeded",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test",
+      "passed": 13,
+      "failed": 0,
+      "scope": "Real builder artifacts, modules, HTTP dev server, AST, SWC Wasm/Oxc native, CSS and type negative boundary",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run inspect",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run check:lessons",
+      "executedCodeBlocks": 27,
+      "commonJsBlocks": 3,
+      "failed": 0,
+      "exitCode": 0
+    }
+  ],
+  "nativeBoundary": {
+    "swc": "@swc/core 1.16.22 compressed carrier rejected this Windows filesystem ancestor ACL; official temporary mode also rejected; no ACL or security check changed. Unused native core dependency removed. Official @swc/wasm 1.16.22 executes the actual transform in tests.",
+    "oxc": "Native parser and transform verified successfully"
+  },
+  "documentation": {
+    "markdownVue": "passed",
+    "localLinks": 170,
+    "diagrams": 6,
+    "sourceUrlsHttp200": 64
+  },
+  "sources": [
+    {
+      "url": "https://babeljs.io/docs/babel-core",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://babeljs.io/docs/babel-parser",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://babeljs.io/docs/babel-plugin-transform-react-jsx",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://babeljs.io/docs/babel-traverse",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://babeljs.io/docs/babel-types",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://babeljs.io/docs/plugins",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/api/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/api/#define",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/api/#jsx",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/api/#sourcemap",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/content-types/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://esbuild.github.io/content-types/#typescript",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/postcss/postcss/blob/main/docs/writing-a-plugin.md",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://lightningcss.dev/docs.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://lightningcss.dev/minification.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://lightningcss.dev/transpilation.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/cli/next",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/turbopack",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/esm.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/modules.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://nodejs.org/docs/latest-v24.x/api/packages.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://oxc.rs/docs/guide/usage/parser.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://oxc.rs/docs/guide/usage/transformer.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://postcss.org/api/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rolldown.rs/apis/bundler-api",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rolldown.rs/guide/getting-started",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rollupjs.org/introduction/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rollupjs.org/javascript-api/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rollupjs.org/plugin-development/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rspack.dev/api/javascript-api/compiler",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rspack.dev/guide/migration/webpack",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://rspack.dev/guide/start/quick-start",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://swc.rs/docs/configuration/compilation",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://swc.rs/docs/usage/core",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://tc39.es/ecma426/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/config/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/config/dep-optimization-options",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/config/shared-options.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/api-hmr",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/api-javascript",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/api-plugin",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/build",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/dep-pre-bundling",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/env-and-mode",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://vite.dev/guide/features.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/api/compilation-hooks/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/api/compiler-hooks/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/api/loaders/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/api/plugins/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/concepts/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/concepts/dependency-graph/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/concepts/hot-module-replacement/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/concepts/loaders/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/configuration/devtool/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/configuration/output/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/configuration/resolve/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/guides/getting-started/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/loaders/css-loader/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://webpack.js.org/plugins/define-plugin/",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://www.farmfe.org/docs/config/compilation-options",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://www.farmfe.org/docs/quick-start",
+      "status": 200,
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      "status": 200,
+      "checked": "2026-12-04"
+    }
+  ],
+  "limits": [
+    "Turbopack is not installed or run in this package; its framework scope is explained and Next integration must be verified separately.",
+    "Tests verify HTTP dev module responses but do not claim browser HMR state retention or rendered visual acceptance.",
+    "Different builders use different targets and optimization defaults; no speed or output-size ranking is claimed.",
+    "TypeScript typecheck:negative intentionally exits nonzero; npm test asserts the expected diagnostic."
+  ],
+  "sha256": {
+    "package.json": "7e6229efbe6ce47eff2e366a704b6b7d7c1d98fd6a12db53ed2a3c9192dd7682",
+    "package-lock.json": "244dd41ac49f6a5dd1563435e17212336b2d43ac5bbd1c86dcd3e976d44d7f66",
+    "scripts/build.mjs": "9112c593a3148b849953733db99edf349efba5c7bb62fe1ed37a7347aa352033",
+    "test/artifacts.test.mjs": "9adfb455f39dbd1e37875a99a2174de2781a091321ddd0e7ec0b12c5f361d5ef",
+    "test/transforms.test.mjs": "73a222b05b506fad587d3f532baf39d37da87a3480cee5282426157f5358ac35",
+    "test/modules-and-server.test.mjs": "49cb493da8991d33ff3e305056d36eb5ef45b6a53d8cf15d1fffdcf86c7b1df4"
+  }
+}

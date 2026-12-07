@@ -1,0 +1,39 @@
+{
+  "name": "build-tool-learning-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.18.0" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "build": "node scripts/build.mjs all",
+    "build:webpack": "node scripts/build.mjs webpack",
+    "build:vite": "node scripts/build.mjs vite",
+    "build:rollup": "node scripts/build.mjs rollup",
+    "build:rspack": "node scripts/build.mjs rspack",
+    "build:esbuild": "node scripts/build.mjs esbuild",
+    "build:rolldown": "node scripts/build.mjs rolldown",
+    "build:farm": "node scripts/build.mjs farm",
+    "dev": "vite --host 127.0.0.1 --port 3510 --strictPort",
+    "inspect": "node scripts/inspect.mjs",
+    "typecheck:negative": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext fixtures/invalid.ts",
+    "check:lessons": "node scripts/check-lessons.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "8.1.5",
+    "@babel/types": "8.1.5",
+    "@farmfe/core": "2.0.1",
+    "@rspack/core": "2.3.6",
+    "@swc/wasm": "1.16.22",
+    "esbuild": "0.28.2",
+    "lightningcss": "1.33.0",
+    "oxc-parser": "0.161.0",
+    "oxc-transform": "0.161.0",
+    "postcss": "8.5.34",
+    "rolldown": "1.4.0",
+    "rollup": "4.70.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "webpack": "5.113.0"
+  }
+}

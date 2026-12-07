@@ -5,7 +5,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 project_directory = Path(__file__).resolve().parent.parent
 output_directory = project_directory / "docs" / "public" / "learning"
-excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs"}
+excluded_directories = {"node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", ".git", "dist", "generated", "coverage", ".state", "checkpoints", "runs", ".next", ".turbo", ".nx", ".cache", ".data", ".validation"}
 allowed_suffixes = {".py", ".mjs", ".cjs", ".js", ".ts", ".tsx", ".vue", ".json", ".toml", ".md", ".txt", ".lock", ".yaml", ".yml", ".html", ".css", ".conf", ".sh", ".ps1", ".prisma", ".sql"}
 allowed_names = {"Dockerfile", ".gitignore", ".dockerignore", ".env.example"}
 
@@ -43,5 +43,5 @@ def package_example(example_name):
 
 
 if __name__ == "__main__":
-    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab"):
+    for example_name in ("node-notes-api", "nest-knowledge-api", "ai-learning", "agent-lab", "node-ai-agent", "nest-ai-chat-agent", "redis-lab", "javascript-lab", "typescript-lab", "vue-workbench", "operations-lab", "node-foundations", "http-frameworks-lab", "promise-aplus-lab", "es6-lab", "build-tool-lab", "engineering-workspace", "nextjs-lab"):
         package_example(example_name)

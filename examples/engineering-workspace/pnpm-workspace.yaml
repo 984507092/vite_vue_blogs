@@ -1,0 +1,18 @@
+packages:
+  - packages/*
+  - apps/*
+allowBuilds:
+  esbuild: true
+  nx: true
+minimumReleaseAgeExclude:
+  - '@nx/nx-darwin-arm64@24.1.1'
+  - '@nx/nx-darwin-x64@24.1.1'
+  - '@nx/nx-freebsd-x64@24.1.1'
+  - '@nx/nx-linux-arm-gnueabihf@24.1.1'
+  - '@nx/nx-linux-arm64-gnu@24.1.1'
+  - '@nx/nx-linux-arm64-musl@24.1.1'
+  - '@nx/nx-linux-x64-gnu@24.1.1'
+  - '@nx/nx-linux-x64-musl@24.1.1'
+  - '@nx/nx-win32-arm64-msvc@24.1.1'
+  - '@nx/nx-win32-x64-msvc@24.1.1'
+  - nx@24.1.1

@@ -9,6 +9,10 @@ sources:
   - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race
 ---
 
+<MechanismDiagram id="promise-combinators" title="四种 Promise 组合器怎样选择终态" />
+
+**读图：**四格是对同一组异步结果的不同组合契约。all 等全部成功，任一拒绝就拒绝；allSettled 等全部终态并记录每项状态；race 接受首个结算，不论成功或拒绝；any 接受首个成功，全部拒绝时产生 AggregateError。数组输出或聚合错误原因按输入顺序关联，不能按完成先后误配业务。组合器接收已有结果时，不会替你限制任务启动或取消其他在途工作。
+
 # Promise.race：最早结算者
 
 一个操作要么返回结果，要么超过截止时间就让调用者退出，常见写法是 race。前置是单项结算与 all。本课解释“最早结算”与“最快成功”的差别，并展示等待停止不等于底层工作停止。
